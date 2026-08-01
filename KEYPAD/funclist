@@ -1,0 +1,9 @@
+_lcd_delay: CODE, 1631 0 30
+_dat: CODE, 1562 0 16
+_main: CODE, 1725 0 52
+_keyinit: CODE, 1537 0 9
+_show: CODE, 1692 0 33
+_key: CODE, 1777 0 271
+_cmd: CODE, 1546 0 16
+_lcd_init: CODE, 1661 0 31
+Total: 458

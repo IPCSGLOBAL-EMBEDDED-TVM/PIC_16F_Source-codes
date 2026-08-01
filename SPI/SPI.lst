@@ -1,0 +1,715 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.81 build 7503 
+                                                                                               Mon Jun 15 09:47:21 2026
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 7503
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 7503"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F877A
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           # 4 "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+    43                           	psect config,class=CONFIG,delta=2 ;#
+    44                           # 4 "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+    45  2007  FF39               	dw 0xFFFD & 0xFFFB & 0xFFFF & 0xFFBF & 0xFF7F ;#
+    46                           	FNCALL	_main,_SPI_Master_Init
+    47                           	FNCALL	_main,_SPI_Write
+    48                           	FNCALL	_main,_Custom_Delay_ms
+    49                           	FNROOT	_main
+    50                           	global	_SSPBUF
+    51                           psect	text72,local,class=CODE,delta=2
+    52                           global __ptext72
+    53  0000                     __ptext72:
+    54  0013                     _SSPBUF	set	19
+    55                           	global	_CKP
+    56  00A4                     _CKP	set	164
+    57                           	global	_SSPEN
+    58  00A5                     _SSPEN	set	165
+    59                           	global	_SSPM0
+    60  00A0                     _SSPM0	set	160
+    61                           	global	_SSPM1
+    62  00A1                     _SSPM1	set	161
+    63                           	global	_SSPM2
+    64  00A2                     _SSPM2	set	162
+    65                           	global	_SSPM3
+    66  00A3                     _SSPM3	set	163
+    67                           	global	_BF
+    68  04A0                     _BF	set	1184
+    69                           	global	_CKE
+    70  04A6                     _CKE	set	1190
+    71                           	global	_SMP
+    72  04A7                     _SMP	set	1191
+    73                           	global	_TRISC3
+    74  043B                     _TRISC3	set	1083
+    75                           	global	_TRISC4
+    76  043C                     _TRISC4	set	1084
+    77                           	global	_TRISC5
+    78  043D                     _TRISC5	set	1085
+    79                           	file	"SPI.as"
+    80                           	line	#
+    81                           psect cinit,class=CODE,delta=2
+    82                           global start_initialization
+    83  0776                     start_initialization:
+    84                           
+    85                           psect cinit,class=CODE,delta=2
+    86                           global end_of_initialization
+    87                           
+    88                           ;End of C runtime variable initialization code
+    89                           
+    90  0776                     end_of_initialization:
+    91  0776  0183               clrf status
+    92  0777  120A  118A  2FC8   ljmp _main	;jump to C main() function
+    93                           psect	cstackCOMMON,class=COMMON,space=1
+    94                           global __pcstackCOMMON
+    95  0070                     __pcstackCOMMON:
+    96                           	global	?_Custom_Delay_ms
+    97  0070                     ?_Custom_Delay_ms:	; 0 bytes @ 0x0
+    98                           	global	?_SPI_Master_Init
+    99  0070                     ?_SPI_Master_Init:	; 0 bytes @ 0x0
+   100                           	global	??_SPI_Master_Init
+   101  0070                     ??_SPI_Master_Init:	; 0 bytes @ 0x0
+   102                           	global	?_SPI_Write
+   103  0070                     ?_SPI_Write:	; 0 bytes @ 0x0
+   104                           	global	??_SPI_Write
+   105  0070                     ??_SPI_Write:	; 0 bytes @ 0x0
+   106                           	global	?_main
+   107  0070                     ?_main:	; 0 bytes @ 0x0
+   108                           	global	Custom_Delay_ms@ms
+   109  0070                     Custom_Delay_ms@ms:	; 2 bytes @ 0x0
+   110  0070                     	ds	1
+   111                           	global	SPI_Write@flush_buffer
+   112  0071                     SPI_Write@flush_buffer:	; 1 bytes @ 0x1
+   113  0071                     	ds	1
+   114                           	global	??_Custom_Delay_ms
+   115  0072                     ??_Custom_Delay_ms:	; 0 bytes @ 0x2
+   116                           	global	SPI_Write@data
+   117  0072                     SPI_Write@data:	; 1 bytes @ 0x2
+   118  0072                     	ds	1
+   119                           	global	Custom_Delay_ms@i
+   120  0073                     Custom_Delay_ms@i:	; 2 bytes @ 0x3
+   121  0073                     	ds	2
+   122                           	global	Custom_Delay_ms@j
+   123  0075                     Custom_Delay_ms@j:	; 1 bytes @ 0x5
+   124  0075                     	ds	1
+   125                           	global	??_main
+   126  0076                     ??_main:	; 0 bytes @ 0x6
+   127 ;;Data sizes: Strings 0, constant 0, data 0, bss 0, persistent 0 stack 0
+   128 ;;Auto spaces:   Size  Autos    Used
+   129 ;; COMMON          14      6       6
+   130 ;; BANK0           80      0       0
+   131 ;; BANK1           80      0       0
+   132 ;; BANK3           96      0       0
+   133 ;; BANK2           96      0       0
+   134                           
+   135 ;;
+   136 ;; Pointer list with targets:
+   137                           
+   138                           
+   139                           
+   140 ;;
+   141 ;; Critical Paths under _main in COMMON
+   142 ;;
+   143 ;;   _main->_Custom_Delay_ms
+   144 ;;
+   145 ;; Critical Paths under _main in BANK0
+   146 ;;
+   147 ;;   None.
+   148 ;;
+   149 ;; Critical Paths under _main in BANK1
+   150 ;;
+   151 ;;   None.
+   152 ;;
+   153 ;; Critical Paths under _main in BANK3
+   154 ;;
+   155 ;;   None.
+   156 ;;
+   157 ;; Critical Paths under _main in BANK2
+   158 ;;
+   159 ;;   None.
+   160                           
+   161 ;;
+   162 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   163 ;;
+   164                           
+   165 ;;
+   166 ;;Call Graph Tables:
+   167 ;;
+   168 ;; ---------------------------------------------------------------------------------
+   169 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   170 ;; ---------------------------------------------------------------------------------
+   171 ;; (0) _main                                                 0     0      0      75
+   172 ;;                    _SPI_Master_Init
+   173 ;;                          _SPI_Write
+   174 ;;                    _Custom_Delay_ms
+   175 ;; ---------------------------------------------------------------------------------
+   176 ;; (1) _SPI_Write                                            3     3      0      15
+   177 ;;                                              0 COMMON     3     3      0
+   178 ;; ---------------------------------------------------------------------------------
+   179 ;; (1) _SPI_Master_Init                                      0     0      0       0
+   180 ;; ---------------------------------------------------------------------------------
+   181 ;; (1) _Custom_Delay_ms                                      6     4      2      60
+   182 ;;                                              0 COMMON     6     4      2
+   183 ;; ---------------------------------------------------------------------------------
+   184 ;; Estimated maximum stack depth 1
+   185 ;; ---------------------------------------------------------------------------------
+   186                           
+   187 ;; Call Graph Graphs:
+   188                           
+   189 ;; _main (ROOT)
+   190 ;;   _SPI_Master_Init
+   191 ;;   _SPI_Write
+   192 ;;   _Custom_Delay_ms
+   193 ;;
+   194                           
+   195 ;; Address spaces:
+   196                           
+   197 ;;Name               Size   Autos  Total    Cost      Usage
+   198 ;;BITCOMMON            E      0       0       0        0.0%
+   199 ;;EEDATA             100      0       0       0        0.0%
+   200 ;;NULL                 0      0       0       0        0.0%
+   201 ;;CODE                 0      0       0       0        0.0%
+   202 ;;COMMON               E      6       6       1       42.9%
+   203 ;;BITSFR0              0      0       0       1        0.0%
+   204 ;;SFR0                 0      0       0       1        0.0%
+   205 ;;BITSFR1              0      0       0       2        0.0%
+   206 ;;SFR1                 0      0       0       2        0.0%
+   207 ;;STACK                0      0       1       2        0.0%
+   208 ;;ABS                  0      0       0       3        0.0%
+   209 ;;BITBANK0            50      0       0       4        0.0%
+   210 ;;BITSFR3              0      0       0       4        0.0%
+   211 ;;SFR3                 0      0       0       4        0.0%
+   212 ;;BANK0               50      0       0       5        0.0%
+   213 ;;BITSFR2              0      0       0       5        0.0%
+   214 ;;SFR2                 0      0       0       5        0.0%
+   215 ;;BITBANK1            50      0       0       6        0.0%
+   216 ;;BANK1               50      0       0       7        0.0%
+   217 ;;BITBANK3            60      0       0       8        0.0%
+   218 ;;BANK3               60      0       0       9        0.0%
+   219 ;;BITBANK2            60      0       0      10        0.0%
+   220 ;;BANK2               60      0       0      11        0.0%
+   221 ;;DATA                 0      0       0      12        0.0%
+   222                           
+   223                           	global	_main
+   224                           psect	maintext,global,class=CODE,delta=2
+   225                           global __pmaintext
+   226  07C8                     __pmaintext:
+   227                           
+   228 ;; *************** function _main *****************
+   229 ;; Defined at:
+   230 ;;		line 44 in file "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   231 ;; Parameters:    Size  Location     Type
+   232 ;;		None
+   233 ;; Auto vars:     Size  Location     Type
+   234 ;;		None
+   235 ;; Return value:  Size  Location     Type
+   236 ;;		None               void
+   237 ;; Registers used:
+   238 ;;		wreg, status,2, status,0, pclath, cstack
+   239 ;; Tracked objects:
+   240 ;;		On entry : 17F/0
+   241 ;;		On exit  : 0/0
+   242 ;;		Unchanged: 0/0
+   243 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   244 ;;      Params:         0       0       0       0       0
+   245 ;;      Locals:         0       0       0       0       0
+   246 ;;      Temps:          0       0       0       0       0
+   247 ;;      Totals:         0       0       0       0       0
+   248 ;;Total ram usage:        0 bytes
+   249 ;; Hardware stack levels required when called:    1
+   250 ;; This function calls:
+   251 ;;		_SPI_Master_Init
+   252 ;;		_SPI_Write
+   253 ;;		_Custom_Delay_ms
+   254 ;; This function is called by:
+   255 ;;		Startup code after reset
+   256 ;; This function uses a non-reentrant model
+   257 ;;
+   258                           psect	maintext
+   259                           	file	"D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   260                           	line	44
+   261                           	global	__size_of_main
+   262  0038                     	__size_of_main	equ	__end_of_main-_main
+   263                           	
+   264  07C8                     _main:	
+   265                           	opt	stack 7
+   266                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
+   267                           	line	45
+   268                           	
+   269  07C8                     l1858:	
+   270                           ;SPI.c: 45: SPI_Master_Init();
+   271  07C8  120A  118A  277A   	fcall	_SPI_Master_Init
+              120A  118A         
+   272  07CD  2FCE               	goto	l1860
+   273                           	line	47
+   274                           ;SPI.c: 47: while(1) {
+   275                           	
+   276  07CE                     l702:	
+   277                           	line	48
+   278                           	
+   279  07CE                     l1860:	
+   280                           ;SPI.c: 48: SPI_Write(0x0A);
+   281  07CE  300A               	movlw	(0Ah)
+   282  07CF  120A  118A  278A   	fcall	_SPI_Write
+              120A  118A         
+   283                           	line	49
+   284                           	
+   285  07D4                     l1862:	
+   286                           ;SPI.c: 49: Custom_Delay_ms(200);
+   287  07D4  30C8               	movlw	low(0C8h)
+   288  07D5  00F0               	movwf	(?_Custom_Delay_ms)
+   289  07D6  3000               	movlw	high(0C8h)
+   290  07D7  00F1               	movwf	((?_Custom_Delay_ms))+1
+   291  07D8  120A  118A  279E   	fcall	_Custom_Delay_ms
+              120A  118A         
+   292                           	line	51
+   293                           	
+   294  07DD                     l1864:	
+   295                           ;SPI.c: 51: SPI_Write(0x55);
+   296  07DD  3055               	movlw	(055h)
+   297  07DE  120A  118A  278A   	fcall	_SPI_Write
+              120A  118A         
+   298                           	line	52
+   299                           	
+   300  07E3                     l1866:	
+   301                           ;SPI.c: 52: Custom_Delay_ms(200);
+   302  07E3  30C8               	movlw	low(0C8h)
+   303  07E4  00F0               	movwf	(?_Custom_Delay_ms)
+   304  07E5  3000               	movlw	high(0C8h)
+   305  07E6  00F1               	movwf	((?_Custom_Delay_ms))+1
+   306  07E7  120A  118A  279E   	fcall	_Custom_Delay_ms
+              120A  118A         
+   307                           	line	54
+   308                           	
+   309  07EC                     l1868:	
+   310                           ;SPI.c: 54: SPI_Write(0xF0);
+   311  07EC  30F0               	movlw	(0F0h)
+   312  07ED  120A  118A  278A   	fcall	_SPI_Write
+              120A  118A         
+   313                           	line	55
+   314                           	
+   315  07F2                     l1870:	
+   316                           ;SPI.c: 55: Custom_Delay_ms(200);
+   317  07F2  30C8               	movlw	low(0C8h)
+   318  07F3  00F0               	movwf	(?_Custom_Delay_ms)
+   319  07F4  3000               	movlw	high(0C8h)
+   320  07F5  00F1               	movwf	((?_Custom_Delay_ms))+1
+   321  07F6  120A  118A  279E   	fcall	_Custom_Delay_ms
+              120A  118A         
+   322  07FB  2FCE               	goto	l1860
+   323                           	line	56
+   324                           	
+   325  07FC                     l703:	
+   326                           	line	47
+   327  07FC  2FCE               	goto	l1860
+   328                           	
+   329  07FD                     l704:	
+   330                           	line	57
+   331                           	
+   332  07FD                     l705:	
+   333                           	global	start
+   334  07FD  120A  118A  2800   	ljmp	start
+   335                           	opt stack 0
+   336                           GLOBAL	__end_of_main
+   337  0800                     	__end_of_main:
+   338 ;; =============== function _main ends ============
+   339                           
+   340                           	signat	_main,88
+   341                           	global	_SPI_Write
+   342                           psect	text73,local,class=CODE,delta=2
+   343                           global __ptext73
+   344  078A                     __ptext73:
+   345                           
+   346 ;; *************** function _SPI_Write *****************
+   347 ;; Defined at:
+   348 ;;		line 37 in file "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   349 ;; Parameters:    Size  Location     Type
+   350 ;;  data            1    wreg     unsigned char 
+   351 ;; Auto vars:     Size  Location     Type
+   352 ;;  data            1    2[COMMON] unsigned char 
+   353 ;;  flush_buffer    1    1[COMMON] unsigned char 
+   354 ;; Return value:  Size  Location     Type
+   355 ;;		None               void
+   356 ;; Registers used:
+   357 ;;		wreg
+   358 ;; Tracked objects:
+   359 ;;		On entry : 0/0
+   360 ;;		On exit  : 0/0
+   361 ;;		Unchanged: 0/0
+   362 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   363 ;;      Params:         0       0       0       0       0
+   364 ;;      Locals:         2       0       0       0       0
+   365 ;;      Temps:          1       0       0       0       0
+   366 ;;      Totals:         3       0       0       0       0
+   367 ;;Total ram usage:        3 bytes
+   368 ;; Hardware stack levels used:    1
+   369 ;; This function calls:
+   370 ;;		Nothing
+   371 ;; This function is called by:
+   372 ;;		_main
+   373 ;; This function uses a non-reentrant model
+   374 ;;
+   375                           psect	text73
+   376                           	file	"D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   377                           	line	37
+   378                           	global	__size_of_SPI_Write
+   379  0014                     	__size_of_SPI_Write	equ	__end_of_SPI_Write-_SPI_Write
+   380                           	
+   381  078A                     _SPI_Write:	
+   382                           	opt	stack 7
+   383                           ; Regs used in _SPI_Write: [wreg]
+   384                           ;SPI_Write@data stored from wreg
+   385                           	line	39
+   386  078A  00F2               	movwf	(SPI_Write@data)
+   387                           	
+   388  078B                     l1088:	
+   389                           ;SPI.c: 38: char flush_buffer;
+   390                           ;SPI.c: 39: SSPBUF = data;
+   391  078B  0872               	movf	(SPI_Write@data),w
+   392  078C  1283               	bcf	status, 5	;RP0=0, select bank0
+   393  078D  1303               	bcf	status, 6	;RP1=0, select bank0
+   394  078E  0093               	movwf	(19)	;volatile
+   395                           	line	40
+   396                           ;SPI.c: 40: while(!BF);
+   397  078F  2F90               	goto	l696
+   398                           	
+   399  0790                     l697:	
+   400                           	
+   401  0790                     l696:	
+   402  0790  1683               	bsf	status, 5	;RP0=1, select bank1
+   403  0791  1303               	bcf	status, 6	;RP1=0, select bank1
+   404  0792  1C14               	btfss	(1184/8)^080h,(1184)&7
+   405  0793  2F95               	goto	u41
+   406  0794  2F96               	goto	u40
+   407  0795                     u41:
+   408  0795  2F90               	goto	l696
+   409  0796                     u40:
+   410  0796  2F97               	goto	l1090
+   411                           	
+   412  0797                     l698:	
+   413                           	line	41
+   414                           	
+   415  0797                     l1090:	
+   416                           ;SPI.c: 41: flush_buffer = SSPBUF;
+   417  0797  1283               	bcf	status, 5	;RP0=0, select bank0
+   418  0798  1303               	bcf	status, 6	;RP1=0, select bank0
+   419  0799  0813               	movf	(19),w	;volatile
+   420  079A  00F0               	movwf	(??_SPI_Write+0)+0
+   421  079B  0870               	movf	(??_SPI_Write+0)+0,w
+   422  079C  00F1               	movwf	(SPI_Write@flush_buffer)
+   423                           	line	42
+   424                           	
+   425  079D                     l699:	
+   426  079D  0008               	return
+   427                           	opt stack 0
+   428                           GLOBAL	__end_of_SPI_Write
+   429  079E                     	__end_of_SPI_Write:
+   430 ;; =============== function _SPI_Write ends ============
+   431                           
+   432                           	signat	_SPI_Write,4216
+   433                           	global	_SPI_Master_Init
+   434                           psect	text74,local,class=CODE,delta=2
+   435                           global __ptext74
+   436  077A                     __ptext74:
+   437                           
+   438 ;; *************** function _SPI_Master_Init *****************
+   439 ;; Defined at:
+   440 ;;		line 18 in file "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   441 ;; Parameters:    Size  Location     Type
+   442 ;;		None
+   443 ;; Auto vars:     Size  Location     Type
+   444 ;;		None
+   445 ;; Return value:  Size  Location     Type
+   446 ;;		None               void
+   447 ;; Registers used:
+   448 ;;		None
+   449 ;; Tracked objects:
+   450 ;;		On entry : 0/0
+   451 ;;		On exit  : 0/0
+   452 ;;		Unchanged: 0/0
+   453 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   454 ;;      Params:         0       0       0       0       0
+   455 ;;      Locals:         0       0       0       0       0
+   456 ;;      Temps:          0       0       0       0       0
+   457 ;;      Totals:         0       0       0       0       0
+   458 ;;Total ram usage:        0 bytes
+   459 ;; Hardware stack levels used:    1
+   460 ;; This function calls:
+   461 ;;		Nothing
+   462 ;; This function is called by:
+   463 ;;		_main
+   464 ;; This function uses a non-reentrant model
+   465 ;;
+   466                           psect	text74
+   467                           	file	"D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   468                           	line	18
+   469                           	global	__size_of_SPI_Master_Init
+   470  0010                     	__size_of_SPI_Master_Init	equ	__end_of_SPI_Master_Init-_SPI_Master_Init
+   471                           	
+   472  077A                     _SPI_Master_Init:	
+   473                           	opt	stack 7
+   474                           ; Regs used in _SPI_Master_Init: []
+   475                           	line	20
+   476                           	
+   477  077A                     l1086:	
+   478                           ;SPI.c: 20: TRISC3 = 0;
+   479  077A  1683               	bsf	status, 5	;RP0=1, select bank1
+   480  077B  1303               	bcf	status, 6	;RP1=0, select bank1
+   481  077C  1187               	bcf	(1083/8)^080h,(1083)&7
+   482                           	line	21
+   483                           ;SPI.c: 21: TRISC4 = 1;
+   484  077D  1607               	bsf	(1084/8)^080h,(1084)&7
+   485                           	line	22
+   486                           ;SPI.c: 22: TRISC5 = 0;
+   487  077E  1287               	bcf	(1085/8)^080h,(1085)&7
+   488                           	line	25
+   489                           ;SPI.c: 25: SMP = 0;
+   490  077F  1394               	bcf	(1191/8)^080h,(1191)&7
+   491                           	line	26
+   492                           ;SPI.c: 26: CKE = 1;
+   493  0780  1714               	bsf	(1190/8)^080h,(1190)&7
+   494                           	line	29
+   495                           ;SPI.c: 29: CKP = 0;
+   496  0781  1283               	bcf	status, 5	;RP0=0, select bank0
+   497  0782  1303               	bcf	status, 6	;RP1=0, select bank0
+   498  0783  1214               	bcf	(164/8),(164)&7
+   499                           	line	30
+   500                           ;SPI.c: 30: SSPM3 = 0;
+   501  0784  1194               	bcf	(163/8),(163)&7
+   502                           	line	31
+   503                           ;SPI.c: 31: SSPM2 = 0;
+   504  0785  1114               	bcf	(162/8),(162)&7
+   505                           	line	32
+   506                           ;SPI.c: 32: SSPM1 = 0;
+   507  0786  1094               	bcf	(161/8),(161)&7
+   508                           	line	33
+   509                           ;SPI.c: 33: SSPM0 = 0;
+   510  0787  1014               	bcf	(160/8),(160)&7
+   511                           	line	34
+   512                           ;SPI.c: 34: SSPEN = 1;
+   513  0788  1694               	bsf	(165/8),(165)&7
+   514                           	line	35
+   515                           	
+   516  0789                     l693:	
+   517  0789  0008               	return
+   518                           	opt stack 0
+   519                           GLOBAL	__end_of_SPI_Master_Init
+   520  078A                     	__end_of_SPI_Master_Init:
+   521 ;; =============== function _SPI_Master_Init ends ============
+   522                           
+   523                           	signat	_SPI_Master_Init,88
+   524                           	global	_Custom_Delay_ms
+   525                           psect	text75,local,class=CODE,delta=2
+   526                           global __ptext75
+   527  079E                     __ptext75:
+   528                           
+   529 ;; *************** function _Custom_Delay_ms *****************
+   530 ;; Defined at:
+   531 ;;		line 7 in file "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   532 ;; Parameters:    Size  Location     Type
+   533 ;;  ms              2    0[COMMON] unsigned int 
+   534 ;; Auto vars:     Size  Location     Type
+   535 ;;  i               2    3[COMMON] unsigned int 
+   536 ;;  j               1    5[COMMON] unsigned char 
+   537 ;; Return value:  Size  Location     Type
+   538 ;;		None               void
+   539 ;; Registers used:
+   540 ;;		wreg, status,2, status,0
+   541 ;; Tracked objects:
+   542 ;;		On entry : 0/0
+   543 ;;		On exit  : 0/0
+   544 ;;		Unchanged: 0/0
+   545 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   546 ;;      Params:         2       0       0       0       0
+   547 ;;      Locals:         3       0       0       0       0
+   548 ;;      Temps:          1       0       0       0       0
+   549 ;;      Totals:         6       0       0       0       0
+   550 ;;Total ram usage:        6 bytes
+   551 ;; Hardware stack levels used:    1
+   552 ;; This function calls:
+   553 ;;		Nothing
+   554 ;; This function is called by:
+   555 ;;		_main
+   556 ;; This function uses a non-reentrant model
+   557 ;;
+   558                           psect	text75
+   559                           	file	"D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   560                           	line	7
+   561                           	global	__size_of_Custom_Delay_ms
+   562  002A                     	__size_of_Custom_Delay_ms	equ	__end_of_Custom_Delay_ms-_Custom_Delay_ms
+   563                           	
+   564  079E                     _Custom_Delay_ms:	
+   565                           	opt	stack 7
+   566                           ; Regs used in _Custom_Delay_ms: [wreg+status,2+status,0]
+   567                           	line	10
+   568                           	
+   569  079E                     l1074:	
+   570                           ;SPI.c: 8: unsigned int i;
+   571                           ;SPI.c: 9: unsigned char j;
+   572                           ;SPI.c: 10: for(i = 0; i < ms; i++) {
+   573  079E  01F3               	clrf	(Custom_Delay_ms@i)
+   574  079F  01F4               	clrf	(Custom_Delay_ms@i+1)
+   575  07A0  2FBC               	goto	l685
+   576                           	
+   577  07A1                     l686:	
+   578                           	line	12
+   579                           ;SPI.c: 12: for(j = 0; j < 110; j++) {
+   580  07A1  01F5               	clrf	(Custom_Delay_ms@j)
+   581                           	
+   582  07A2                     l1076:	
+   583  07A2  306E               	movlw	(06Eh)
+   584  07A3  0275               	subwf	(Custom_Delay_ms@j),w
+   585  07A4  1C03               	skipc
+   586  07A5  2FA7               	goto	u11
+   587  07A6  2FA8               	goto	u10
+   588  07A7                     u11:
+   589  07A7  2FAA               	goto	l687
+   590  07A8                     u10:
+   591  07A8  2FB6               	goto	l1084
+   592                           	
+   593  07A9                     l1078:	
+   594  07A9  2FB6               	goto	l1084
+   595                           	
+   596  07AA                     l687:	
+   597                           	line	13
+   598                           # 13 "D:\PIC\PIC16F877A\PIC\SPI\SPI.c"
+   599  07AA  0000               nop ;#
+   600                           psect	text75
+   601                           	line	12
+   602                           	
+   603  07AB                     l1080:	
+   604  07AB  3001               	movlw	(01h)
+   605  07AC  00F2               	movwf	(??_Custom_Delay_ms+0)+0
+   606  07AD  0872               	movf	(??_Custom_Delay_ms+0)+0,w
+   607  07AE  07F5               	addwf	(Custom_Delay_ms@j),f
+   608                           	
+   609  07AF                     l1082:	
+   610  07AF  306E               	movlw	(06Eh)
+   611  07B0  0275               	subwf	(Custom_Delay_ms@j),w
+   612  07B1  1C03               	skipc
+   613  07B2  2FB4               	goto	u21
+   614  07B3  2FB5               	goto	u20
+   615  07B4                     u21:
+   616  07B4  2FAA               	goto	l687
+   617  07B5                     u20:
+   618  07B5  2FB6               	goto	l1084
+   619                           	
+   620  07B6                     l688:	
+   621                           	line	10
+   622                           	
+   623  07B6                     l1084:	
+   624  07B6  3001               	movlw	low(01h)
+   625  07B7  07F3               	addwf	(Custom_Delay_ms@i),f
+   626  07B8  1803               	skipnc
+   627  07B9  0AF4               	incf	(Custom_Delay_ms@i+1),f
+   628  07BA  3000               	movlw	high(01h)
+   629  07BB  07F4               	addwf	(Custom_Delay_ms@i+1),f
+   630                           	
+   631  07BC                     l685:	
+   632  07BC  0871               	movf	(Custom_Delay_ms@ms+1),w
+   633  07BD  0274               	subwf	(Custom_Delay_ms@i+1),w
+   634  07BE  1D03               	skipz
+   635  07BF  2FC2               	goto	u35
+   636  07C0  0870               	movf	(Custom_Delay_ms@ms),w
+   637  07C1  0273               	subwf	(Custom_Delay_ms@i),w
+   638  07C2                     u35:
+   639  07C2  1C03               	skipc
+   640  07C3  2FC5               	goto	u31
+   641  07C4  2FC6               	goto	u30
+   642  07C5                     u31:
+   643  07C5  2FA1               	goto	l686
+   644  07C6                     u30:
+   645  07C6  2FC7               	goto	l690
+   646                           	
+   647  07C7                     l689:	
+   648                           	line	16
+   649                           	
+   650  07C7                     l690:	
+   651  07C7  0008               	return
+   652                           	opt stack 0
+   653                           GLOBAL	__end_of_Custom_Delay_ms
+   654  07C8                     	__end_of_Custom_Delay_ms:
+   655 ;; =============== function _Custom_Delay_ms ends ============
+   656                           
+   657                           	signat	_Custom_Delay_ms,4216
+   658                           psect	text76,local,class=CODE,delta=2
+   659                           global __ptext76
+   660  0000                     __ptext76:
+   661                           	global	btemp
+   662  007E                     	btemp set 07Eh
+   663                           
+   664                           	DABS	1,126,2	;btemp
+   665                           	global	wtemp0
+   666  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.81 build 7503 
+Symbol Table                                                                                   Mon Jun 15 09:47:21 2026
+
+         _SPI_Master_Init 077A                        _BF 04A0                        u10 07A8  
+                      u11 07A7                        u20 07B5                        u21 07B4  
+                      u30 07C6                        u31 07C5                        u40 0796  
+                      u41 0795                        u35 07C2                       l702 07CE  
+                     l703 07FC                       l704 07FD                       l705 07FD  
+                     l690 07C7                       l685 07BC                       l693 0789  
+                     l686 07A1                       l687 07AA                       _CKE 04A6  
+                     l688 07B6                       l696 0790                       l689 07C7  
+                     l697 0790                       l698 0797                       l699 079D  
+                     _CKP 00A4                       _SMP 04A7                      l1080 07AB  
+                    l1082 07AF                      l1074 079E                      l1090 0797  
+                    l1084 07B6                      l1076 07A2                      l1078 07A9  
+                    l1086 077A                      l1088 078B                      l1860 07CE  
+                    l1870 07F2                      l1862 07D4                      l1864 07DD  
+                    l1866 07E3                      l1858 07C8                      l1868 07EC  
+                    _main 07C8                      btemp 007E                      start 0000  
+        Custom_Delay_ms@i 0073          Custom_Delay_ms@j 0075                     ?_main 0070  
+                   _SSPM0 00A0                     _SSPM1 00A1                     _SSPM2 00A2  
+                   _SSPM3 00A3                     _SSPEN 00A5                     status 0003  
+                   wtemp0 007E   __end_of_SPI_Master_Init 078A        __size_of_SPI_Write 0014  
+            __end_of_main 0800                    ??_main 0076         Custom_Delay_ms@ms 0070  
+                  _TRISC3 043B                    _TRISC4 043C                    _TRISC5 043D  
+                  _SSPBUF 0013         __end_of_SPI_Write 079E          ?_SPI_Master_Init 0070  
+          __pcstackCOMMON 0070                __pmaintext 07C8  __size_of_Custom_Delay_ms 002A  
+           SPI_Write@data 0072      end_of_initialization 0776         ??_Custom_Delay_ms 0072  
+               _SPI_Write 078A       start_initialization 0776                ?_SPI_Write 0070  
+__size_of_SPI_Master_Init 0010               ??_SPI_Write 0070           _Custom_Delay_ms 079E  
+       ??_SPI_Master_Init 0070                  __ptext72 0000                  __ptext73 078A  
+                __ptext74 077A                  __ptext75 079E                  __ptext76 0000  
+ __end_of_Custom_Delay_ms 07C8             __size_of_main 0038          ?_Custom_Delay_ms 0070  
+   SPI_Write@flush_buffer 0071  

@@ -1,0 +1,1787 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.81 build 7503 
+                                                                                               Fri Dec 05 13:52:48 2025
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 7503
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 7503"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F877A
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           	FNCALL	_main,_lcd_init
+    43                           	FNCALL	_main,_keyinit
+    44                           	FNCALL	_main,_cmd
+    45                           	FNCALL	_main,_show
+    46                           	FNCALL	_main,_key
+    47                           	FNCALL	_main,_dat
+    48                           	FNCALL	_show,_dat
+    49                           	FNCALL	_lcd_init,_cmd
+    50                           	FNCALL	_dat,_lcd_delay
+    51                           	FNCALL	_cmd,_lcd_delay
+    52                           	FNROOT	_main
+    53                           	global	_keypad
+    54                           psect	idataBANK0,class=CODE,space=0,delta=2
+    55                           global __pidataBANK0
+    56  062A                     __pidataBANK0:
+    57                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+    58                           	line	24
+    59                           
+    60                           ;initializer for _keypad
+    61  062A  3437               	retlw	037h
+    62  062B  3438               	retlw	038h
+    63  062C  3439               	retlw	039h
+    64  062D  342F               	retlw	02Fh
+    65  062E  3434               	retlw	034h
+    66  062F  3435               	retlw	035h
+    67  0630  3436               	retlw	036h
+    68  0631  342A               	retlw	02Ah
+    69  0632  3431               	retlw	031h
+    70  0633  3432               	retlw	032h
+    71  0634  3433               	retlw	033h
+    72  0635  342D               	retlw	02Dh
+    73  0636  3423               	retlw	023h
+    74  0637  3430               	retlw	030h
+    75  0638  343D               	retlw	03Dh
+    76  0639  342B               	retlw	02Bh
+    77                           	global	_colloc
+    78                           	global	_rowloc
+    79                           	global	_PORTB
+    80  0006                     _PORTB	set	6
+    81                           	global	_PORTD
+    82  0008                     _PORTD	set	8
+    83                           	global	_RB0
+    84  0030                     _RB0	set	48
+    85                           	global	_RB1
+    86  0031                     _RB1	set	49
+    87                           	global	_RB2
+    88  0032                     _RB2	set	50
+    89                           	global	_RB3
+    90  0033                     _RB3	set	51
+    91                           	global	_RB4
+    92  0034                     _RB4	set	52
+    93                           	global	_RB5
+    94  0035                     _RB5	set	53
+    95                           	global	_RB6
+    96  0036                     _RB6	set	54
+    97                           	global	_RB7
+    98  0037                     _RB7	set	55
+    99                           	global	_RC0
+   100  0038                     _RC0	set	56
+   101                           	global	_RC1
+   102  0039                     _RC1	set	57
+   103                           	global	_OPTION_REG
+   104  0081                     _OPTION_REG	set	129
+   105                           	global	_TRISB
+   106  0086                     _TRISB	set	134
+   107                           	global	_TRISC
+   108  0087                     _TRISC	set	135
+   109                           	global	_TRISD
+   110  0088                     _TRISD	set	136
+   111                           psect	strings,class=STRING,delta=2
+   112                           global __pstrings
+   113  0003                     __pstrings:
+   114                           ;	global	stringdir,stringtab,__stringbase
+   115  0003                     stringtab:
+   116                           ;	String table - string pointers are 1 byte each
+   117  0003                     stringcode:stringdir:
+      + 0003                     stringdir:	
+   118  0003  3000               movlw high(stringdir)
+   119  0004  008A               movwf pclath
+   120  0005  0804               movf fsr,w
+   121  0006  0A84               incf fsr
+   122  0007  0782               	addwf pc
+   123  0008                     __stringbase:
+   124  0008  3400               	retlw	0
+   125                           psect	strings
+   126                           	
+   127  0009                     STR_1:	
+   128  0009  3445               	retlw	69	;'E'
+   129  000A  346E               	retlw	110	;'n'
+   130  000B  3474               	retlw	116	;'t'
+   131  000C  3465               	retlw	101	;'e'
+   132  000D  3472               	retlw	114	;'r'
+   133  000E  3420               	retlw	32	;' '
+   134  000F  3474               	retlw	116	;'t'
+   135  0010  3468               	retlw	104	;'h'
+   136  0011  3465               	retlw	101	;'e'
+   137  0012  3420               	retlw	32	;' '
+   138  0013  346B               	retlw	107	;'k'
+   139  0014  3465               	retlw	101	;'e'
+   140  0015  3479               	retlw	121	;'y'
+   141  0016  3400               	retlw	0
+   142                           psect	strings
+   143                           	file	"KEYPAD.as"
+   144                           	line	#
+   145                           psect cinit,class=CODE,delta=2
+   146                           global start_initialization
+   147  064B                     start_initialization:
+   148                           
+   149                           psect	bssCOMMON,class=COMMON,space=1
+   150                           global __pbssCOMMON
+   151  0077                     __pbssCOMMON:
+   152  0077                     _colloc:
+   153  0077                            ds      1
+   154                           
+   155  0078                     _rowloc:
+   156  0078                            ds      1
+   157                           
+   158                           psect	dataBANK0,class=BANK0,space=1
+   159                           global __pdataBANK0
+   160  0020                     __pdataBANK0:
+   161                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   162  0020                     _keypad:
+   163  0020                            ds      16
+   164                           
+   165                           ; Clear objects allocated to COMMON
+   166                           psect cinit,class=CODE,delta=2
+   167  064B  01F7               	clrf	((__pbssCOMMON)+0)&07Fh
+   168  064C  01F8               	clrf	((__pbssCOMMON)+1)&07Fh
+   169                           global btemp
+   170                           psect inittext,class=CODE,delta=2
+   171                           global init_fetch,btemp
+   172                           ;	Called with low address in FSR and high address in W
+   173  063A                     init_fetch:
+   174  063A  087E               	movf btemp,w
+   175  063B  008A               	movwf pclath
+   176  063C  087F               	movf btemp+1,w
+   177  063D  0082               	movwf pc
+   178                           global init_ram
+   179                           ;Called with:
+   180                           ;	high address of idata address in btemp 
+   181                           ;	low address of idata address in btemp+1 
+   182                           ;	low address of data in FSR
+   183                           ;	high address + 1 of data in btemp-1
+   184  063E                     init_ram:
+   185  063E  263A  120A  118A   	fcall init_fetch
+   186  0641  0080               	movwf indf,f
+   187  0642  0A84               	incf fsr,f
+   188  0643  0804               	movf fsr,w
+   189  0644  067D               	xorwf btemp-1,w
+   190  0645  1903               	btfsc status,2
+   191  0646  3400               	retlw 0
+   192  0647  0AFF               	incf btemp+1,f
+   193  0648  1903               	btfsc status,2
+   194  0649  0AFE               	incf btemp,f
+   195  064A  2E3E               	goto init_ram
+   196                           ; Initialize objects allocated to BANK0
+   197                           psect cinit,class=CODE,delta=2
+   198                           global init_ram, __pidataBANK0
+   199  064D  1383               	bcf	status, 7	;select IRP bank0
+   200  064E  3030               	movlw low(__pdataBANK0+16)
+   201  064F  00FD               	movwf btemp-1,f
+   202  0650  3006               	movlw high(__pidataBANK0)
+   203  0651  00FE               	movwf btemp,f
+   204  0652  302A               	movlw low(__pidataBANK0)
+   205  0653  00FF               	movwf btemp+1,f
+   206  0654  3020               	movlw low(__pdataBANK0)
+   207  0655  0084               	movwf fsr,f
+   208  0656  120A  118A  263E   	fcall init_ram
+              120A  118A         
+   209                           psect cinit,class=CODE,delta=2
+   210                           global end_of_initialization
+   211                           
+   212                           ;End of C runtime variable initialization code
+   213                           
+   214  065B                     end_of_initialization:
+   215  065B  0183               clrf status
+   216  065C  120A  118A  2EBD   ljmp _main	;jump to C main() function
+   217                           psect	cstackCOMMON,class=COMMON,space=1
+   218                           global __pcstackCOMMON
+   219  0070                     __pcstackCOMMON:
+   220                           	global	?_lcd_init
+   221  0070                     ?_lcd_init:	; 0 bytes @ 0x0
+   222                           	global	?_keyinit
+   223  0070                     ?_keyinit:	; 0 bytes @ 0x0
+   224                           	global	??_keyinit
+   225  0070                     ??_keyinit:	; 0 bytes @ 0x0
+   226                           	global	?_cmd
+   227  0070                     ?_cmd:	; 0 bytes @ 0x0
+   228                           	global	?_show
+   229  0070                     ?_show:	; 0 bytes @ 0x0
+   230                           	global	??_key
+   231  0070                     ??_key:	; 0 bytes @ 0x0
+   232                           	global	?_dat
+   233  0070                     ?_dat:	; 0 bytes @ 0x0
+   234                           	global	?_lcd_delay
+   235  0070                     ?_lcd_delay:	; 0 bytes @ 0x0
+   236                           	global	??_lcd_delay
+   237  0070                     ??_lcd_delay:	; 0 bytes @ 0x0
+   238                           	global	?_main
+   239  0070                     ?_main:	; 0 bytes @ 0x0
+   240                           	global	?_key
+   241  0070                     ?_key:	; 1 bytes @ 0x0
+   242                           	global	lcd_delay@lcd_delay
+   243  0070                     lcd_delay@lcd_delay:	; 2 bytes @ 0x0
+   244  0070                     	ds	2
+   245                           	global	??_cmd
+   246  0072                     ??_cmd:	; 0 bytes @ 0x2
+   247                           	global	??_dat
+   248  0072                     ??_dat:	; 0 bytes @ 0x2
+   249                           	global	cmd@a
+   250  0072                     cmd@a:	; 1 bytes @ 0x2
+   251                           	global	dat@b
+   252  0072                     dat@b:	; 1 bytes @ 0x2
+   253  0072                     	ds	1
+   254                           	global	??_lcd_init
+   255  0073                     ??_lcd_init:	; 0 bytes @ 0x3
+   256                           	global	??_show
+   257  0073                     ??_show:	; 0 bytes @ 0x3
+   258  0073                     	ds	1
+   259                           	global	show@s
+   260  0074                     show@s:	; 1 bytes @ 0x4
+   261  0074                     	ds	1
+   262                           	global	??_main
+   263  0075                     ??_main:	; 0 bytes @ 0x5
+   264  0075                     	ds	1
+   265                           	global	main@b
+   266  0076                     main@b:	; 1 bytes @ 0x6
+   267  0076                     	ds	1
+   268 ;;Data sizes: Strings 14, constant 0, data 16, bss 2, persistent 0 stack 0
+   269 ;;Auto spaces:   Size  Autos    Used
+   270 ;; COMMON          14      7       9
+   271 ;; BANK0           80      0      16
+   272 ;; BANK1           80      0       0
+   273 ;; BANK3           96      0       0
+   274 ;; BANK2           96      0       0
+   275                           
+   276 ;;
+   277 ;; Pointer list with targets:
+   278                           
+   279 ;; show@s	PTR unsigned char  size(1) Largest target is 14
+   280 ;;		 -> STR_1(CODE[14]), 
+   281 ;;
+   282                           
+   283                           
+   284 ;;
+   285 ;; Critical Paths under _main in COMMON
+   286 ;;
+   287 ;;   _main->_show
+   288 ;;   _show->_dat
+   289 ;;   _lcd_init->_cmd
+   290 ;;   _dat->_lcd_delay
+   291 ;;   _cmd->_lcd_delay
+   292 ;;
+   293 ;; Critical Paths under _main in BANK0
+   294 ;;
+   295 ;;   None.
+   296 ;;
+   297 ;; Critical Paths under _main in BANK1
+   298 ;;
+   299 ;;   None.
+   300 ;;
+   301 ;; Critical Paths under _main in BANK3
+   302 ;;
+   303 ;;   None.
+   304 ;;
+   305 ;; Critical Paths under _main in BANK2
+   306 ;;
+   307 ;;   None.
+   308                           
+   309 ;;
+   310 ;;Main: autosize = 0, tempsize = 1, incstack = 0, save=0
+   311 ;;
+   312                           
+   313 ;;
+   314 ;;Call Graph Tables:
+   315 ;;
+   316 ;; ---------------------------------------------------------------------------------
+   317 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   318 ;; ---------------------------------------------------------------------------------
+   319 ;; (0) _main                                                 2     2      0     225
+   320 ;;                                              5 COMMON     2     2      0
+   321 ;;                           _lcd_init
+   322 ;;                            _keyinit
+   323 ;;                                _cmd
+   324 ;;                               _show
+   325 ;;                                _key
+   326 ;;                                _dat
+   327 ;; ---------------------------------------------------------------------------------
+   328 ;; (1) _show                                                 2     2      0      75
+   329 ;;                                              3 COMMON     2     2      0
+   330 ;;                                _dat
+   331 ;; ---------------------------------------------------------------------------------
+   332 ;; (1) _lcd_init                                             0     0      0      45
+   333 ;;                                _cmd
+   334 ;; ---------------------------------------------------------------------------------
+   335 ;; (1) _dat                                                  1     1      0      45
+   336 ;;                                              2 COMMON     1     1      0
+   337 ;;                          _lcd_delay
+   338 ;; ---------------------------------------------------------------------------------
+   339 ;; (1) _cmd                                                  1     1      0      45
+   340 ;;                                              2 COMMON     1     1      0
+   341 ;;                          _lcd_delay
+   342 ;; ---------------------------------------------------------------------------------
+   343 ;; (2) _lcd_delay                                            2     2      0      30
+   344 ;;                                              0 COMMON     2     2      0
+   345 ;; ---------------------------------------------------------------------------------
+   346 ;; (1) _key                                                  3     3      0       0
+   347 ;;                                              0 COMMON     3     3      0
+   348 ;; ---------------------------------------------------------------------------------
+   349 ;; (1) _keyinit                                              1     1      0       0
+   350 ;;                                              0 COMMON     1     1      0
+   351 ;; ---------------------------------------------------------------------------------
+   352 ;; Estimated maximum stack depth 2
+   353 ;; ---------------------------------------------------------------------------------
+   354                           
+   355 ;; Call Graph Graphs:
+   356                           
+   357 ;; _main (ROOT)
+   358 ;;   _lcd_init
+   359 ;;     _cmd
+   360 ;;       _lcd_delay
+   361 ;;   _keyinit
+   362 ;;   _cmd
+   363 ;;     _lcd_delay
+   364 ;;   _show
+   365 ;;     _dat
+   366 ;;       _lcd_delay
+   367 ;;   _key
+   368 ;;   _dat
+   369 ;;     _lcd_delay
+   370 ;;
+   371                           
+   372 ;; Address spaces:
+   373                           
+   374 ;;Name               Size   Autos  Total    Cost      Usage
+   375 ;;BANK3               60      0       0       9        0.0%
+   376 ;;BITBANK3            60      0       0       8        0.0%
+   377 ;;SFR3                 0      0       0       4        0.0%
+   378 ;;BITSFR3              0      0       0       4        0.0%
+   379 ;;BANK2               60      0       0      11        0.0%
+   380 ;;BITBANK2            60      0       0      10        0.0%
+   381 ;;SFR2                 0      0       0       5        0.0%
+   382 ;;BITSFR2              0      0       0       5        0.0%
+   383 ;;SFR1                 0      0       0       2        0.0%
+   384 ;;BITSFR1              0      0       0       2        0.0%
+   385 ;;BANK1               50      0       0       7        0.0%
+   386 ;;BITBANK1            50      0       0       6        0.0%
+   387 ;;CODE                 0      0       0       0        0.0%
+   388 ;;DATA                 0      0      1C      12        0.0%
+   389 ;;ABS                  0      0      19       3        0.0%
+   390 ;;NULL                 0      0       0       0        0.0%
+   391 ;;STACK                0      0       3       2        0.0%
+   392 ;;BANK0               50      0      10       5       20.0%
+   393 ;;BITBANK0            50      0       0       4        0.0%
+   394 ;;SFR0                 0      0       0       1        0.0%
+   395 ;;BITSFR0              0      0       0       1        0.0%
+   396 ;;COMMON               E      7       9       1       64.3%
+   397 ;;BITCOMMON            E      0       0       0        0.0%
+   398 ;;EEDATA             100      0       0       0        0.0%
+   399                           
+   400                           	global	_main
+   401                           psect	maintext,global,class=CODE,delta=2
+   402                           global __pmaintext
+   403  06BD                     __pmaintext:
+   404                           
+   405 ;; *************** function _main *****************
+   406 ;; Defined at:
+   407 ;;		line 28 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   408 ;; Parameters:    Size  Location     Type
+   409 ;;		None
+   410 ;; Auto vars:     Size  Location     Type
+   411 ;;  b               1    6[COMMON] unsigned char 
+   412 ;; Return value:  Size  Location     Type
+   413 ;;		None               void
+   414 ;; Registers used:
+   415 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   416 ;; Tracked objects:
+   417 ;;		On entry : 17F/0
+   418 ;;		On exit  : 0/0
+   419 ;;		Unchanged: 0/0
+   420 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   421 ;;      Params:         0       0       0       0       0
+   422 ;;      Locals:         1       0       0       0       0
+   423 ;;      Temps:          1       0       0       0       0
+   424 ;;      Totals:         2       0       0       0       0
+   425 ;;Total ram usage:        2 bytes
+   426 ;; Hardware stack levels required when called:    3
+   427 ;; This function calls:
+   428 ;;		_lcd_init
+   429 ;;		_keyinit
+   430 ;;		_cmd
+   431 ;;		_show
+   432 ;;		_key
+   433 ;;		_dat
+   434 ;; This function is called by:
+   435 ;;		Startup code after reset
+   436 ;; This function uses a non-reentrant model
+   437 ;;
+   438                           psect	maintext
+   439                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   440                           	line	28
+   441                           	global	__size_of_main
+   442  0034                     	__size_of_main	equ	__end_of_main-_main
+   443                           	
+   444  06BD                     _main:	
+   445                           	opt	stack 5
+   446                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   447                           	line	30
+   448                           	
+   449  06BD                     l2031:	
+   450                           ;Keypad.c: 30: TRISD=0;
+   451  06BD  1683               	bsf	status, 5	;RP0=1, select bank1
+   452  06BE  1303               	bcf	status, 6	;RP1=0, select bank1
+   453  06BF  0188               	clrf	(136)^080h	;volatile
+   454                           	line	31
+   455                           ;Keypad.c: 31: TRISC=0;
+   456  06C0  0187               	clrf	(135)^080h	;volatile
+   457                           	line	32
+   458                           	
+   459  06C1                     l2033:	
+   460                           ;Keypad.c: 32: lcd_init();
+   461  06C1  120A  118A  267D   	fcall	_lcd_init
+              120A  118A         
+   462                           	line	33
+   463                           	
+   464  06C6                     l2035:	
+   465                           ;Keypad.c: 33: keyinit();
+   466  06C6  120A  118A  2601   	fcall	_keyinit
+              120A  118A         
+   467                           	line	35
+   468                           	
+   469  06CB                     l2037:	
+   470                           ;Keypad.c: 34: unsigned char b;
+   471                           ;Keypad.c: 35: cmd(0x80);
+   472  06CB  3080               	movlw	(080h)
+   473  06CC  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   474                           	line	36
+   475                           	
+   476  06D1                     l2039:	
+   477                           ;Keypad.c: 36: show("Enter the key");
+   478  06D1  3001               	movlw	((STR_1-__stringbase))&0ffh
+   479  06D2  120A  118A  269C   	fcall	_show
+              120A  118A         
+   480  06D7  2ED8               	goto	l2041
+   481                           	line	37
+   482                           ;Keypad.c: 37: while(1)
+   483                           	
+   484  06D8                     l705:	
+   485                           	line	39
+   486                           	
+   487  06D8                     l2041:	
+   488                           ;Keypad.c: 38: {
+   489                           ;Keypad.c: 39: cmd(0xc7);
+   490  06D8  30C7               	movlw	(0C7h)
+   491  06D9  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   492                           	line	40
+   493                           	
+   494  06DE                     l2043:	
+   495                           ;Keypad.c: 40: b=key();
+   496  06DE  120A  118A  26F1   	fcall	_key
+              120A  118A         
+   497  06E3  00F5               	movwf	(??_main+0)+0
+   498  06E4  0875               	movf	(??_main+0)+0,w
+   499  06E5  00F6               	movwf	(main@b)
+   500                           	line	41
+   501                           	
+   502  06E6                     l2045:	
+   503                           ;Keypad.c: 41: dat(b);
+   504  06E6  0876               	movf	(main@b),w
+   505  06E7  120A  118A  261A   	fcall	_dat
+              120A  118A         
+   506  06EC  2ED8               	goto	l2041
+   507                           	line	42
+   508                           	
+   509  06ED                     l706:	
+   510                           	line	37
+   511  06ED  2ED8               	goto	l2041
+   512                           	
+   513  06EE                     l707:	
+   514                           	line	43
+   515                           	
+   516  06EE                     l708:	
+   517                           	global	start
+   518  06EE  120A  118A  2800   	ljmp	start
+   519                           	opt stack 0
+   520                           GLOBAL	__end_of_main
+   521  06F1                     	__end_of_main:
+   522 ;; =============== function _main ends ============
+   523                           
+   524                           	signat	_main,88
+   525                           	global	_show
+   526                           psect	text115,local,class=CODE,delta=2
+   527                           global __ptext115
+   528  069C                     __ptext115:
+   529                           
+   530 ;; *************** function _show *****************
+   531 ;; Defined at:
+   532 ;;		line 74 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   533 ;; Parameters:    Size  Location     Type
+   534 ;;  s               1    wreg     PTR unsigned char 
+   535 ;;		 -> STR_1(14), 
+   536 ;; Auto vars:     Size  Location     Type
+   537 ;;  s               1    4[COMMON] PTR unsigned char 
+   538 ;;		 -> STR_1(14), 
+   539 ;; Return value:  Size  Location     Type
+   540 ;;		None               void
+   541 ;; Registers used:
+   542 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   543 ;; Tracked objects:
+   544 ;;		On entry : 0/0
+   545 ;;		On exit  : 0/0
+   546 ;;		Unchanged: 0/0
+   547 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   548 ;;      Params:         0       0       0       0       0
+   549 ;;      Locals:         1       0       0       0       0
+   550 ;;      Temps:          1       0       0       0       0
+   551 ;;      Totals:         2       0       0       0       0
+   552 ;;Total ram usage:        2 bytes
+   553 ;; Hardware stack levels used:    1
+   554 ;; Hardware stack levels required when called:    2
+   555 ;; This function calls:
+   556 ;;		_dat
+   557 ;; This function is called by:
+   558 ;;		_main
+   559 ;; This function uses a non-reentrant model
+   560 ;;
+   561                           psect	text115
+   562                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   563                           	line	74
+   564                           	global	__size_of_show
+   565  0021                     	__size_of_show	equ	__end_of_show-_show
+   566                           	
+   567  069C                     _show:	
+   568                           	opt	stack 5
+   569                           ; Regs used in _show: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   570                           ;show@s stored from wreg
+   571  069C  00F4               	movwf	(show@s)
+   572                           	line	75
+   573                           	
+   574  069D                     l2023:	
+   575                           ;Keypad.c: 75: while(*s)
+   576  069D  2EAF               	goto	l2029
+   577                           	
+   578  069E                     l721:	
+   579                           	line	77
+   580                           	
+   581  069E                     l2025:	
+   582                           ;Keypad.c: 76: {
+   583                           ;Keypad.c: 77: dat(*s++);
+   584  069E  0874               	movf	(show@s),w
+   585  069F  0084               	movwf	fsr0
+   586  06A0  120A  118A  2003   	fcall	stringdir
+              120A  118A         
+   587  06A5  120A  118A  261A   	fcall	_dat
+              120A  118A         
+   588                           	
+   589  06AA                     l2027:	
+   590  06AA  3001               	movlw	(01h)
+   591  06AB  00F3               	movwf	(??_show+0)+0
+   592  06AC  0873               	movf	(??_show+0)+0,w
+   593  06AD  07F4               	addwf	(show@s),f
+   594  06AE  2EAF               	goto	l2029
+   595                           	line	78
+   596                           	
+   597  06AF                     l720:	
+   598                           	line	75
+   599                           	
+   600  06AF                     l2029:	
+   601  06AF  0874               	movf	(show@s),w
+   602  06B0  0084               	movwf	fsr0
+   603  06B1  120A  118A  2003   	fcall	stringdir
+              120A  118A         
+   604  06B6  3800               	iorlw	0
+   605  06B7  1D03               	skipz
+   606  06B8  2EBA               	goto	u2641
+   607  06B9  2EBB               	goto	u2640
+   608  06BA                     u2641:
+   609  06BA  2E9E               	goto	l2025
+   610  06BB                     u2640:
+   611  06BB  2EBC               	goto	l723
+   612                           	
+   613  06BC                     l722:	
+   614                           	line	79
+   615                           	
+   616  06BC                     l723:	
+   617  06BC  0008               	return
+   618                           	opt stack 0
+   619                           GLOBAL	__end_of_show
+   620  06BD                     	__end_of_show:
+   621 ;; =============== function _show ends ============
+   622                           
+   623                           	signat	_show,4216
+   624                           	global	_lcd_init
+   625                           psect	text116,local,class=CODE,delta=2
+   626                           global __ptext116
+   627  067D                     __ptext116:
+   628                           
+   629 ;; *************** function _lcd_init *****************
+   630 ;; Defined at:
+   631 ;;		line 46 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   632 ;; Parameters:    Size  Location     Type
+   633 ;;		None
+   634 ;; Auto vars:     Size  Location     Type
+   635 ;;		None
+   636 ;; Return value:  Size  Location     Type
+   637 ;;		None               void
+   638 ;; Registers used:
+   639 ;;		wreg, status,2, status,0, pclath, cstack
+   640 ;; Tracked objects:
+   641 ;;		On entry : 0/0
+   642 ;;		On exit  : 0/0
+   643 ;;		Unchanged: 0/0
+   644 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   645 ;;      Params:         0       0       0       0       0
+   646 ;;      Locals:         0       0       0       0       0
+   647 ;;      Temps:          0       0       0       0       0
+   648 ;;      Totals:         0       0       0       0       0
+   649 ;;Total ram usage:        0 bytes
+   650 ;; Hardware stack levels used:    1
+   651 ;; Hardware stack levels required when called:    2
+   652 ;; This function calls:
+   653 ;;		_cmd
+   654 ;; This function is called by:
+   655 ;;		_main
+   656 ;; This function uses a non-reentrant model
+   657 ;;
+   658                           psect	text116
+   659                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   660                           	line	46
+   661                           	global	__size_of_lcd_init
+   662  001F                     	__size_of_lcd_init	equ	__end_of_lcd_init-_lcd_init
+   663                           	
+   664  067D                     _lcd_init:	
+   665                           	opt	stack 5
+   666                           ; Regs used in _lcd_init: [wreg+status,2+status,0+pclath+cstack]
+   667                           	line	47
+   668                           	
+   669  067D                     l2021:	
+   670                           ;Keypad.c: 47: cmd(0x02);
+   671  067D  3002               	movlw	(02h)
+   672  067E  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   673                           	line	48
+   674                           ;Keypad.c: 48: cmd(0x38);
+   675  0683  3038               	movlw	(038h)
+   676  0684  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   677                           	line	49
+   678                           ;Keypad.c: 49: cmd(0x0c);
+   679  0689  300C               	movlw	(0Ch)
+   680  068A  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   681                           	line	50
+   682                           ;Keypad.c: 50: cmd(0x06);
+   683  068F  3006               	movlw	(06h)
+   684  0690  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   685                           	line	51
+   686                           ;Keypad.c: 51: cmd(0x80);
+   687  0695  3080               	movlw	(080h)
+   688  0696  120A  118A  260A   	fcall	_cmd
+              120A  118A         
+   689                           	line	52
+   690                           	
+   691  069B                     l711:	
+   692  069B  0008               	return
+   693                           	opt stack 0
+   694                           GLOBAL	__end_of_lcd_init
+   695  069C                     	__end_of_lcd_init:
+   696 ;; =============== function _lcd_init ends ============
+   697                           
+   698                           	signat	_lcd_init,88
+   699                           	global	_dat
+   700                           psect	text117,local,class=CODE,delta=2
+   701                           global __ptext117
+   702  061A                     __ptext117:
+   703                           
+   704 ;; *************** function _dat *****************
+   705 ;; Defined at:
+   706 ;;		line 64 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   707 ;; Parameters:    Size  Location     Type
+   708 ;;  b               1    wreg     unsigned char 
+   709 ;; Auto vars:     Size  Location     Type
+   710 ;;  b               1    2[COMMON] unsigned char 
+   711 ;; Return value:  Size  Location     Type
+   712 ;;		None               void
+   713 ;; Registers used:
+   714 ;;		wreg, status,2, status,0, pclath, cstack
+   715 ;; Tracked objects:
+   716 ;;		On entry : 0/0
+   717 ;;		On exit  : 0/0
+   718 ;;		Unchanged: 0/0
+   719 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   720 ;;      Params:         0       0       0       0       0
+   721 ;;      Locals:         1       0       0       0       0
+   722 ;;      Temps:          0       0       0       0       0
+   723 ;;      Totals:         1       0       0       0       0
+   724 ;;Total ram usage:        1 bytes
+   725 ;; Hardware stack levels used:    1
+   726 ;; Hardware stack levels required when called:    1
+   727 ;; This function calls:
+   728 ;;		_lcd_delay
+   729 ;; This function is called by:
+   730 ;;		_main
+   731 ;;		_show
+   732 ;; This function uses a non-reentrant model
+   733 ;;
+   734                           psect	text117
+   735                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   736                           	line	64
+   737                           	global	__size_of_dat
+   738  0010                     	__size_of_dat	equ	__end_of_dat-_dat
+   739                           	
+   740  061A                     _dat:	
+   741                           	opt	stack 6
+   742                           ; Regs used in _dat: [wreg+status,2+status,0+pclath+cstack]
+   743                           ;dat@b stored from wreg
+   744  061A  00F2               	movwf	(dat@b)
+   745                           	line	65
+   746                           	
+   747  061B                     l2011:	
+   748                           ;Keypad.c: 65: PORTD=b;
+   749  061B  0872               	movf	(dat@b),w
+   750  061C  1283               	bcf	status, 5	;RP0=0, select bank0
+   751  061D  1303               	bcf	status, 6	;RP1=0, select bank0
+   752  061E  0088               	movwf	(8)	;volatile
+   753                           	line	66
+   754                           	
+   755  061F                     l2013:	
+   756                           ;Keypad.c: 66: RC0=1;
+   757  061F  1407               	bsf	(56/8),(56)&7
+   758                           	line	67
+   759                           	
+   760  0620                     l2015:	
+   761                           ;Keypad.c: 67: RC1=1;
+   762  0620  1487               	bsf	(57/8),(57)&7
+   763                           	line	68
+   764                           	
+   765  0621                     l2017:	
+   766                           ;Keypad.c: 68: lcd_delay();
+   767  0621  120A  118A  265F   	fcall	_lcd_delay
+              120A  118A         
+   768                           	line	69
+   769                           	
+   770  0626                     l2019:	
+   771                           ;Keypad.c: 69: RC1=0;
+   772  0626  1283               	bcf	status, 5	;RP0=0, select bank0
+   773  0627  1303               	bcf	status, 6	;RP1=0, select bank0
+   774  0628  1087               	bcf	(57/8),(57)&7
+   775                           	line	70
+   776                           	
+   777  0629                     l717:	
+   778  0629  0008               	return
+   779                           	opt stack 0
+   780                           GLOBAL	__end_of_dat
+   781  062A                     	__end_of_dat:
+   782 ;; =============== function _dat ends ============
+   783                           
+   784                           	signat	_dat,4216
+   785                           	global	_cmd
+   786                           psect	text118,local,class=CODE,delta=2
+   787                           global __ptext118
+   788  060A                     __ptext118:
+   789                           
+   790 ;; *************** function _cmd *****************
+   791 ;; Defined at:
+   792 ;;		line 55 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   793 ;; Parameters:    Size  Location     Type
+   794 ;;  a               1    wreg     unsigned char 
+   795 ;; Auto vars:     Size  Location     Type
+   796 ;;  a               1    2[COMMON] unsigned char 
+   797 ;; Return value:  Size  Location     Type
+   798 ;;		None               void
+   799 ;; Registers used:
+   800 ;;		wreg, status,2, status,0, pclath, cstack
+   801 ;; Tracked objects:
+   802 ;;		On entry : 0/0
+   803 ;;		On exit  : 0/0
+   804 ;;		Unchanged: 0/0
+   805 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   806 ;;      Params:         0       0       0       0       0
+   807 ;;      Locals:         1       0       0       0       0
+   808 ;;      Temps:          0       0       0       0       0
+   809 ;;      Totals:         1       0       0       0       0
+   810 ;;Total ram usage:        1 bytes
+   811 ;; Hardware stack levels used:    1
+   812 ;; Hardware stack levels required when called:    1
+   813 ;; This function calls:
+   814 ;;		_lcd_delay
+   815 ;; This function is called by:
+   816 ;;		_main
+   817 ;;		_lcd_init
+   818 ;; This function uses a non-reentrant model
+   819 ;;
+   820                           psect	text118
+   821                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   822                           	line	55
+   823                           	global	__size_of_cmd
+   824  0010                     	__size_of_cmd	equ	__end_of_cmd-_cmd
+   825                           	
+   826  060A                     _cmd:	
+   827                           	opt	stack 6
+   828                           ; Regs used in _cmd: [wreg+status,2+status,0+pclath+cstack]
+   829                           ;cmd@a stored from wreg
+   830  060A  00F2               	movwf	(cmd@a)
+   831                           	line	56
+   832                           	
+   833  060B                     l2001:	
+   834                           ;Keypad.c: 56: PORTD=a;
+   835  060B  0872               	movf	(cmd@a),w
+   836  060C  1283               	bcf	status, 5	;RP0=0, select bank0
+   837  060D  1303               	bcf	status, 6	;RP1=0, select bank0
+   838  060E  0088               	movwf	(8)	;volatile
+   839                           	line	57
+   840                           	
+   841  060F                     l2003:	
+   842                           ;Keypad.c: 57: RC0=0;
+   843  060F  1007               	bcf	(56/8),(56)&7
+   844                           	line	58
+   845                           	
+   846  0610                     l2005:	
+   847                           ;Keypad.c: 58: RC1=1;
+   848  0610  1487               	bsf	(57/8),(57)&7
+   849                           	line	59
+   850                           	
+   851  0611                     l2007:	
+   852                           ;Keypad.c: 59: lcd_delay();
+   853  0611  120A  118A  265F   	fcall	_lcd_delay
+              120A  118A         
+   854                           	line	60
+   855                           	
+   856  0616                     l2009:	
+   857                           ;Keypad.c: 60: RC1=0;
+   858  0616  1283               	bcf	status, 5	;RP0=0, select bank0
+   859  0617  1303               	bcf	status, 6	;RP1=0, select bank0
+   860  0618  1087               	bcf	(57/8),(57)&7
+   861                           	line	61
+   862                           	
+   863  0619                     l714:	
+   864  0619  0008               	return
+   865                           	opt stack 0
+   866                           GLOBAL	__end_of_cmd
+   867  061A                     	__end_of_cmd:
+   868 ;; =============== function _cmd ends ============
+   869                           
+   870                           	signat	_cmd,4216
+   871                           	global	_lcd_delay
+   872                           psect	text119,local,class=CODE,delta=2
+   873                           global __ptext119
+   874  065F                     __ptext119:
+   875                           
+   876 ;; *************** function _lcd_delay *****************
+   877 ;; Defined at:
+   878 ;;		line 83 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   879 ;; Parameters:    Size  Location     Type
+   880 ;;		None
+   881 ;; Auto vars:     Size  Location     Type
+   882 ;;  lcd_delay       2    0[COMMON] unsigned int 
+   883 ;; Return value:  Size  Location     Type
+   884 ;;		None               void
+   885 ;; Registers used:
+   886 ;;		wreg, status,2
+   887 ;; Tracked objects:
+   888 ;;		On entry : 0/0
+   889 ;;		On exit  : 0/0
+   890 ;;		Unchanged: 0/0
+   891 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   892 ;;      Params:         0       0       0       0       0
+   893 ;;      Locals:         2       0       0       0       0
+   894 ;;      Temps:          0       0       0       0       0
+   895 ;;      Totals:         2       0       0       0       0
+   896 ;;Total ram usage:        2 bytes
+   897 ;; Hardware stack levels used:    1
+   898 ;; This function calls:
+   899 ;;		Nothing
+   900 ;; This function is called by:
+   901 ;;		_cmd
+   902 ;;		_dat
+   903 ;; This function uses a non-reentrant model
+   904 ;;
+   905                           psect	text119
+   906                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   907                           	line	83
+   908                           	global	__size_of_lcd_delay
+   909  001E                     	__size_of_lcd_delay	equ	__end_of_lcd_delay-_lcd_delay
+   910                           	
+   911  065F                     _lcd_delay:	
+   912                           	opt	stack 6
+   913                           ; Regs used in _lcd_delay: [wreg+status,2]
+   914                           	line	85
+   915                           	
+   916  065F                     l1227:	
+   917                           ;Keypad.c: 84: unsigned int lcd_delay;
+   918                           ;Keypad.c: 85: for(lcd_delay=0;lcd_delay<=1000;lcd_delay++);
+   919  065F  01F0               	clrf	(lcd_delay@lcd_delay)
+   920  0660  01F1               	clrf	(lcd_delay@lcd_delay+1)
+   921                           	
+   922  0661                     l1229:	
+   923  0661  3003               	movlw	high(03E9h)
+   924  0662  0271               	subwf	(lcd_delay@lcd_delay+1),w
+   925  0663  30E9               	movlw	low(03E9h)
+   926  0664  1903               	skipnz
+   927  0665  0270               	subwf	(lcd_delay@lcd_delay),w
+   928  0666  1C03               	skipc
+   929  0667  2E69               	goto	u491
+   930  0668  2E6A               	goto	u490
+   931  0669                     u491:
+   932  0669  2E6C               	goto	l1233
+   933  066A                     u490:
+   934  066A  2E7C               	goto	l728
+   935                           	
+   936  066B                     l1231:	
+   937  066B  2E7C               	goto	l728
+   938                           	
+   939  066C                     l726:	
+   940                           	
+   941  066C                     l1233:	
+   942  066C  3001               	movlw	low(01h)
+   943  066D  07F0               	addwf	(lcd_delay@lcd_delay),f
+   944  066E  1803               	skipnc
+   945  066F  0AF1               	incf	(lcd_delay@lcd_delay+1),f
+   946  0670  3000               	movlw	high(01h)
+   947  0671  07F1               	addwf	(lcd_delay@lcd_delay+1),f
+   948  0672  3003               	movlw	high(03E9h)
+   949  0673  0271               	subwf	(lcd_delay@lcd_delay+1),w
+   950  0674  30E9               	movlw	low(03E9h)
+   951  0675  1903               	skipnz
+   952  0676  0270               	subwf	(lcd_delay@lcd_delay),w
+   953  0677  1C03               	skipc
+   954  0678  2E7A               	goto	u501
+   955  0679  2E7B               	goto	u500
+   956  067A                     u501:
+   957  067A  2E6C               	goto	l1233
+   958  067B                     u500:
+   959  067B  2E7C               	goto	l728
+   960                           	
+   961  067C                     l727:	
+   962                           	line	86
+   963                           	
+   964  067C                     l728:	
+   965  067C  0008               	return
+   966                           	opt stack 0
+   967                           GLOBAL	__end_of_lcd_delay
+   968  067D                     	__end_of_lcd_delay:
+   969 ;; =============== function _lcd_delay ends ============
+   970                           
+   971                           	signat	_lcd_delay,88
+   972                           	global	_key
+   973                           psect	text120,local,class=CODE,delta=2
+   974                           global __ptext120
+   975  06F1                     __ptext120:
+   976                           
+   977 ;; *************** function _key *****************
+   978 ;; Defined at:
+   979 ;;		line 97 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+   980 ;; Parameters:    Size  Location     Type
+   981 ;;		None
+   982 ;; Auto vars:     Size  Location     Type
+   983 ;;		None
+   984 ;; Return value:  Size  Location     Type
+   985 ;;                  1    wreg      unsigned char 
+   986 ;; Registers used:
+   987 ;;		wreg, fsr0l, fsr0h, status,2, status,0
+   988 ;; Tracked objects:
+   989 ;;		On entry : 0/0
+   990 ;;		On exit  : 0/0
+   991 ;;		Unchanged: 0/0
+   992 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   993 ;;      Params:         0       0       0       0       0
+   994 ;;      Locals:         0       0       0       0       0
+   995 ;;      Temps:          3       0       0       0       0
+   996 ;;      Totals:         3       0       0       0       0
+   997 ;;Total ram usage:        3 bytes
+   998 ;; Hardware stack levels used:    1
+   999 ;; This function calls:
+  1000 ;;		Nothing
+  1001 ;; This function is called by:
+  1002 ;;		_main
+  1003 ;; This function uses a non-reentrant model
+  1004 ;;
+  1005                           psect	text120
+  1006                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+  1007                           	line	97
+  1008                           	global	__size_of_key
+  1009  010F                     	__size_of_key	equ	__end_of_key-_key
+  1010                           	
+  1011  06F1                     _key:	
+  1012                           	opt	stack 7
+  1013                           ; Regs used in _key: [wreg-fsr0h+status,2+status,0]
+  1014                           	line	98
+  1015                           	
+  1016  06F1                     l1141:	
+  1017                           ;Keypad.c: 98: PORTB=0X00;
+  1018  06F1  1283               	bcf	status, 5	;RP0=0, select bank0
+  1019  06F2  1303               	bcf	status, 6	;RP1=0, select bank0
+  1020  06F3  0186               	clrf	(6)	;volatile
+  1021                           	line	99
+  1022                           ;Keypad.c: 99: while(RB4&&RB5&&RB6&&RB7);
+  1023  06F4  2EF5               	goto	l734
+  1024                           	
+  1025  06F5                     l735:	
+  1026                           	
+  1027  06F5                     l734:	
+  1028  06F5  1E06               	btfss	(52/8),(52)&7
+  1029  06F6  2EF8               	goto	u11
+  1030  06F7  2EF9               	goto	u10
+  1031  06F8                     u11:
+  1032  06F8  2F77               	goto	l739
+  1033  06F9                     u10:
+  1034                           	
+  1035  06F9                     l1143:	
+  1036  06F9  1E86               	btfss	(53/8),(53)&7
+  1037  06FA  2EFC               	goto	u21
+  1038  06FB  2EFD               	goto	u20
+  1039  06FC                     u21:
+  1040  06FC  2F77               	goto	l739
+  1041  06FD                     u20:
+  1042                           	
+  1043  06FD                     l1145:	
+  1044  06FD  1F06               	btfss	(54/8),(54)&7
+  1045  06FE  2F00               	goto	u31
+  1046  06FF  2F01               	goto	u30
+  1047  0700                     u31:
+  1048  0700  2F77               	goto	l739
+  1049  0701                     u30:
+  1050                           	
+  1051  0701                     l1147:	
+  1052  0701  1B86               	btfsc	(55/8),(55)&7
+  1053  0702  2F04               	goto	u41
+  1054  0703  2F05               	goto	u40
+  1055  0704                     u41:
+  1056  0704  2EF5               	goto	l734
+  1057  0705                     u40:
+  1058  0705  2F77               	goto	l739
+  1059                           	
+  1060  0706                     l737:	
+  1061  0706  2F77               	goto	l739
+  1062                           	
+  1063  0707                     l738:	
+  1064                           	line	100
+  1065                           ;Keypad.c: 100: while(!RB4||!RB5||!RB6||!RB7)
+  1066  0707  2F77               	goto	l739
+  1067                           	
+  1068  0708                     l740:	
+  1069                           	line	102
+  1070                           ;Keypad.c: 101: {
+  1071                           ;Keypad.c: 102: RB0=0;
+  1072  0708  1006               	bcf	(48/8),(48)&7
+  1073                           	line	103
+  1074                           ;Keypad.c: 103: RB1=RB2=RB3=1;
+  1075  0709  1586               	bsf	(51/8),(51)&7
+  1076  070A  1986               	btfsc	(51/8),(51)&7
+  1077  070B  2F0D               	goto	u51
+  1078  070C  2F11               	goto	u50
+  1079                           	
+  1080  070D                     u51:
+  1081  070D  1283               	bcf	status, 5	;RP0=0, select bank0
+  1082  070E  1303               	bcf	status, 6	;RP1=0, select bank0
+  1083  070F  1506               	bsf	(50/8),(50)&7
+  1084  0710  2F14               	goto	u64
+  1085  0711                     u50:
+  1086  0711  1283               	bcf	status, 5	;RP0=0, select bank0
+  1087  0712  1303               	bcf	status, 6	;RP1=0, select bank0
+  1088  0713  1106               	bcf	(50/8),(50)&7
+  1089  0714                     u64:
+  1090  0714  1906               	btfsc	(50/8),(50)&7
+  1091  0715  2F17               	goto	u61
+  1092  0716  2F1B               	goto	u60
+  1093                           	
+  1094  0717                     u61:
+  1095  0717  1283               	bcf	status, 5	;RP0=0, select bank0
+  1096  0718  1303               	bcf	status, 6	;RP1=0, select bank0
+  1097  0719  1486               	bsf	(49/8),(49)&7
+  1098  071A  2F1E               	goto	u74
+  1099  071B                     u60:
+  1100  071B  1283               	bcf	status, 5	;RP0=0, select bank0
+  1101  071C  1303               	bcf	status, 6	;RP1=0, select bank0
+  1102  071D  1086               	bcf	(49/8),(49)&7
+  1103  071E                     u74:
+  1104                           	line	104
+  1105                           ;Keypad.c: 104: if(!RB4||!RB5||!RB6||!RB7)
+  1106  071E  1E06               	btfss	(52/8),(52)&7
+  1107  071F  2F21               	goto	u81
+  1108  0720  2F22               	goto	u80
+  1109  0721                     u81:
+  1110  0721  2F2E               	goto	l743
+  1111  0722                     u80:
+  1112                           	
+  1113  0722                     l1149:	
+  1114  0722  1E86               	btfss	(53/8),(53)&7
+  1115  0723  2F25               	goto	u91
+  1116  0724  2F26               	goto	u90
+  1117  0725                     u91:
+  1118  0725  2F2E               	goto	l743
+  1119  0726                     u90:
+  1120                           	
+  1121  0726                     l1151:	
+  1122  0726  1F06               	btfss	(54/8),(54)&7
+  1123  0727  2F29               	goto	u101
+  1124  0728  2F2A               	goto	u100
+  1125  0729                     u101:
+  1126  0729  2F2E               	goto	l743
+  1127  072A                     u100:
+  1128                           	
+  1129  072A                     l1153:	
+  1130  072A  1B86               	btfsc	(55/8),(55)&7
+  1131  072B  2F2D               	goto	u111
+  1132  072C  2F2E               	goto	u110
+  1133  072D                     u111:
+  1134  072D  2F30               	goto	l741
+  1135  072E                     u110:
+  1136                           	
+  1137  072E                     l743:	
+  1138                           	line	106
+  1139                           ;Keypad.c: 105: {
+  1140                           ;Keypad.c: 106: rowloc=0;
+  1141  072E  01F8               	clrf	(_rowloc)
+  1142                           	line	107
+  1143                           ;Keypad.c: 107: break;
+  1144  072F  2F87               	goto	l744
+  1145                           	line	108
+  1146                           	
+  1147  0730                     l741:	
+  1148                           	line	109
+  1149                           ;Keypad.c: 108: }
+  1150                           ;Keypad.c: 109: RB1=0;RB0=1;
+  1151  0730  1086               	bcf	(49/8),(49)&7
+  1152  0731  1406               	bsf	(48/8),(48)&7
+  1153                           	line	110
+  1154                           ;Keypad.c: 110: if(!RB4||!RB5||!RB6||!RB7)
+  1155  0732  1E06               	btfss	(52/8),(52)&7
+  1156  0733  2F35               	goto	u121
+  1157  0734  2F36               	goto	u120
+  1158  0735                     u121:
+  1159  0735  2F43               	goto	l1161
+  1160  0736                     u120:
+  1161                           	
+  1162  0736                     l1155:	
+  1163  0736  1E86               	btfss	(53/8),(53)&7
+  1164  0737  2F39               	goto	u131
+  1165  0738  2F3A               	goto	u130
+  1166  0739                     u131:
+  1167  0739  2F43               	goto	l1161
+  1168  073A                     u130:
+  1169                           	
+  1170  073A                     l1157:	
+  1171  073A  1F06               	btfss	(54/8),(54)&7
+  1172  073B  2F3D               	goto	u141
+  1173  073C  2F3E               	goto	u140
+  1174  073D                     u141:
+  1175  073D  2F43               	goto	l1161
+  1176  073E                     u140:
+  1177                           	
+  1178  073E                     l1159:	
+  1179  073E  1B86               	btfsc	(55/8),(55)&7
+  1180  073F  2F41               	goto	u151
+  1181  0740  2F42               	goto	u150
+  1182  0741                     u151:
+  1183  0741  2F47               	goto	l745
+  1184  0742                     u150:
+  1185  0742  2F43               	goto	l1161
+  1186                           	
+  1187  0743                     l747:	
+  1188                           	line	112
+  1189                           	
+  1190  0743                     l1161:	
+  1191                           ;Keypad.c: 111: {
+  1192                           ;Keypad.c: 112: rowloc=1;
+  1193  0743  01F8               	clrf	(_rowloc)
+  1194  0744  1403               	bsf	status,0
+  1195  0745  0DF8               	rlf	(_rowloc),f
+  1196                           	line	113
+  1197                           ;Keypad.c: 113: break;
+  1198  0746  2F87               	goto	l744
+  1199                           	line	114
+  1200                           	
+  1201  0747                     l745:	
+  1202                           	line	115
+  1203                           ;Keypad.c: 114: }
+  1204                           ;Keypad.c: 115: RB2=0;RB1=1;
+  1205  0747  1106               	bcf	(50/8),(50)&7
+  1206  0748  1486               	bsf	(49/8),(49)&7
+  1207                           	line	116
+  1208                           ;Keypad.c: 116: if(!RB4||!RB5||!RB6||!RB7)
+  1209  0749  1E06               	btfss	(52/8),(52)&7
+  1210  074A  2F4C               	goto	u161
+  1211  074B  2F4D               	goto	u160
+  1212  074C                     u161:
+  1213  074C  2F5A               	goto	l1169
+  1214  074D                     u160:
+  1215                           	
+  1216  074D                     l1163:	
+  1217  074D  1E86               	btfss	(53/8),(53)&7
+  1218  074E  2F50               	goto	u171
+  1219  074F  2F51               	goto	u170
+  1220  0750                     u171:
+  1221  0750  2F5A               	goto	l1169
+  1222  0751                     u170:
+  1223                           	
+  1224  0751                     l1165:	
+  1225  0751  1F06               	btfss	(54/8),(54)&7
+  1226  0752  2F54               	goto	u181
+  1227  0753  2F55               	goto	u180
+  1228  0754                     u181:
+  1229  0754  2F5A               	goto	l1169
+  1230  0755                     u180:
+  1231                           	
+  1232  0755                     l1167:	
+  1233  0755  1B86               	btfsc	(55/8),(55)&7
+  1234  0756  2F58               	goto	u191
+  1235  0757  2F59               	goto	u190
+  1236  0758                     u191:
+  1237  0758  2F5F               	goto	l748
+  1238  0759                     u190:
+  1239  0759  2F5A               	goto	l1169
+  1240                           	
+  1241  075A                     l750:	
+  1242                           	line	118
+  1243                           	
+  1244  075A                     l1169:	
+  1245                           ;Keypad.c: 117: {
+  1246                           ;Keypad.c: 118: rowloc=2;
+  1247  075A  3002               	movlw	(02h)
+  1248  075B  00F0               	movwf	(??_key+0)+0
+  1249  075C  0870               	movf	(??_key+0)+0,w
+  1250  075D  00F8               	movwf	(_rowloc)
+  1251                           	line	119
+  1252                           ;Keypad.c: 119: break;
+  1253  075E  2F87               	goto	l744
+  1254                           	line	120
+  1255                           	
+  1256  075F                     l748:	
+  1257                           	line	121
+  1258                           ;Keypad.c: 120: }
+  1259                           ;Keypad.c: 121: RB3=0;RB2=1;
+  1260  075F  1186               	bcf	(51/8),(51)&7
+  1261  0760  1506               	bsf	(50/8),(50)&7
+  1262                           	line	122
+  1263                           ;Keypad.c: 122: if(!RB4||!RB5||!RB6||!RB7)
+  1264  0761  1E06               	btfss	(52/8),(52)&7
+  1265  0762  2F64               	goto	u201
+  1266  0763  2F65               	goto	u200
+  1267  0764                     u201:
+  1268  0764  2F72               	goto	l1177
+  1269  0765                     u200:
+  1270                           	
+  1271  0765                     l1171:	
+  1272  0765  1E86               	btfss	(53/8),(53)&7
+  1273  0766  2F68               	goto	u211
+  1274  0767  2F69               	goto	u210
+  1275  0768                     u211:
+  1276  0768  2F72               	goto	l1177
+  1277  0769                     u210:
+  1278                           	
+  1279  0769                     l1173:	
+  1280  0769  1F06               	btfss	(54/8),(54)&7
+  1281  076A  2F6C               	goto	u221
+  1282  076B  2F6D               	goto	u220
+  1283  076C                     u221:
+  1284  076C  2F72               	goto	l1177
+  1285  076D                     u220:
+  1286                           	
+  1287  076D                     l1175:	
+  1288  076D  1B86               	btfsc	(55/8),(55)&7
+  1289  076E  2F70               	goto	u231
+  1290  076F  2F71               	goto	u230
+  1291  0770                     u231:
+  1292  0770  2F77               	goto	l739
+  1293  0771                     u230:
+  1294  0771  2F72               	goto	l1177
+  1295                           	
+  1296  0772                     l753:	
+  1297                           	line	124
+  1298                           	
+  1299  0772                     l1177:	
+  1300                           ;Keypad.c: 123: {
+  1301                           ;Keypad.c: 124: rowloc=3;
+  1302  0772  3003               	movlw	(03h)
+  1303  0773  00F0               	movwf	(??_key+0)+0
+  1304  0774  0870               	movf	(??_key+0)+0,w
+  1305  0775  00F8               	movwf	(_rowloc)
+  1306                           	line	125
+  1307                           ;Keypad.c: 125: break;
+  1308  0776  2F87               	goto	l744
+  1309                           	line	126
+  1310                           	
+  1311  0777                     l751:	
+  1312                           	line	127
+  1313                           	
+  1314  0777                     l739:	
+  1315                           	line	100
+  1316  0777  1E06               	btfss	(52/8),(52)&7
+  1317  0778  2F7A               	goto	u241
+  1318  0779  2F7B               	goto	u240
+  1319  077A                     u241:
+  1320  077A  2F08               	goto	l740
+  1321  077B                     u240:
+  1322                           	
+  1323  077B                     l1179:	
+  1324  077B  1E86               	btfss	(53/8),(53)&7
+  1325  077C  2F7E               	goto	u251
+  1326  077D  2F7F               	goto	u250
+  1327  077E                     u251:
+  1328  077E  2F08               	goto	l740
+  1329  077F                     u250:
+  1330                           	
+  1331  077F                     l1181:	
+  1332  077F  1F06               	btfss	(54/8),(54)&7
+  1333  0780  2F82               	goto	u261
+  1334  0781  2F83               	goto	u260
+  1335  0782                     u261:
+  1336  0782  2F08               	goto	l740
+  1337  0783                     u260:
+  1338                           	
+  1339  0783                     l1183:	
+  1340  0783  1F86               	btfss	(55/8),(55)&7
+  1341  0784  2F86               	goto	u271
+  1342  0785  2F87               	goto	u270
+  1343  0786                     u271:
+  1344  0786  2F08               	goto	l740
+  1345  0787                     u270:
+  1346                           	
+  1347  0787                     l744:	
+  1348                           	line	130
+  1349                           ;Keypad.c: 126: }
+  1350                           ;Keypad.c: 127: }
+  1351                           ;Keypad.c: 130: if(RB4==0&&RB5!=0&&RB6!=0&&RB7!=0)
+  1352  0787  1A06               	btfsc	(52/8),(52)&7
+  1353  0788  2F8A               	goto	u281
+  1354  0789  2F8B               	goto	u280
+  1355  078A                     u281:
+  1356  078A  2F99               	goto	l754
+  1357  078B                     u280:
+  1358                           	
+  1359  078B                     l1185:	
+  1360  078B  1E86               	btfss	(53/8),(53)&7
+  1361  078C  2F8E               	goto	u291
+  1362  078D  2F8F               	goto	u290
+  1363  078E                     u291:
+  1364  078E  2F99               	goto	l754
+  1365  078F                     u290:
+  1366                           	
+  1367  078F                     l1187:	
+  1368  078F  1F06               	btfss	(54/8),(54)&7
+  1369  0790  2F92               	goto	u301
+  1370  0791  2F93               	goto	u300
+  1371  0792                     u301:
+  1372  0792  2F99               	goto	l754
+  1373  0793                     u300:
+  1374                           	
+  1375  0793                     l1189:	
+  1376  0793  1F86               	btfss	(55/8),(55)&7
+  1377  0794  2F96               	goto	u311
+  1378  0795  2F97               	goto	u310
+  1379  0796                     u311:
+  1380  0796  2F99               	goto	l754
+  1381  0797                     u310:
+  1382                           	line	131
+  1383                           	
+  1384  0797                     l1191:	
+  1385                           ;Keypad.c: 131: colloc=0;
+  1386  0797  01F7               	clrf	(_colloc)
+  1387  0798  2FDB               	goto	l761
+  1388                           	line	132
+  1389                           	
+  1390  0799                     l754:	
+  1391                           ;Keypad.c: 132: else if(RB4!=0&&RB5==0&&RB6!=0&&RB7!=0)
+  1392  0799  1E06               	btfss	(52/8),(52)&7
+  1393  079A  2F9C               	goto	u321
+  1394  079B  2F9D               	goto	u320
+  1395  079C                     u321:
+  1396  079C  2FAD               	goto	l756
+  1397  079D                     u320:
+  1398                           	
+  1399  079D                     l1193:	
+  1400  079D  1A86               	btfsc	(53/8),(53)&7
+  1401  079E  2FA0               	goto	u331
+  1402  079F  2FA1               	goto	u330
+  1403  07A0                     u331:
+  1404  07A0  2FAD               	goto	l756
+  1405  07A1                     u330:
+  1406                           	
+  1407  07A1                     l1195:	
+  1408  07A1  1F06               	btfss	(54/8),(54)&7
+  1409  07A2  2FA4               	goto	u341
+  1410  07A3  2FA5               	goto	u340
+  1411  07A4                     u341:
+  1412  07A4  2FAD               	goto	l756
+  1413  07A5                     u340:
+  1414                           	
+  1415  07A5                     l1197:	
+  1416  07A5  1F86               	btfss	(55/8),(55)&7
+  1417  07A6  2FA8               	goto	u351
+  1418  07A7  2FA9               	goto	u350
+  1419  07A8                     u351:
+  1420  07A8  2FAD               	goto	l756
+  1421  07A9                     u350:
+  1422                           	line	133
+  1423                           	
+  1424  07A9                     l1199:	
+  1425                           ;Keypad.c: 133: colloc=1;
+  1426  07A9  01F7               	clrf	(_colloc)
+  1427  07AA  1403               	bsf	status,0
+  1428  07AB  0DF7               	rlf	(_colloc),f
+  1429  07AC  2FDB               	goto	l761
+  1430                           	line	134
+  1431                           	
+  1432  07AD                     l756:	
+  1433                           ;Keypad.c: 134: else if(RB4!=0&&RB5!=0&&RB6==0&&RB7!=0)
+  1434  07AD  1E06               	btfss	(52/8),(52)&7
+  1435  07AE  2FB0               	goto	u361
+  1436  07AF  2FB1               	goto	u360
+  1437  07B0                     u361:
+  1438  07B0  2FC2               	goto	l758
+  1439  07B1                     u360:
+  1440                           	
+  1441  07B1                     l1201:	
+  1442  07B1  1E86               	btfss	(53/8),(53)&7
+  1443  07B2  2FB4               	goto	u371
+  1444  07B3  2FB5               	goto	u370
+  1445  07B4                     u371:
+  1446  07B4  2FC2               	goto	l758
+  1447  07B5                     u370:
+  1448                           	
+  1449  07B5                     l1203:	
+  1450  07B5  1B06               	btfsc	(54/8),(54)&7
+  1451  07B6  2FB8               	goto	u381
+  1452  07B7  2FB9               	goto	u380
+  1453  07B8                     u381:
+  1454  07B8  2FC2               	goto	l758
+  1455  07B9                     u380:
+  1456                           	
+  1457  07B9                     l1205:	
+  1458  07B9  1F86               	btfss	(55/8),(55)&7
+  1459  07BA  2FBC               	goto	u391
+  1460  07BB  2FBD               	goto	u390
+  1461  07BC                     u391:
+  1462  07BC  2FC2               	goto	l758
+  1463  07BD                     u390:
+  1464                           	line	135
+  1465                           	
+  1466  07BD                     l1207:	
+  1467                           ;Keypad.c: 135: colloc=2;
+  1468  07BD  3002               	movlw	(02h)
+  1469  07BE  00F0               	movwf	(??_key+0)+0
+  1470  07BF  0870               	movf	(??_key+0)+0,w
+  1471  07C0  00F7               	movwf	(_colloc)
+  1472  07C1  2FDB               	goto	l761
+  1473                           	line	136
+  1474                           	
+  1475  07C2                     l758:	
+  1476                           ;Keypad.c: 136: else if(RB4!=0&&RB5!=0&&RB6!=0&&RB7==0)
+  1477  07C2  1E06               	btfss	(52/8),(52)&7
+  1478  07C3  2FC5               	goto	u401
+  1479  07C4  2FC6               	goto	u400
+  1480  07C5                     u401:
+  1481  07C5  2FDB               	goto	l761
+  1482  07C6                     u400:
+  1483                           	
+  1484  07C6                     l1209:	
+  1485  07C6  1E86               	btfss	(53/8),(53)&7
+  1486  07C7  2FC9               	goto	u411
+  1487  07C8  2FCA               	goto	u410
+  1488  07C9                     u411:
+  1489  07C9  2FDB               	goto	l761
+  1490  07CA                     u410:
+  1491                           	
+  1492  07CA                     l1211:	
+  1493  07CA  1F06               	btfss	(54/8),(54)&7
+  1494  07CB  2FCD               	goto	u421
+  1495  07CC  2FCE               	goto	u420
+  1496  07CD                     u421:
+  1497  07CD  2FDB               	goto	l761
+  1498  07CE                     u420:
+  1499                           	
+  1500  07CE                     l1213:	
+  1501  07CE  1B86               	btfsc	(55/8),(55)&7
+  1502  07CF  2FD1               	goto	u431
+  1503  07D0  2FD2               	goto	u430
+  1504  07D1                     u431:
+  1505  07D1  2FDB               	goto	l761
+  1506  07D2                     u430:
+  1507                           	line	137
+  1508                           	
+  1509  07D2                     l1215:	
+  1510                           ;Keypad.c: 137: colloc=3;
+  1511  07D2  3003               	movlw	(03h)
+  1512  07D3  00F0               	movwf	(??_key+0)+0
+  1513  07D4  0870               	movf	(??_key+0)+0,w
+  1514  07D5  00F7               	movwf	(_colloc)
+  1515  07D6  2FDB               	goto	l761
+  1516                           	
+  1517  07D7                     l760:	
+  1518  07D7  2FDB               	goto	l761
+  1519                           	line	138
+  1520                           	
+  1521  07D8                     l759:	
+  1522  07D8  2FDB               	goto	l761
+  1523                           	
+  1524  07D9                     l757:	
+  1525  07D9  2FDB               	goto	l761
+  1526                           	
+  1527  07DA                     l755:	
+  1528                           ;Keypad.c: 138: while(RB4==0||RB5==0||RB6==0||RB7==0);
+  1529  07DA  2FDB               	goto	l761
+  1530                           	
+  1531  07DB                     l762:	
+  1532                           	
+  1533  07DB                     l761:	
+  1534  07DB  1E06               	btfss	(52/8),(52)&7
+  1535  07DC  2FDE               	goto	u441
+  1536  07DD  2FDF               	goto	u440
+  1537  07DE                     u441:
+  1538  07DE  2FDB               	goto	l761
+  1539  07DF                     u440:
+  1540                           	
+  1541  07DF                     l1217:	
+  1542  07DF  1E86               	btfss	(53/8),(53)&7
+  1543  07E0  2FE2               	goto	u451
+  1544  07E1  2FE3               	goto	u450
+  1545  07E2                     u451:
+  1546  07E2  2FDB               	goto	l761
+  1547  07E3                     u450:
+  1548                           	
+  1549  07E3                     l1219:	
+  1550  07E3  1F06               	btfss	(54/8),(54)&7
+  1551  07E4  2FE6               	goto	u461
+  1552  07E5  2FE7               	goto	u460
+  1553  07E6                     u461:
+  1554  07E6  2FDB               	goto	l761
+  1555  07E7                     u460:
+  1556                           	
+  1557  07E7                     l1221:	
+  1558  07E7  1F86               	btfss	(55/8),(55)&7
+  1559  07E8  2FEA               	goto	u471
+  1560  07E9  2FEB               	goto	u470
+  1561  07EA                     u471:
+  1562  07EA  2FDB               	goto	l761
+  1563  07EB                     u470:
+  1564  07EB  2FEC               	goto	l1223
+  1565                           	
+  1566  07EC                     l763:	
+  1567                           	line	139
+  1568                           	
+  1569  07EC                     l1223:	
+  1570                           ;Keypad.c: 139: return(keypad[rowloc][colloc]);
+  1571  07EC  0878               	movf	(_rowloc),w
+  1572  07ED  00F0               	movwf	(??_key+0)+0
+  1573  07EE  3002               	movlw	02h
+  1574  07EF                     u485:
+  1575  07EF  1003               	clrc
+  1576  07F0  0DF0               	rlf	(??_key+0)+0,f
+  1577  07F1  3EFF               	addlw	-1
+  1578  07F2  1D03               	skipz
+  1579  07F3  2FEF               	goto	u485
+  1580  07F4  3020               	movlw	(_keypad)&0ffh
+  1581  07F5  0770               	addwf	0+(??_key+0)+0,w
+  1582  07F6  00F1               	movwf	(??_key+1)+0
+  1583  07F7  0877               	movf	(_colloc),w
+  1584  07F8  0771               	addwf	0+(??_key+1)+0,w
+  1585  07F9  00F2               	movwf	(??_key+2)+0
+  1586  07FA  0872               	movf	0+(??_key+2)+0,w
+  1587  07FB  0084               	movwf	fsr0
+  1588  07FC  1383               	bcf	status, 7	;select IRP bank0
+  1589  07FD  0800               	movf	indf,w
+  1590  07FE  2FFF               	goto	l764
+  1591                           	
+  1592  07FF                     l1225:	
+  1593                           	line	140
+  1594                           	
+  1595  07FF                     l764:	
+  1596  07FF  0008               	return
+  1597                           	opt stack 0
+  1598                           GLOBAL	__end_of_key
+  1599  0800                     	__end_of_key:
+  1600 ;; =============== function _key ends ============
+  1601                           
+  1602                           	signat	_key,89
+  1603                           	global	_keyinit
+  1604                           psect	text121,local,class=CODE,delta=2
+  1605                           global __ptext121
+  1606  0601                     __ptext121:
+  1607                           
+  1608 ;; *************** function _keyinit *****************
+  1609 ;; Defined at:
+  1610 ;;		line 90 in file "C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+  1611 ;; Parameters:    Size  Location     Type
+  1612 ;;		None
+  1613 ;; Auto vars:     Size  Location     Type
+  1614 ;;		None
+  1615 ;; Return value:  Size  Location     Type
+  1616 ;;		None               void
+  1617 ;; Registers used:
+  1618 ;;		wreg, status,2, status,0
+  1619 ;; Tracked objects:
+  1620 ;;		On entry : 0/0
+  1621 ;;		On exit  : 0/0
+  1622 ;;		Unchanged: 0/0
+  1623 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1624 ;;      Params:         0       0       0       0       0
+  1625 ;;      Locals:         0       0       0       0       0
+  1626 ;;      Temps:          1       0       0       0       0
+  1627 ;;      Totals:         1       0       0       0       0
+  1628 ;;Total ram usage:        1 bytes
+  1629 ;; Hardware stack levels used:    1
+  1630 ;; This function calls:
+  1631 ;;		Nothing
+  1632 ;; This function is called by:
+  1633 ;;		_main
+  1634 ;; This function uses a non-reentrant model
+  1635 ;;
+  1636                           psect	text121
+  1637                           	file	"C:\Users\USER\Desktop\Rem\PIC\keypad\Keypad.c"
+  1638                           	line	90
+  1639                           	global	__size_of_keyinit
+  1640  0009                     	__size_of_keyinit	equ	__end_of_keyinit-_keyinit
+  1641                           	
+  1642  0601                     _keyinit:	
+  1643                           	opt	stack 7
+  1644                           ; Regs used in _keyinit: [wreg+status,2+status,0]
+  1645                           	line	91
+  1646                           	
+  1647  0601                     l1137:	
+  1648                           ;Keypad.c: 91: TRISB=0XF0;
+  1649  0601  30F0               	movlw	(0F0h)
+  1650  0602  1683               	bsf	status, 5	;RP0=1, select bank1
+  1651  0603  1303               	bcf	status, 6	;RP1=0, select bank1
+  1652  0604  0086               	movwf	(134)^080h	;volatile
+  1653                           	line	92
+  1654                           	
+  1655  0605                     l1139:	
+  1656                           ;Keypad.c: 92: OPTION_REG&=0X7F;
+  1657  0605  307F               	movlw	(07Fh)
+  1658  0606  00F0               	movwf	(??_keyinit+0)+0
+  1659  0607  0870               	movf	(??_keyinit+0)+0,w
+  1660  0608  0581               	andwf	(129)^080h,f	;volatile
+  1661                           	line	93
+  1662                           	
+  1663  0609                     l731:	
+  1664  0609  0008               	return
+  1665                           	opt stack 0
+  1666                           GLOBAL	__end_of_keyinit
+  1667  060A                     	__end_of_keyinit:
+  1668 ;; =============== function _keyinit ends ============
+  1669                           
+  1670                           	signat	_keyinit,88
+  1671                           psect	text122,local,class=CODE,delta=2
+  1672                           global __ptext122
+  1673  0000                     __ptext122:
+  1674                           	global	btemp
+  1675  007E                     	btemp set 07Eh
+  1676                           
+  1677                           	DABS	1,126,2	;btemp
+  1678                           	global	wtemp0
+  1679  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.81 build 7503 
+Symbol Table                                                                                   Fri Dec 05 13:52:48 2025
+
+                   pc 0002                    u10 06F9                    u11 06F8                    u20 06FD  
+                  u21 06FC                    u30 0701                    u31 0700                    u40 0705  
+                  u41 0704                    u50 0711                    u51 070D                    u60 071B  
+                  u61 0717                    u80 0722                    u64 0714                    u81 0721  
+                  u90 0726                    u74 071E                    u91 0725                    fsr 0004  
+                 l711 069B                   l720 06AF                   l721 069E                   l705 06D8  
+                 l714 0619                   l722 06BC                   l706 06ED                   l731 0609  
+                 l723 06BC                   l707 06EE                   l740 0708                   l708 06EE  
+                 l741 0730                   l717 0629                   l750 075A                   l734 06F5  
+                 l726 066C                   l751 0777                   l743 072E                   l735 06F5  
+                 l727 067C                   l760 07D7                   l744 0787                   l728 067C  
+                 l761 07DB                   l753 0772                   l745 0747                   l737 0706  
+                 l762 07DB                   l754 0799                   l738 0707                   l763 07EC  
+                 l755 07DA                   l747 0743                   l739 0777                   l764 07FF  
+                 l756 07AD                   l748 075F                   l757 07D9                   l758 07C2  
+                 l759 07D8                   _RB0 0030                   _RB1 0031                   _RC0 0038  
+                 _RB2 0032                   _RC1 0039                   _RB3 0033                   _RB4 0034  
+                 _RB5 0035                   _RB6 0036                   _RB7 0037                   u100 072A  
+                 u101 0729                   u110 072E                   u111 072D                   u200 0765  
+                 u120 0736                   u201 0764                   u121 0735                   u210 0769  
+                 u130 073A                   u211 0768                   u131 0739                   u300 0793  
+                 u220 076D                   u140 073E                   u301 0792                   u221 076C  
+                 u141 073D                   u310 0797                   u230 0771                   u150 0742  
+                 u311 0796                   u231 0770                   u151 0741                   u400 07C6  
+                 u320 079D                   u240 077B                   u160 074D                   u401 07C5  
+                 u321 079C                   u241 077A                   u161 074C                   u410 07CA  
+                 u330 07A1                   u250 077F                   u170 0751                   u411 07C9  
+                 u331 07A0                   u251 077E                   u171 0750                   u420 07CE  
+                 u340 07A5                   u260 0783                   u180 0755                   u500 067B  
+                 u421 07CD                   u341 07A4                   u261 0782                   u181 0754  
+                 u501 067A                   u430 07D2                   u350 07A9                   u270 0787  
+                 u190 0759                   u431 07D1                   u351 07A8                   u271 0786  
+                 u191 0758                   u440 07DF                   u360 07B1                   u280 078B  
+                 u441 07DE                   u361 07B0                   u281 078A                   u450 07E3  
+                 u370 07B5                   u290 078F                   u451 07E2                   u371 07B4  
+                 u291 078E                   u460 07E7                   u380 07B9                   u461 07E6  
+                 u381 07B8                   u470 07EB                   u390 07BD                   u471 07EA  
+                 u391 07BC                   u490 066A                   u491 0669                   u485 07EF  
+                 _dat 061A                   _cmd 060A                   _key 06F1                   fsr0 0004  
+                 indf 0000                  l1201 07B1                  l2001 060B                  l1211 07CA  
+                l1203 07B5                  l2003 060F                  l2011 061B                  l1221 07E7  
+                l1213 07CE                  l1205 07B9                  l1141 06F1                  l2005 0610  
+                l2013 061F                  l2021 067D                  l1223 07EC                  l1215 07D2  
+                l1207 07BD                  l1151 0726                  l1143 06F9                  l1231 066B  
+                l2007 0611                  l2015 0620                  l2023 069D                  l2031 06BD  
+                l1137 0601                  l1225 07FF                  l1217 07DF                  l1209 07C6  
+                l1161 0743                  l1153 072A                  l1145 06FD                  l1233 066C  
+                l2009 0616                  l2017 0621                  l2025 069E                  l2041 06D8  
+                l2033 06C1                  l1139 0605                  l1219 07E3                  l1171 0765  
+                l1163 074D                  l1155 0736                  l1147 0701                  l1227 065F  
+                l2019 0626                  l2027 06AA                  l2043 06DE                  l2035 06C6  
+                l1181 077F                  l1173 0769                  l1165 0751                  l1157 073A  
+                l1149 0722                  l1229 0661                  l2029 06AF                  l2045 06E6  
+                l2037 06CB                  ?_dat 0070                  l1191 0797                  l1183 0783  
+                l1175 076D                  l1167 0755                  l1159 073E                  l2039 06D1  
+                l1193 079D                  l1185 078B                  l1177 0772                  l1169 075A  
+                ?_cmd 0070                  l1195 07A1                  l1187 078F                  l1179 077B  
+                l1197 07A5                  l1189 0793                  l1199 07A9                  ?_key 0070  
+                STR_1 0009                  u2640 06BB                  u2641 06BA                  dat@b 0072  
+                cmd@a 0072                  _main 06BD                  _show 069C                  btemp 007E  
+                start 0000                 ??_dat 0072                 ??_cmd 0072                 ??_key 0070  
+               ?_main 0070                 ?_show 0070                 _PORTB 0006                 _PORTD 0008  
+               _TRISB 0086                 _TRISC 0087                 _TRISD 0088       __end_of_keyinit 060A  
+               main@b 0076                 pclath 000A                 show@s 0074                 status 0003  
+               wtemp0 007E          __end_of_main 06F1          __end_of_show 06BD    lcd_delay@lcd_delay 0070  
+              ??_main 0075                ??_show 0073      __end_of_lcd_init 069C                _colloc 0077  
+              _keypad 0020                _rowloc 0078             ??_keyinit 0070        __pcstackCOMMON 0070  
+        __pidataBANK0 062A    __size_of_lcd_delay 001E            __pmaintext 06BD             ?_lcd_init 0070  
+   __end_of_lcd_delay 067D          __size_of_dat 0010          __size_of_cmd 0010          __size_of_key 010F  
+             _keyinit 0601            ??_lcd_init 0073  end_of_initialization 065B               init_ram 063E  
+ start_initialization 064B           __end_of_dat 062A           __end_of_cmd 061A           __end_of_key 0800  
+         __pdataBANK0 0020           __pbssCOMMON 0077     __size_of_lcd_init 001F             __ptext120 06F1  
+           __ptext121 0601             __ptext122 0000             __ptext115 069C             __ptext116 067D  
+           __ptext117 061A             __ptext118 060A             __ptext119 065F             _lcd_delay 065F  
+           __pstrings 0003              ?_keyinit 0070            ?_lcd_delay 0070           __stringbase 0008  
+           init_fetch 063A      __size_of_keyinit 0009              _lcd_init 067D         __size_of_main 0034  
+       __size_of_show 0021           ??_lcd_delay 0070             stringcode 0003            _OPTION_REG 0081  
+            stringdir 0003              stringtab 0003  

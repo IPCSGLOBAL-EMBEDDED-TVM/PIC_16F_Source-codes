@@ -1,0 +1,1611 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.81 build 7503 
+                                                                                               Wed Dec 03 14:52:58 2025
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 7503
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 7503"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F877A
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           	FNCALL	_main,_delay
+    43                           	FNROOT	_main
+    44                           	global	main@F1088
+    45                           	global	main@F1086
+    46                           psect	idataBANK0,class=CODE,space=0,delta=2
+    47                           global __pidataBANK0
+    48  04EF                     __pidataBANK0:
+    49                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+    50                           	line	12
+    51                           
+    52                           ;initializer for main@F1088
+    53  04EF  3401               	retlw	01h
+    54  04F0  3400               	retlw	0
+    55                           
+    56  04F1  3403               	retlw	03h
+    57  04F2  3400               	retlw	0
+    58                           
+    59  04F3  3402               	retlw	02h
+    60  04F4  3400               	retlw	0
+    61                           
+    62  04F5  3406               	retlw	06h
+    63  04F6  3400               	retlw	0
+    64                           
+    65  04F7  3404               	retlw	04h
+    66  04F8  3400               	retlw	0
+    67                           
+    68  04F9  340C               	retlw	0Ch
+    69  04FA  3400               	retlw	0
+    70                           
+    71  04FB  3408               	retlw	08h
+    72  04FC  3400               	retlw	0
+    73                           
+    74  04FD  3409               	retlw	09h
+    75  04FE  3400               	retlw	0
+    76                           
+    77                           psect	idataBANK1,class=CODE,space=0,delta=2
+    78                           global __pidataBANK1
+    79  0510                     __pidataBANK1:
+    80                           	line	11
+    81                           
+    82                           ;initializer for main@F1086
+    83  0510  343F               	retlw	03Fh
+    84  0511  3400               	retlw	0
+    85                           
+    86  0512  3406               	retlw	06h
+    87  0513  3400               	retlw	0
+    88                           
+    89  0514  345B               	retlw	05Bh
+    90  0515  3400               	retlw	0
+    91                           
+    92  0516  344F               	retlw	04Fh
+    93  0517  3400               	retlw	0
+    94                           
+    95  0518  3466               	retlw	066h
+    96  0519  3400               	retlw	0
+    97                           
+    98  051A  346D               	retlw	06Dh
+    99  051B  3400               	retlw	0
+   100                           
+   101  051C  347D               	retlw	07Dh
+   102  051D  3400               	retlw	0
+   103                           
+   104  051E  3407               	retlw	07h
+   105  051F  3400               	retlw	0
+   106                           
+   107  0520  347F               	retlw	07Fh
+   108  0521  3400               	retlw	0
+   109                           
+   110  0522  346F               	retlw	06Fh
+   111  0523  3400               	retlw	0
+   112                           
+   113                           	global	_PORTB
+   114  0006                     _PORTB	set	6
+   115                           	global	_PORTC
+   116  0007                     _PORTC	set	7
+   117                           	global	_TRISB
+   118  0086                     _TRISB	set	134
+   119                           	global	_TRISC
+   120  0087                     _TRISC	set	135
+   121                           	file	"STEPPER&7SEG.as"
+   122                           	line	#
+   123                           psect cinit,class=CODE,delta=2
+   124                           global start_initialization
+   125  053D                     start_initialization:
+   126                           
+   127                           psect	dataBANK0,class=BANK0,space=1
+   128                           global __pdataBANK0
+   129  0056                     __pdataBANK0:
+   130                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+   131                           	line	12
+   132  0056                     main@F1088:
+   133  0056                            ds      16
+   134                           
+   135                           psect	dataBANK1,class=BANK1,space=1
+   136                           global __pdataBANK1
+   137  00A0                     __pdataBANK1:
+   138                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+   139                           	line	11
+   140  00A0                     main@F1086:
+   141  00A0                            ds      20
+   142                           
+   143                           global btemp
+   144                           psect inittext,class=CODE,delta=2
+   145                           global init_fetch,btemp
+   146                           ;	Called with low address in FSR and high address in W
+   147  04FF                     init_fetch:
+   148  04FF  087E               	movf btemp,w
+   149  0500  008A               	movwf pclath
+   150  0501  087F               	movf btemp+1,w
+   151  0502  0082               	movwf pc
+   152                           global init_ram
+   153                           ;Called with:
+   154                           ;	high address of idata address in btemp 
+   155                           ;	low address of idata address in btemp+1 
+   156                           ;	low address of data in FSR
+   157                           ;	high address + 1 of data in btemp-1
+   158  0503                     init_ram:
+   159  0503  24FF  120A  118A   	fcall init_fetch
+   160  0506  0080               	movwf indf,f
+   161  0507  0A84               	incf fsr,f
+   162  0508  0804               	movf fsr,w
+   163  0509  067D               	xorwf btemp-1,w
+   164  050A  1903               	btfsc status,2
+   165  050B  3400               	retlw 0
+   166  050C  0AFF               	incf btemp+1,f
+   167  050D  1903               	btfsc status,2
+   168  050E  0AFE               	incf btemp,f
+   169  050F  2D03               	goto init_ram
+   170                           ; Initialize objects allocated to BANK1
+   171                           psect cinit,class=CODE,delta=2
+   172                           global init_ram, __pidataBANK1
+   173  053D  1383               	bcf	status, 7	;select IRP bank0
+   174  053E  30B4               	movlw low(__pdataBANK1+20)
+   175  053F  00FD               	movwf btemp-1,f
+   176  0540  3005               	movlw high(__pidataBANK1)
+   177  0541  00FE               	movwf btemp,f
+   178  0542  3010               	movlw low(__pidataBANK1)
+   179  0543  00FF               	movwf btemp+1,f
+   180  0544  30A0               	movlw low(__pdataBANK1)
+   181  0545  0084               	movwf fsr,f
+   182  0546  120A  118A  2503   	fcall init_ram
+              120A  118A         
+   183                           ; Initialize objects allocated to BANK0
+   184                           psect cinit,class=CODE,delta=2
+   185                           global init_ram, __pidataBANK0
+   186  054B  3066               	movlw low(__pdataBANK0+16)
+   187  054C  00FD               	movwf btemp-1,f
+   188  054D  3004               	movlw high(__pidataBANK0)
+   189  054E  00FE               	movwf btemp,f
+   190  054F  30EF               	movlw low(__pidataBANK0)
+   191  0550  00FF               	movwf btemp+1,f
+   192  0551  3056               	movlw low(__pdataBANK0)
+   193  0552  0084               	movwf fsr,f
+   194  0553  120A  118A  2503   	fcall init_ram
+              120A  118A         
+   195                           psect cinit,class=CODE,delta=2
+   196                           global end_of_initialization
+   197                           
+   198                           ;End of C runtime variable initialization code
+   199                           
+   200  0558                     end_of_initialization:
+   201  0558  0183               clrf status
+   202  0559  120A  118A  2D5C   ljmp _main	;jump to C main() function
+   203                           psect	cstackCOMMON,class=COMMON,space=1
+   204                           global __pcstackCOMMON
+   205  0070                     __pcstackCOMMON:
+   206                           	global	?_delay
+   207  0070                     ?_delay:	; 0 bytes @ 0x0
+   208                           	global	?_main
+   209  0070                     ?_main:	; 0 bytes @ 0x0
+   210                           	global	delay@a
+   211  0070                     delay@a:	; 2 bytes @ 0x0
+   212  0070                     	ds	2
+   213                           	global	??_delay
+   214  0072                     ??_delay:	; 0 bytes @ 0x2
+   215  0072                     	ds	1
+   216                           	global	delay@i
+   217  0073                     delay@i:	; 2 bytes @ 0x3
+   218  0073                     	ds	2
+   219                           	global	??_main
+   220  0075                     ??_main:	; 0 bytes @ 0x5
+   221  0075                     	ds	4
+   222                           psect	cstackBANK0,class=BANK0,space=1
+   223                           global __pcstackBANK0
+   224  0020                     __pcstackBANK0:
+   225                           	global	main@B
+   226  0020                     main@B:	; 16 bytes @ 0x0
+   227  0020                     	ds	16
+   228                           	global	main@A
+   229  0030                     main@A:	; 20 bytes @ 0x10
+   230  0030                     	ds	20
+   231                           	global	main@i
+   232  0044                     main@i:	; 2 bytes @ 0x24
+   233  0044                     	ds	2
+   234                           	global	main@i_1237
+   235  0046                     main@i_1237:	; 2 bytes @ 0x26
+   236  0046                     	ds	2
+   237                           	global	main@i_1238
+   238  0048                     main@i_1238:	; 2 bytes @ 0x28
+   239  0048                     	ds	2
+   240                           	global	main@i_1239
+   241  004A                     main@i_1239:	; 2 bytes @ 0x2A
+   242  004A                     	ds	2
+   243                           	global	main@i_1240
+   244  004C                     main@i_1240:	; 2 bytes @ 0x2C
+   245  004C                     	ds	2
+   246                           	global	main@i_1241
+   247  004E                     main@i_1241:	; 2 bytes @ 0x2E
+   248  004E                     	ds	2
+   249                           	global	main@i_1242
+   250  0050                     main@i_1242:	; 2 bytes @ 0x30
+   251  0050                     	ds	2
+   252                           	global	main@i_1243
+   253  0052                     main@i_1243:	; 2 bytes @ 0x32
+   254  0052                     	ds	2
+   255                           	global	main@i_1244
+   256  0054                     main@i_1244:	; 2 bytes @ 0x34
+   257  0054                     	ds	2
+   258 ;;Data sizes: Strings 0, constant 0, data 36, bss 0, persistent 0 stack 0
+   259 ;;Auto spaces:   Size  Autos    Used
+   260 ;; COMMON          14      9       9
+   261 ;; BANK0           80     54      70
+   262 ;; BANK1           80      0      20
+   263 ;; BANK3           96      0       0
+   264 ;; BANK2           96      0       0
+   265                           
+   266 ;;
+   267 ;; Pointer list with targets:
+   268                           
+   269                           
+   270                           
+   271 ;;
+   272 ;; Critical Paths under _main in COMMON
+   273 ;;
+   274 ;;   _main->_delay
+   275 ;;
+   276 ;; Critical Paths under _main in BANK0
+   277 ;;
+   278 ;;   None.
+   279 ;;
+   280 ;; Critical Paths under _main in BANK1
+   281 ;;
+   282 ;;   None.
+   283 ;;
+   284 ;; Critical Paths under _main in BANK3
+   285 ;;
+   286 ;;   None.
+   287 ;;
+   288 ;; Critical Paths under _main in BANK2
+   289 ;;
+   290 ;;   None.
+   291                           
+   292 ;;
+   293 ;;Main: autosize = 0, tempsize = 4, incstack = 0, save=0
+   294 ;;
+   295                           
+   296 ;;
+   297 ;;Call Graph Tables:
+   298 ;;
+   299 ;; ---------------------------------------------------------------------------------
+   300 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   301 ;; ---------------------------------------------------------------------------------
+   302 ;; (0) _main                                                58    58      0     822
+   303 ;;                                              5 COMMON     4     4      0
+   304 ;;                                              0 BANK0     54    54      0
+   305 ;;                              _delay
+   306 ;; ---------------------------------------------------------------------------------
+   307 ;; (1) _delay                                                5     3      2      46
+   308 ;;                                              0 COMMON     5     3      2
+   309 ;; ---------------------------------------------------------------------------------
+   310 ;; Estimated maximum stack depth 1
+   311 ;; ---------------------------------------------------------------------------------
+   312                           
+   313 ;; Call Graph Graphs:
+   314                           
+   315 ;; _main (ROOT)
+   316 ;;   _delay
+   317 ;;
+   318                           
+   319 ;; Address spaces:
+   320                           
+   321 ;;Name               Size   Autos  Total    Cost      Usage
+   322 ;;BANK3               60      0       0       9        0.0%
+   323 ;;BITBANK3            60      0       0       8        0.0%
+   324 ;;SFR3                 0      0       0       4        0.0%
+   325 ;;BITSFR3              0      0       0       4        0.0%
+   326 ;;BANK2               60      0       0      11        0.0%
+   327 ;;BITBANK2            60      0       0      10        0.0%
+   328 ;;SFR2                 0      0       0       5        0.0%
+   329 ;;BITSFR2              0      0       0       5        0.0%
+   330 ;;SFR1                 0      0       0       2        0.0%
+   331 ;;BITSFR1              0      0       0       2        0.0%
+   332 ;;BANK1               50      0      14       7       25.0%
+   333 ;;BITBANK1            50      0       0       6        0.0%
+   334 ;;CODE                 0      0       0       0        0.0%
+   335 ;;DATA                 0      0      64      12        0.0%
+   336 ;;ABS                  0      0      63       3        0.0%
+   337 ;;NULL                 0      0       0       0        0.0%
+   338 ;;STACK                0      0       1       2        0.0%
+   339 ;;BANK0               50     36      46       5       87.5%
+   340 ;;BITBANK0            50      0       0       4        0.0%
+   341 ;;SFR0                 0      0       0       1        0.0%
+   342 ;;BITSFR0              0      0       0       1        0.0%
+   343 ;;COMMON               E      9       9       1       64.3%
+   344 ;;BITCOMMON            E      0       0       0        0.0%
+   345 ;;EEDATA             100      0       0       0        0.0%
+   346                           
+   347                           	global	_main
+   348                           psect	maintext,global,class=CODE,delta=2
+   349                           global __pmaintext
+   350  055C                     __pmaintext:
+   351                           
+   352 ;; *************** function _main *****************
+   353 ;; Defined at:
+   354 ;;		line 6 in file "C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+   355 ;; Parameters:    Size  Location     Type
+   356 ;;		None
+   357 ;; Auto vars:     Size  Location     Type
+   358 ;;  i               2   52[BANK0 ] int 
+   359 ;;  i               2   50[BANK0 ] int 
+   360 ;;  i               2   48[BANK0 ] int 
+   361 ;;  i               2   46[BANK0 ] int 
+   362 ;;  i               2   44[BANK0 ] int 
+   363 ;;  i               2   42[BANK0 ] int 
+   364 ;;  i               2   40[BANK0 ] int 
+   365 ;;  i               2   38[BANK0 ] int 
+   366 ;;  i               2   36[BANK0 ] int 
+   367 ;;  A              20   16[BANK0 ] int [10]
+   368 ;;  B              16    0[BANK0 ] int [8]
+   369 ;; Return value:  Size  Location     Type
+   370 ;;		None               void
+   371 ;; Registers used:
+   372 ;;		wreg, fsr0l, fsr0h, status,2, status,0, btemp+1, pclath, cstack
+   373 ;; Tracked objects:
+   374 ;;		On entry : 17F/0
+   375 ;;		On exit  : 0/0
+   376 ;;		Unchanged: 0/0
+   377 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   378 ;;      Params:         0       0       0       0       0
+   379 ;;      Locals:         0      54       0       0       0
+   380 ;;      Temps:          4       0       0       0       0
+   381 ;;      Totals:         4      54       0       0       0
+   382 ;;Total ram usage:       58 bytes
+   383 ;; Hardware stack levels required when called:    1
+   384 ;; This function calls:
+   385 ;;		_delay
+   386 ;; This function is called by:
+   387 ;;		Startup code after reset
+   388 ;; This function uses a non-reentrant model
+   389 ;;
+   390                           psect	maintext
+   391                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+   392                           	line	6
+   393                           	global	__size_of_main
+   394  02A4                     	__size_of_main	equ	__end_of_main-_main
+   395                           	
+   396  055C                     _main:	
+   397                           	opt	stack 7
+   398                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+btemp+1+pclath+cstack]
+   399                           	line	7
+   400                           ;STEPPER7SEG.C: 7: while(1)
+   401                           	
+   402  055C                     l687:	
+   403                           	line	9
+   404                           	
+   405  055C                     l2019:	
+   406                           ;STEPPER7SEG.C: 8: {
+   407                           ;STEPPER7SEG.C: 9: TRISC=0X00;
+   408  055C  1683               	bsf	status, 5	;RP0=1, select bank1
+   409  055D  1303               	bcf	status, 6	;RP1=0, select bank1
+   410  055E  0187               	clrf	(135)^080h	;volatile
+   411                           	line	10
+   412                           ;STEPPER7SEG.C: 10: TRISB=0X00;
+   413  055F  0186               	clrf	(134)^080h	;volatile
+   414                           	line	11
+   415                           	
+   416  0560                     l2021:	
+   417                           ;STEPPER7SEG.C: 11: int A[]={0X3F,0X06,0X5B,0X4F,0X66,0X6D,0X7D,0X07,0X7F,0X6F};
+   418  0560  3030               	movlw	(main@A)&0ffh
+   419  0561  0084               	movwf	fsr0
+   420  0562  30A0               	movlw	low(main@F1086)
+   421  0563  00F5               	movwf	(??_main+0)+0
+   422  0564  0804               	movf	fsr0,w
+   423  0565  00F6               	movwf	((??_main+0)+0+1)
+   424  0566  3014               	movlw	20
+   425  0567  00F7               	movwf	((??_main+0)+0+2)
+   426  0568                     u2360:
+   427  0568  0875               	movf	(??_main+0)+0,w
+   428  0569  0084               	movwf	fsr0
+   429  056A  1383               	bcf	status, 7	;select IRP bank1
+   430                           	
+   431  056B  0800               	movf	indf,w
+   432  056C  00F8               	movwf	((??_main+0)+0+3)
+   433  056D  0AF5               	incf	(??_main+0)+0,f
+   434  056E  0876               	movf	((??_main+0)+0+1),w
+   435  056F  0084               	movwf	fsr0
+   436                           	
+   437  0570  0878               	movf	((??_main+0)+0+3),w
+   438  0571  0080               	movwf	indf
+   439  0572  0AF6               	incf	((??_main+0)+0+1),f
+   440  0573  0BF7               	decfsz	((??_main+0)+0+2),f
+   441  0574  2D68               	goto	u2360
+   442                           	line	12
+   443                           	
+   444  0575                     l2023:	
+   445                           ;STEPPER7SEG.C: 12: int B[]={0X01,0X03,0X02,0X06,0X04,0X0C,0X08,0X09};
+   446  0575  3020               	movlw	(main@B)&0ffh
+   447  0576  0084               	movwf	fsr0
+   448  0577  3056               	movlw	low(main@F1088)
+   449  0578  00F5               	movwf	(??_main+0)+0
+   450  0579  0804               	movf	fsr0,w
+   451  057A  00F6               	movwf	((??_main+0)+0+1)
+   452  057B  3010               	movlw	16
+   453  057C  00F7               	movwf	((??_main+0)+0+2)
+   454  057D                     u2370:
+   455  057D  0875               	movf	(??_main+0)+0,w
+   456  057E  0084               	movwf	fsr0
+   457  057F  1383               	bcf	status, 7	;select IRP bank0
+   458                           	
+   459  0580  0800               	movf	indf,w
+   460  0581  00F8               	movwf	((??_main+0)+0+3)
+   461  0582  0AF5               	incf	(??_main+0)+0,f
+   462  0583  0876               	movf	((??_main+0)+0+1),w
+   463  0584  0084               	movwf	fsr0
+   464                           	
+   465  0585  0878               	movf	((??_main+0)+0+3),w
+   466  0586  0080               	movwf	indf
+   467  0587  0AF6               	incf	((??_main+0)+0+1),f
+   468  0588  0BF7               	decfsz	((??_main+0)+0+2),f
+   469  0589  2D7D               	goto	u2370
+   470                           	line	13
+   471                           ;STEPPER7SEG.C: 13: for(int i=0;i<8;i++)
+   472  058A  1283               	bcf	status, 5	;RP0=0, select bank0
+   473  058B  1303               	bcf	status, 6	;RP1=0, select bank0
+   474  058C  01C4               	clrf	(main@i)
+   475  058D  01C5               	clrf	(main@i+1)
+   476                           	
+   477  058E                     l2025:	
+   478  058E  0845               	movf	(main@i+1),w
+   479  058F  3A80               	xorlw	80h
+   480  0590  00FF               	movwf	btemp+1
+   481  0591  3080               	movlw	(high(08h))^80h
+   482  0592  027F               	subwf	btemp+1,w
+   483  0593  1D03               	skipz
+   484  0594  2D97               	goto	u2385
+   485  0595  3008               	movlw	low(08h)
+   486  0596  0244               	subwf	(main@i),w
+   487  0597                     u2385:
+   488                           
+   489  0597  1C03               	skipc
+   490  0598  2D9A               	goto	u2381
+   491  0599  2D9B               	goto	u2380
+   492  059A                     u2381:
+   493  059A  2D9D               	goto	l2029
+   494  059B                     u2380:
+   495  059B  2D5C               	goto	l687
+   496                           	
+   497  059C                     l2027:	
+   498  059C  2D5C               	goto	l687
+   499                           	line	14
+   500                           	
+   501  059D                     l692:	
+   502                           	line	15
+   503                           	
+   504  059D                     l2029:	
+   505                           ;STEPPER7SEG.C: 14: {
+   506                           ;STEPPER7SEG.C: 15: for(int i=0;i<6;i++)
+   507  059D  1283               	bcf	status, 5	;RP0=0, select bank0
+   508  059E  1303               	bcf	status, 6	;RP1=0, select bank0
+   509  059F  01C6               	clrf	(main@i_1237)
+   510  05A0  01C7               	clrf	(main@i_1237+1)
+   511                           	
+   512  05A1                     l2031:	
+   513  05A1  0847               	movf	(main@i_1237+1),w
+   514  05A2  3A80               	xorlw	80h
+   515  05A3  00FF               	movwf	btemp+1
+   516  05A4  3080               	movlw	(high(06h))^80h
+   517  05A5  027F               	subwf	btemp+1,w
+   518  05A6  1D03               	skipz
+   519  05A7  2DAA               	goto	u2395
+   520  05A8  3006               	movlw	low(06h)
+   521  05A9  0246               	subwf	(main@i_1237),w
+   522  05AA                     u2395:
+   523                           
+   524  05AA  1C03               	skipc
+   525  05AB  2DAD               	goto	u2391
+   526  05AC  2DAE               	goto	u2390
+   527  05AD                     u2391:
+   528  05AD  2DB0               	goto	l2035
+   529  05AE                     u2390:
+   530  05AE  2DE6               	goto	l2047
+   531                           	
+   532  05AF                     l2033:	
+   533  05AF  2DE6               	goto	l2047
+   534                           	line	16
+   535                           	
+   536  05B0                     l694:	
+   537                           	line	17
+   538                           	
+   539  05B0                     l2035:	
+   540                           ;STEPPER7SEG.C: 16: {
+   541                           ;STEPPER7SEG.C: 17: PORTC=A[i];
+   542  05B0  1283               	bcf	status, 5	;RP0=0, select bank0
+   543  05B1  1303               	bcf	status, 6	;RP1=0, select bank0
+   544  05B2  0846               	movf	(main@i_1237),w
+   545  05B3  00F5               	movwf	(??_main+0)+0
+   546  05B4  0775               	addwf	(??_main+0)+0,w
+   547  05B5  3E30               	addlw	main@A&0ffh
+   548  05B6  0084               	movwf	fsr0
+   549  05B7  1383               	bcf	status, 7	;select IRP bank0
+   550  05B8  0800               	movf	indf,w
+   551  05B9  0087               	movwf	(7)	;volatile
+   552                           	line	18
+   553                           	
+   554  05BA                     l2037:	
+   555                           ;STEPPER7SEG.C: 18: delay(5000);
+   556  05BA  3088               	movlw	low(01388h)
+   557  05BB  00F0               	movwf	(?_delay)
+   558  05BC  3013               	movlw	high(01388h)
+   559  05BD  00F1               	movwf	((?_delay))+1
+   560  05BE  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   561                           	line	19
+   562                           	
+   563  05C3                     l2039:	
+   564                           ;STEPPER7SEG.C: 19: PORTB=0X01;
+   565  05C3  3001               	movlw	(01h)
+   566  05C4  1283               	bcf	status, 5	;RP0=0, select bank0
+   567  05C5  1303               	bcf	status, 6	;RP1=0, select bank0
+   568  05C6  0086               	movwf	(6)	;volatile
+   569                           	line	20
+   570                           	
+   571  05C7                     l2041:	
+   572                           ;STEPPER7SEG.C: 20: delay(1000);
+   573  05C7  30E8               	movlw	low(03E8h)
+   574  05C8  00F0               	movwf	(?_delay)
+   575  05C9  3003               	movlw	high(03E8h)
+   576  05CA  00F1               	movwf	((?_delay))+1
+   577  05CB  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   578                           	line	15
+   579                           	
+   580  05D0                     l2043:	
+   581  05D0  3001               	movlw	low(01h)
+   582  05D1  1283               	bcf	status, 5	;RP0=0, select bank0
+   583  05D2  1303               	bcf	status, 6	;RP1=0, select bank0
+   584  05D3  07C6               	addwf	(main@i_1237),f
+   585  05D4  1803               	skipnc
+   586  05D5  0AC7               	incf	(main@i_1237+1),f
+   587  05D6  3000               	movlw	high(01h)
+   588  05D7  07C7               	addwf	(main@i_1237+1),f
+   589                           	
+   590  05D8                     l2045:	
+   591  05D8  0847               	movf	(main@i_1237+1),w
+   592  05D9  3A80               	xorlw	80h
+   593  05DA  00FF               	movwf	btemp+1
+   594  05DB  3080               	movlw	(high(06h))^80h
+   595  05DC  027F               	subwf	btemp+1,w
+   596  05DD  1D03               	skipz
+   597  05DE  2DE1               	goto	u2405
+   598  05DF  3006               	movlw	low(06h)
+   599  05E0  0246               	subwf	(main@i_1237),w
+   600  05E1                     u2405:
+   601                           
+   602  05E1  1C03               	skipc
+   603  05E2  2DE4               	goto	u2401
+   604  05E3  2DE5               	goto	u2400
+   605  05E4                     u2401:
+   606  05E4  2DB0               	goto	l2035
+   607  05E5                     u2400:
+   608  05E5  2DE6               	goto	l2047
+   609                           	
+   610  05E6                     l695:	
+   611                           	line	22
+   612                           	
+   613  05E6                     l2047:	
+   614                           ;STEPPER7SEG.C: 21: }
+   615                           ;STEPPER7SEG.C: 22: for(int i=0;i<6;i++)
+   616  05E6  1283               	bcf	status, 5	;RP0=0, select bank0
+   617  05E7  1303               	bcf	status, 6	;RP1=0, select bank0
+   618  05E8  01C8               	clrf	(main@i_1238)
+   619  05E9  01C9               	clrf	(main@i_1238+1)
+   620                           	
+   621  05EA                     l2049:	
+   622  05EA  0849               	movf	(main@i_1238+1),w
+   623  05EB  3A80               	xorlw	80h
+   624  05EC  00FF               	movwf	btemp+1
+   625  05ED  3080               	movlw	(high(06h))^80h
+   626  05EE  027F               	subwf	btemp+1,w
+   627  05EF  1D03               	skipz
+   628  05F0  2DF3               	goto	u2415
+   629  05F1  3006               	movlw	low(06h)
+   630  05F2  0248               	subwf	(main@i_1238),w
+   631  05F3                     u2415:
+   632                           
+   633  05F3  1C03               	skipc
+   634  05F4  2DF6               	goto	u2411
+   635  05F5  2DF7               	goto	u2410
+   636  05F6                     u2411:
+   637  05F6  2DF9               	goto	l2053
+   638  05F7                     u2410:
+   639  05F7  2E2F               	goto	l2065
+   640                           	
+   641  05F8                     l2051:	
+   642  05F8  2E2F               	goto	l2065
+   643                           	line	23
+   644                           	
+   645  05F9                     l696:	
+   646                           	line	24
+   647                           	
+   648  05F9                     l2053:	
+   649                           ;STEPPER7SEG.C: 23: {
+   650                           ;STEPPER7SEG.C: 24: PORTC=A[i];
+   651  05F9  1283               	bcf	status, 5	;RP0=0, select bank0
+   652  05FA  1303               	bcf	status, 6	;RP1=0, select bank0
+   653  05FB  0848               	movf	(main@i_1238),w
+   654  05FC  00F5               	movwf	(??_main+0)+0
+   655  05FD  0775               	addwf	(??_main+0)+0,w
+   656  05FE  3E30               	addlw	main@A&0ffh
+   657  05FF  0084               	movwf	fsr0
+   658  0600  1383               	bcf	status, 7	;select IRP bank0
+   659  0601  0800               	movf	indf,w
+   660  0602  0087               	movwf	(7)	;volatile
+   661                           	line	25
+   662                           	
+   663  0603                     l2055:	
+   664                           ;STEPPER7SEG.C: 25: delay(5000);
+   665  0603  3088               	movlw	low(01388h)
+   666  0604  00F0               	movwf	(?_delay)
+   667  0605  3013               	movlw	high(01388h)
+   668  0606  00F1               	movwf	((?_delay))+1
+   669  0607  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   670                           	line	26
+   671                           	
+   672  060C                     l2057:	
+   673                           ;STEPPER7SEG.C: 26: PORTB=0X03;
+   674  060C  3003               	movlw	(03h)
+   675  060D  1283               	bcf	status, 5	;RP0=0, select bank0
+   676  060E  1303               	bcf	status, 6	;RP1=0, select bank0
+   677  060F  0086               	movwf	(6)	;volatile
+   678                           	line	27
+   679                           	
+   680  0610                     l2059:	
+   681                           ;STEPPER7SEG.C: 27: delay(1000);
+   682  0610  30E8               	movlw	low(03E8h)
+   683  0611  00F0               	movwf	(?_delay)
+   684  0612  3003               	movlw	high(03E8h)
+   685  0613  00F1               	movwf	((?_delay))+1
+   686  0614  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   687                           	line	22
+   688                           	
+   689  0619                     l2061:	
+   690  0619  3001               	movlw	low(01h)
+   691  061A  1283               	bcf	status, 5	;RP0=0, select bank0
+   692  061B  1303               	bcf	status, 6	;RP1=0, select bank0
+   693  061C  07C8               	addwf	(main@i_1238),f
+   694  061D  1803               	skipnc
+   695  061E  0AC9               	incf	(main@i_1238+1),f
+   696  061F  3000               	movlw	high(01h)
+   697  0620  07C9               	addwf	(main@i_1238+1),f
+   698                           	
+   699  0621                     l2063:	
+   700  0621  0849               	movf	(main@i_1238+1),w
+   701  0622  3A80               	xorlw	80h
+   702  0623  00FF               	movwf	btemp+1
+   703  0624  3080               	movlw	(high(06h))^80h
+   704  0625  027F               	subwf	btemp+1,w
+   705  0626  1D03               	skipz
+   706  0627  2E2A               	goto	u2425
+   707  0628  3006               	movlw	low(06h)
+   708  0629  0248               	subwf	(main@i_1238),w
+   709  062A                     u2425:
+   710                           
+   711  062A  1C03               	skipc
+   712  062B  2E2D               	goto	u2421
+   713  062C  2E2E               	goto	u2420
+   714  062D                     u2421:
+   715  062D  2DF9               	goto	l2053
+   716  062E                     u2420:
+   717  062E  2E2F               	goto	l2065
+   718                           	
+   719  062F                     l697:	
+   720                           	line	29
+   721                           	
+   722  062F                     l2065:	
+   723                           ;STEPPER7SEG.C: 28: }
+   724                           ;STEPPER7SEG.C: 29: for(int i=0;i<6;i++)
+   725  062F  1283               	bcf	status, 5	;RP0=0, select bank0
+   726  0630  1303               	bcf	status, 6	;RP1=0, select bank0
+   727  0631  01CA               	clrf	(main@i_1239)
+   728  0632  01CB               	clrf	(main@i_1239+1)
+   729                           	
+   730  0633                     l2067:	
+   731  0633  084B               	movf	(main@i_1239+1),w
+   732  0634  3A80               	xorlw	80h
+   733  0635  00FF               	movwf	btemp+1
+   734  0636  3080               	movlw	(high(06h))^80h
+   735  0637  027F               	subwf	btemp+1,w
+   736  0638  1D03               	skipz
+   737  0639  2E3C               	goto	u2435
+   738  063A  3006               	movlw	low(06h)
+   739  063B  024A               	subwf	(main@i_1239),w
+   740  063C                     u2435:
+   741                           
+   742  063C  1C03               	skipc
+   743  063D  2E3F               	goto	u2431
+   744  063E  2E40               	goto	u2430
+   745  063F                     u2431:
+   746  063F  2E42               	goto	l2071
+   747  0640                     u2430:
+   748  0640  2E78               	goto	l2083
+   749                           	
+   750  0641                     l2069:	
+   751  0641  2E78               	goto	l2083
+   752                           	line	30
+   753                           	
+   754  0642                     l698:	
+   755                           	line	31
+   756                           	
+   757  0642                     l2071:	
+   758                           ;STEPPER7SEG.C: 30: {
+   759                           ;STEPPER7SEG.C: 31: PORTC=A[i];
+   760  0642  1283               	bcf	status, 5	;RP0=0, select bank0
+   761  0643  1303               	bcf	status, 6	;RP1=0, select bank0
+   762  0644  084A               	movf	(main@i_1239),w
+   763  0645  00F5               	movwf	(??_main+0)+0
+   764  0646  0775               	addwf	(??_main+0)+0,w
+   765  0647  3E30               	addlw	main@A&0ffh
+   766  0648  0084               	movwf	fsr0
+   767  0649  1383               	bcf	status, 7	;select IRP bank0
+   768  064A  0800               	movf	indf,w
+   769  064B  0087               	movwf	(7)	;volatile
+   770                           	line	32
+   771                           	
+   772  064C                     l2073:	
+   773                           ;STEPPER7SEG.C: 32: delay(5000);
+   774  064C  3088               	movlw	low(01388h)
+   775  064D  00F0               	movwf	(?_delay)
+   776  064E  3013               	movlw	high(01388h)
+   777  064F  00F1               	movwf	((?_delay))+1
+   778  0650  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   779                           	line	33
+   780                           	
+   781  0655                     l2075:	
+   782                           ;STEPPER7SEG.C: 33: PORTB=0X02;
+   783  0655  3002               	movlw	(02h)
+   784  0656  1283               	bcf	status, 5	;RP0=0, select bank0
+   785  0657  1303               	bcf	status, 6	;RP1=0, select bank0
+   786  0658  0086               	movwf	(6)	;volatile
+   787                           	line	34
+   788                           	
+   789  0659                     l2077:	
+   790                           ;STEPPER7SEG.C: 34: delay(1000);
+   791  0659  30E8               	movlw	low(03E8h)
+   792  065A  00F0               	movwf	(?_delay)
+   793  065B  3003               	movlw	high(03E8h)
+   794  065C  00F1               	movwf	((?_delay))+1
+   795  065D  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   796                           	line	29
+   797                           	
+   798  0662                     l2079:	
+   799  0662  3001               	movlw	low(01h)
+   800  0663  1283               	bcf	status, 5	;RP0=0, select bank0
+   801  0664  1303               	bcf	status, 6	;RP1=0, select bank0
+   802  0665  07CA               	addwf	(main@i_1239),f
+   803  0666  1803               	skipnc
+   804  0667  0ACB               	incf	(main@i_1239+1),f
+   805  0668  3000               	movlw	high(01h)
+   806  0669  07CB               	addwf	(main@i_1239+1),f
+   807                           	
+   808  066A                     l2081:	
+   809  066A  084B               	movf	(main@i_1239+1),w
+   810  066B  3A80               	xorlw	80h
+   811  066C  00FF               	movwf	btemp+1
+   812  066D  3080               	movlw	(high(06h))^80h
+   813  066E  027F               	subwf	btemp+1,w
+   814  066F  1D03               	skipz
+   815  0670  2E73               	goto	u2445
+   816  0671  3006               	movlw	low(06h)
+   817  0672  024A               	subwf	(main@i_1239),w
+   818  0673                     u2445:
+   819                           
+   820  0673  1C03               	skipc
+   821  0674  2E76               	goto	u2441
+   822  0675  2E77               	goto	u2440
+   823  0676                     u2441:
+   824  0676  2E42               	goto	l2071
+   825  0677                     u2440:
+   826  0677  2E78               	goto	l2083
+   827                           	
+   828  0678                     l699:	
+   829                           	line	36
+   830                           	
+   831  0678                     l2083:	
+   832                           ;STEPPER7SEG.C: 35: }
+   833                           ;STEPPER7SEG.C: 36: for(int i=0;i<6;i++)
+   834  0678  1283               	bcf	status, 5	;RP0=0, select bank0
+   835  0679  1303               	bcf	status, 6	;RP1=0, select bank0
+   836  067A  01CC               	clrf	(main@i_1240)
+   837  067B  01CD               	clrf	(main@i_1240+1)
+   838                           	
+   839  067C                     l2085:	
+   840  067C  084D               	movf	(main@i_1240+1),w
+   841  067D  3A80               	xorlw	80h
+   842  067E  00FF               	movwf	btemp+1
+   843  067F  3080               	movlw	(high(06h))^80h
+   844  0680  027F               	subwf	btemp+1,w
+   845  0681  1D03               	skipz
+   846  0682  2E85               	goto	u2455
+   847  0683  3006               	movlw	low(06h)
+   848  0684  024C               	subwf	(main@i_1240),w
+   849  0685                     u2455:
+   850                           
+   851  0685  1C03               	skipc
+   852  0686  2E88               	goto	u2451
+   853  0687  2E89               	goto	u2450
+   854  0688                     u2451:
+   855  0688  2E8B               	goto	l2089
+   856  0689                     u2450:
+   857  0689  2EC1               	goto	l2101
+   858                           	
+   859  068A                     l2087:	
+   860  068A  2EC1               	goto	l2101
+   861                           	line	37
+   862                           	
+   863  068B                     l700:	
+   864                           	line	38
+   865                           	
+   866  068B                     l2089:	
+   867                           ;STEPPER7SEG.C: 37: {
+   868                           ;STEPPER7SEG.C: 38: PORTC=A[i];
+   869  068B  1283               	bcf	status, 5	;RP0=0, select bank0
+   870  068C  1303               	bcf	status, 6	;RP1=0, select bank0
+   871  068D  084C               	movf	(main@i_1240),w
+   872  068E  00F5               	movwf	(??_main+0)+0
+   873  068F  0775               	addwf	(??_main+0)+0,w
+   874  0690  3E30               	addlw	main@A&0ffh
+   875  0691  0084               	movwf	fsr0
+   876  0692  1383               	bcf	status, 7	;select IRP bank0
+   877  0693  0800               	movf	indf,w
+   878  0694  0087               	movwf	(7)	;volatile
+   879                           	line	39
+   880                           	
+   881  0695                     l2091:	
+   882                           ;STEPPER7SEG.C: 39: delay(5000);
+   883  0695  3088               	movlw	low(01388h)
+   884  0696  00F0               	movwf	(?_delay)
+   885  0697  3013               	movlw	high(01388h)
+   886  0698  00F1               	movwf	((?_delay))+1
+   887  0699  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   888                           	line	40
+   889                           	
+   890  069E                     l2093:	
+   891                           ;STEPPER7SEG.C: 40: PORTB=0X06;
+   892  069E  3006               	movlw	(06h)
+   893  069F  1283               	bcf	status, 5	;RP0=0, select bank0
+   894  06A0  1303               	bcf	status, 6	;RP1=0, select bank0
+   895  06A1  0086               	movwf	(6)	;volatile
+   896                           	line	41
+   897                           	
+   898  06A2                     l2095:	
+   899                           ;STEPPER7SEG.C: 41: delay(1000);
+   900  06A2  30E8               	movlw	low(03E8h)
+   901  06A3  00F0               	movwf	(?_delay)
+   902  06A4  3003               	movlw	high(03E8h)
+   903  06A5  00F1               	movwf	((?_delay))+1
+   904  06A6  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   905                           	line	36
+   906                           	
+   907  06AB                     l2097:	
+   908  06AB  3001               	movlw	low(01h)
+   909  06AC  1283               	bcf	status, 5	;RP0=0, select bank0
+   910  06AD  1303               	bcf	status, 6	;RP1=0, select bank0
+   911  06AE  07CC               	addwf	(main@i_1240),f
+   912  06AF  1803               	skipnc
+   913  06B0  0ACD               	incf	(main@i_1240+1),f
+   914  06B1  3000               	movlw	high(01h)
+   915  06B2  07CD               	addwf	(main@i_1240+1),f
+   916                           	
+   917  06B3                     l2099:	
+   918  06B3  084D               	movf	(main@i_1240+1),w
+   919  06B4  3A80               	xorlw	80h
+   920  06B5  00FF               	movwf	btemp+1
+   921  06B6  3080               	movlw	(high(06h))^80h
+   922  06B7  027F               	subwf	btemp+1,w
+   923  06B8  1D03               	skipz
+   924  06B9  2EBC               	goto	u2465
+   925  06BA  3006               	movlw	low(06h)
+   926  06BB  024C               	subwf	(main@i_1240),w
+   927  06BC                     u2465:
+   928                           
+   929  06BC  1C03               	skipc
+   930  06BD  2EBF               	goto	u2461
+   931  06BE  2EC0               	goto	u2460
+   932  06BF                     u2461:
+   933  06BF  2E8B               	goto	l2089
+   934  06C0                     u2460:
+   935  06C0  2EC1               	goto	l2101
+   936                           	
+   937  06C1                     l701:	
+   938                           	line	43
+   939                           	
+   940  06C1                     l2101:	
+   941                           ;STEPPER7SEG.C: 42: }
+   942                           ;STEPPER7SEG.C: 43: for(int i=0;i<6;i++)
+   943  06C1  1283               	bcf	status, 5	;RP0=0, select bank0
+   944  06C2  1303               	bcf	status, 6	;RP1=0, select bank0
+   945  06C3  01CE               	clrf	(main@i_1241)
+   946  06C4  01CF               	clrf	(main@i_1241+1)
+   947                           	
+   948  06C5                     l2103:	
+   949  06C5  084F               	movf	(main@i_1241+1),w
+   950  06C6  3A80               	xorlw	80h
+   951  06C7  00FF               	movwf	btemp+1
+   952  06C8  3080               	movlw	(high(06h))^80h
+   953  06C9  027F               	subwf	btemp+1,w
+   954  06CA  1D03               	skipz
+   955  06CB  2ECE               	goto	u2475
+   956  06CC  3006               	movlw	low(06h)
+   957  06CD  024E               	subwf	(main@i_1241),w
+   958  06CE                     u2475:
+   959                           
+   960  06CE  1C03               	skipc
+   961  06CF  2ED1               	goto	u2471
+   962  06D0  2ED2               	goto	u2470
+   963  06D1                     u2471:
+   964  06D1  2ED4               	goto	l2107
+   965  06D2                     u2470:
+   966  06D2  2F0A               	goto	l2119
+   967                           	
+   968  06D3                     l2105:	
+   969  06D3  2F0A               	goto	l2119
+   970                           	line	44
+   971                           	
+   972  06D4                     l702:	
+   973                           	line	45
+   974                           	
+   975  06D4                     l2107:	
+   976                           ;STEPPER7SEG.C: 44: {
+   977                           ;STEPPER7SEG.C: 45: PORTC=A[i];
+   978  06D4  1283               	bcf	status, 5	;RP0=0, select bank0
+   979  06D5  1303               	bcf	status, 6	;RP1=0, select bank0
+   980  06D6  084E               	movf	(main@i_1241),w
+   981  06D7  00F5               	movwf	(??_main+0)+0
+   982  06D8  0775               	addwf	(??_main+0)+0,w
+   983  06D9  3E30               	addlw	main@A&0ffh
+   984  06DA  0084               	movwf	fsr0
+   985  06DB  1383               	bcf	status, 7	;select IRP bank0
+   986  06DC  0800               	movf	indf,w
+   987  06DD  0087               	movwf	(7)	;volatile
+   988                           	line	46
+   989                           	
+   990  06DE                     l2109:	
+   991                           ;STEPPER7SEG.C: 46: delay(5000);
+   992  06DE  3088               	movlw	low(01388h)
+   993  06DF  00F0               	movwf	(?_delay)
+   994  06E0  3013               	movlw	high(01388h)
+   995  06E1  00F1               	movwf	((?_delay))+1
+   996  06E2  120A  118A  2524   	fcall	_delay
+              120A  118A         
+   997                           	line	47
+   998                           	
+   999  06E7                     l2111:	
+  1000                           ;STEPPER7SEG.C: 47: PORTB=0X04;
+  1001  06E7  3004               	movlw	(04h)
+  1002  06E8  1283               	bcf	status, 5	;RP0=0, select bank0
+  1003  06E9  1303               	bcf	status, 6	;RP1=0, select bank0
+  1004  06EA  0086               	movwf	(6)	;volatile
+  1005                           	line	48
+  1006                           	
+  1007  06EB                     l2113:	
+  1008                           ;STEPPER7SEG.C: 48: delay(1000);
+  1009  06EB  30E8               	movlw	low(03E8h)
+  1010  06EC  00F0               	movwf	(?_delay)
+  1011  06ED  3003               	movlw	high(03E8h)
+  1012  06EE  00F1               	movwf	((?_delay))+1
+  1013  06EF  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1014                           	line	43
+  1015                           	
+  1016  06F4                     l2115:	
+  1017  06F4  3001               	movlw	low(01h)
+  1018  06F5  1283               	bcf	status, 5	;RP0=0, select bank0
+  1019  06F6  1303               	bcf	status, 6	;RP1=0, select bank0
+  1020  06F7  07CE               	addwf	(main@i_1241),f
+  1021  06F8  1803               	skipnc
+  1022  06F9  0ACF               	incf	(main@i_1241+1),f
+  1023  06FA  3000               	movlw	high(01h)
+  1024  06FB  07CF               	addwf	(main@i_1241+1),f
+  1025                           	
+  1026  06FC                     l2117:	
+  1027  06FC  084F               	movf	(main@i_1241+1),w
+  1028  06FD  3A80               	xorlw	80h
+  1029  06FE  00FF               	movwf	btemp+1
+  1030  06FF  3080               	movlw	(high(06h))^80h
+  1031  0700  027F               	subwf	btemp+1,w
+  1032  0701  1D03               	skipz
+  1033  0702  2F05               	goto	u2485
+  1034  0703  3006               	movlw	low(06h)
+  1035  0704  024E               	subwf	(main@i_1241),w
+  1036  0705                     u2485:
+  1037                           
+  1038  0705  1C03               	skipc
+  1039  0706  2F08               	goto	u2481
+  1040  0707  2F09               	goto	u2480
+  1041  0708                     u2481:
+  1042  0708  2ED4               	goto	l2107
+  1043  0709                     u2480:
+  1044  0709  2F0A               	goto	l2119
+  1045                           	
+  1046  070A                     l703:	
+  1047                           	line	50
+  1048                           	
+  1049  070A                     l2119:	
+  1050                           ;STEPPER7SEG.C: 49: }
+  1051                           ;STEPPER7SEG.C: 50: for(int i=0;i<6;i++)
+  1052  070A  1283               	bcf	status, 5	;RP0=0, select bank0
+  1053  070B  1303               	bcf	status, 6	;RP1=0, select bank0
+  1054  070C  01D0               	clrf	(main@i_1242)
+  1055  070D  01D1               	clrf	(main@i_1242+1)
+  1056                           	
+  1057  070E                     l2121:	
+  1058  070E  0851               	movf	(main@i_1242+1),w
+  1059  070F  3A80               	xorlw	80h
+  1060  0710  00FF               	movwf	btemp+1
+  1061  0711  3080               	movlw	(high(06h))^80h
+  1062  0712  027F               	subwf	btemp+1,w
+  1063  0713  1D03               	skipz
+  1064  0714  2F17               	goto	u2495
+  1065  0715  3006               	movlw	low(06h)
+  1066  0716  0250               	subwf	(main@i_1242),w
+  1067  0717                     u2495:
+  1068                           
+  1069  0717  1C03               	skipc
+  1070  0718  2F1A               	goto	u2491
+  1071  0719  2F1B               	goto	u2490
+  1072  071A                     u2491:
+  1073  071A  2F1D               	goto	l2125
+  1074  071B                     u2490:
+  1075  071B  2F53               	goto	l2137
+  1076                           	
+  1077  071C                     l2123:	
+  1078  071C  2F53               	goto	l2137
+  1079                           	line	51
+  1080                           	
+  1081  071D                     l704:	
+  1082                           	line	52
+  1083                           	
+  1084  071D                     l2125:	
+  1085                           ;STEPPER7SEG.C: 51: {
+  1086                           ;STEPPER7SEG.C: 52: PORTC=A[i];
+  1087  071D  1283               	bcf	status, 5	;RP0=0, select bank0
+  1088  071E  1303               	bcf	status, 6	;RP1=0, select bank0
+  1089  071F  0850               	movf	(main@i_1242),w
+  1090  0720  00F5               	movwf	(??_main+0)+0
+  1091  0721  0775               	addwf	(??_main+0)+0,w
+  1092  0722  3E30               	addlw	main@A&0ffh
+  1093  0723  0084               	movwf	fsr0
+  1094  0724  1383               	bcf	status, 7	;select IRP bank0
+  1095  0725  0800               	movf	indf,w
+  1096  0726  0087               	movwf	(7)	;volatile
+  1097                           	line	53
+  1098                           	
+  1099  0727                     l2127:	
+  1100                           ;STEPPER7SEG.C: 53: delay(5000);
+  1101  0727  3088               	movlw	low(01388h)
+  1102  0728  00F0               	movwf	(?_delay)
+  1103  0729  3013               	movlw	high(01388h)
+  1104  072A  00F1               	movwf	((?_delay))+1
+  1105  072B  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1106                           	line	54
+  1107                           	
+  1108  0730                     l2129:	
+  1109                           ;STEPPER7SEG.C: 54: PORTB=0X0C;
+  1110  0730  300C               	movlw	(0Ch)
+  1111  0731  1283               	bcf	status, 5	;RP0=0, select bank0
+  1112  0732  1303               	bcf	status, 6	;RP1=0, select bank0
+  1113  0733  0086               	movwf	(6)	;volatile
+  1114                           	line	55
+  1115                           	
+  1116  0734                     l2131:	
+  1117                           ;STEPPER7SEG.C: 55: delay(1000);
+  1118  0734  30E8               	movlw	low(03E8h)
+  1119  0735  00F0               	movwf	(?_delay)
+  1120  0736  3003               	movlw	high(03E8h)
+  1121  0737  00F1               	movwf	((?_delay))+1
+  1122  0738  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1123                           	line	50
+  1124                           	
+  1125  073D                     l2133:	
+  1126  073D  3001               	movlw	low(01h)
+  1127  073E  1283               	bcf	status, 5	;RP0=0, select bank0
+  1128  073F  1303               	bcf	status, 6	;RP1=0, select bank0
+  1129  0740  07D0               	addwf	(main@i_1242),f
+  1130  0741  1803               	skipnc
+  1131  0742  0AD1               	incf	(main@i_1242+1),f
+  1132  0743  3000               	movlw	high(01h)
+  1133  0744  07D1               	addwf	(main@i_1242+1),f
+  1134                           	
+  1135  0745                     l2135:	
+  1136  0745  0851               	movf	(main@i_1242+1),w
+  1137  0746  3A80               	xorlw	80h
+  1138  0747  00FF               	movwf	btemp+1
+  1139  0748  3080               	movlw	(high(06h))^80h
+  1140  0749  027F               	subwf	btemp+1,w
+  1141  074A  1D03               	skipz
+  1142  074B  2F4E               	goto	u2505
+  1143  074C  3006               	movlw	low(06h)
+  1144  074D  0250               	subwf	(main@i_1242),w
+  1145  074E                     u2505:
+  1146                           
+  1147  074E  1C03               	skipc
+  1148  074F  2F51               	goto	u2501
+  1149  0750  2F52               	goto	u2500
+  1150  0751                     u2501:
+  1151  0751  2F1D               	goto	l2125
+  1152  0752                     u2500:
+  1153  0752  2F53               	goto	l2137
+  1154                           	
+  1155  0753                     l705:	
+  1156                           	line	57
+  1157                           	
+  1158  0753                     l2137:	
+  1159                           ;STEPPER7SEG.C: 56: }
+  1160                           ;STEPPER7SEG.C: 57: for(int i=0;i<6;i++)
+  1161  0753  1283               	bcf	status, 5	;RP0=0, select bank0
+  1162  0754  1303               	bcf	status, 6	;RP1=0, select bank0
+  1163  0755  01D2               	clrf	(main@i_1243)
+  1164  0756  01D3               	clrf	(main@i_1243+1)
+  1165                           	
+  1166  0757                     l2139:	
+  1167  0757  0853               	movf	(main@i_1243+1),w
+  1168  0758  3A80               	xorlw	80h
+  1169  0759  00FF               	movwf	btemp+1
+  1170  075A  3080               	movlw	(high(06h))^80h
+  1171  075B  027F               	subwf	btemp+1,w
+  1172  075C  1D03               	skipz
+  1173  075D  2F60               	goto	u2515
+  1174  075E  3006               	movlw	low(06h)
+  1175  075F  0252               	subwf	(main@i_1243),w
+  1176  0760                     u2515:
+  1177                           
+  1178  0760  1C03               	skipc
+  1179  0761  2F63               	goto	u2511
+  1180  0762  2F64               	goto	u2510
+  1181  0763                     u2511:
+  1182  0763  2F66               	goto	l2143
+  1183  0764                     u2510:
+  1184  0764  2F9C               	goto	l2155
+  1185                           	
+  1186  0765                     l2141:	
+  1187  0765  2F9C               	goto	l2155
+  1188                           	line	58
+  1189                           	
+  1190  0766                     l706:	
+  1191                           	line	59
+  1192                           	
+  1193  0766                     l2143:	
+  1194                           ;STEPPER7SEG.C: 58: {
+  1195                           ;STEPPER7SEG.C: 59: PORTC=A[i];
+  1196  0766  1283               	bcf	status, 5	;RP0=0, select bank0
+  1197  0767  1303               	bcf	status, 6	;RP1=0, select bank0
+  1198  0768  0852               	movf	(main@i_1243),w
+  1199  0769  00F5               	movwf	(??_main+0)+0
+  1200  076A  0775               	addwf	(??_main+0)+0,w
+  1201  076B  3E30               	addlw	main@A&0ffh
+  1202  076C  0084               	movwf	fsr0
+  1203  076D  1383               	bcf	status, 7	;select IRP bank0
+  1204  076E  0800               	movf	indf,w
+  1205  076F  0087               	movwf	(7)	;volatile
+  1206                           	line	60
+  1207                           	
+  1208  0770                     l2145:	
+  1209                           ;STEPPER7SEG.C: 60: delay(5000);
+  1210  0770  3088               	movlw	low(01388h)
+  1211  0771  00F0               	movwf	(?_delay)
+  1212  0772  3013               	movlw	high(01388h)
+  1213  0773  00F1               	movwf	((?_delay))+1
+  1214  0774  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1215                           	line	61
+  1216                           	
+  1217  0779                     l2147:	
+  1218                           ;STEPPER7SEG.C: 61: PORTB=0X08;
+  1219  0779  3008               	movlw	(08h)
+  1220  077A  1283               	bcf	status, 5	;RP0=0, select bank0
+  1221  077B  1303               	bcf	status, 6	;RP1=0, select bank0
+  1222  077C  0086               	movwf	(6)	;volatile
+  1223                           	line	62
+  1224                           	
+  1225  077D                     l2149:	
+  1226                           ;STEPPER7SEG.C: 62: delay(1000);
+  1227  077D  30E8               	movlw	low(03E8h)
+  1228  077E  00F0               	movwf	(?_delay)
+  1229  077F  3003               	movlw	high(03E8h)
+  1230  0780  00F1               	movwf	((?_delay))+1
+  1231  0781  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1232                           	line	57
+  1233                           	
+  1234  0786                     l2151:	
+  1235  0786  3001               	movlw	low(01h)
+  1236  0787  1283               	bcf	status, 5	;RP0=0, select bank0
+  1237  0788  1303               	bcf	status, 6	;RP1=0, select bank0
+  1238  0789  07D2               	addwf	(main@i_1243),f
+  1239  078A  1803               	skipnc
+  1240  078B  0AD3               	incf	(main@i_1243+1),f
+  1241  078C  3000               	movlw	high(01h)
+  1242  078D  07D3               	addwf	(main@i_1243+1),f
+  1243                           	
+  1244  078E                     l2153:	
+  1245  078E  0853               	movf	(main@i_1243+1),w
+  1246  078F  3A80               	xorlw	80h
+  1247  0790  00FF               	movwf	btemp+1
+  1248  0791  3080               	movlw	(high(06h))^80h
+  1249  0792  027F               	subwf	btemp+1,w
+  1250  0793  1D03               	skipz
+  1251  0794  2F97               	goto	u2525
+  1252  0795  3006               	movlw	low(06h)
+  1253  0796  0252               	subwf	(main@i_1243),w
+  1254  0797                     u2525:
+  1255                           
+  1256  0797  1C03               	skipc
+  1257  0798  2F9A               	goto	u2521
+  1258  0799  2F9B               	goto	u2520
+  1259  079A                     u2521:
+  1260  079A  2F66               	goto	l2143
+  1261  079B                     u2520:
+  1262  079B  2F9C               	goto	l2155
+  1263                           	
+  1264  079C                     l707:	
+  1265                           	line	64
+  1266                           	
+  1267  079C                     l2155:	
+  1268                           ;STEPPER7SEG.C: 63: }
+  1269                           ;STEPPER7SEG.C: 64: for(int i=0;i<6;i++)
+  1270  079C  1283               	bcf	status, 5	;RP0=0, select bank0
+  1271  079D  1303               	bcf	status, 6	;RP1=0, select bank0
+  1272  079E  01D4               	clrf	(main@i_1244)
+  1273  079F  01D5               	clrf	(main@i_1244+1)
+  1274                           	
+  1275  07A0                     l2157:	
+  1276  07A0  0855               	movf	(main@i_1244+1),w
+  1277  07A1  3A80               	xorlw	80h
+  1278  07A2  00FF               	movwf	btemp+1
+  1279  07A3  3080               	movlw	(high(06h))^80h
+  1280  07A4  027F               	subwf	btemp+1,w
+  1281  07A5  1D03               	skipz
+  1282  07A6  2FA9               	goto	u2535
+  1283  07A7  3006               	movlw	low(06h)
+  1284  07A8  0254               	subwf	(main@i_1244),w
+  1285  07A9                     u2535:
+  1286                           
+  1287  07A9  1C03               	skipc
+  1288  07AA  2FAC               	goto	u2531
+  1289  07AB  2FAD               	goto	u2530
+  1290  07AC                     u2531:
+  1291  07AC  2FAF               	goto	l2161
+  1292  07AD                     u2530:
+  1293  07AD  2FE5               	goto	l2173
+  1294                           	
+  1295  07AE                     l2159:	
+  1296  07AE  2FE5               	goto	l2173
+  1297                           	line	65
+  1298                           	
+  1299  07AF                     l708:	
+  1300                           	line	66
+  1301                           	
+  1302  07AF                     l2161:	
+  1303                           ;STEPPER7SEG.C: 65: {
+  1304                           ;STEPPER7SEG.C: 66: PORTC=A[i];
+  1305  07AF  1283               	bcf	status, 5	;RP0=0, select bank0
+  1306  07B0  1303               	bcf	status, 6	;RP1=0, select bank0
+  1307  07B1  0854               	movf	(main@i_1244),w
+  1308  07B2  00F5               	movwf	(??_main+0)+0
+  1309  07B3  0775               	addwf	(??_main+0)+0,w
+  1310  07B4  3E30               	addlw	main@A&0ffh
+  1311  07B5  0084               	movwf	fsr0
+  1312  07B6  1383               	bcf	status, 7	;select IRP bank0
+  1313  07B7  0800               	movf	indf,w
+  1314  07B8  0087               	movwf	(7)	;volatile
+  1315                           	line	67
+  1316                           	
+  1317  07B9                     l2163:	
+  1318                           ;STEPPER7SEG.C: 67: delay(5000);
+  1319  07B9  3088               	movlw	low(01388h)
+  1320  07BA  00F0               	movwf	(?_delay)
+  1321  07BB  3013               	movlw	high(01388h)
+  1322  07BC  00F1               	movwf	((?_delay))+1
+  1323  07BD  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1324                           	line	68
+  1325                           	
+  1326  07C2                     l2165:	
+  1327                           ;STEPPER7SEG.C: 68: PORTB=0X09;
+  1328  07C2  3009               	movlw	(09h)
+  1329  07C3  1283               	bcf	status, 5	;RP0=0, select bank0
+  1330  07C4  1303               	bcf	status, 6	;RP1=0, select bank0
+  1331  07C5  0086               	movwf	(6)	;volatile
+  1332                           	line	69
+  1333                           	
+  1334  07C6                     l2167:	
+  1335                           ;STEPPER7SEG.C: 69: delay(1000);
+  1336  07C6  30E8               	movlw	low(03E8h)
+  1337  07C7  00F0               	movwf	(?_delay)
+  1338  07C8  3003               	movlw	high(03E8h)
+  1339  07C9  00F1               	movwf	((?_delay))+1
+  1340  07CA  120A  118A  2524   	fcall	_delay
+              120A  118A         
+  1341                           	line	64
+  1342                           	
+  1343  07CF                     l2169:	
+  1344  07CF  3001               	movlw	low(01h)
+  1345  07D0  1283               	bcf	status, 5	;RP0=0, select bank0
+  1346  07D1  1303               	bcf	status, 6	;RP1=0, select bank0
+  1347  07D2  07D4               	addwf	(main@i_1244),f
+  1348  07D3  1803               	skipnc
+  1349  07D4  0AD5               	incf	(main@i_1244+1),f
+  1350  07D5  3000               	movlw	high(01h)
+  1351  07D6  07D5               	addwf	(main@i_1244+1),f
+  1352                           	
+  1353  07D7                     l2171:	
+  1354  07D7  0855               	movf	(main@i_1244+1),w
+  1355  07D8  3A80               	xorlw	80h
+  1356  07D9  00FF               	movwf	btemp+1
+  1357  07DA  3080               	movlw	(high(06h))^80h
+  1358  07DB  027F               	subwf	btemp+1,w
+  1359  07DC  1D03               	skipz
+  1360  07DD  2FE0               	goto	u2545
+  1361  07DE  3006               	movlw	low(06h)
+  1362  07DF  0254               	subwf	(main@i_1244),w
+  1363  07E0                     u2545:
+  1364                           
+  1365  07E0  1C03               	skipc
+  1366  07E1  2FE3               	goto	u2541
+  1367  07E2  2FE4               	goto	u2540
+  1368  07E3                     u2541:
+  1369  07E3  2FAF               	goto	l2161
+  1370  07E4                     u2540:
+  1371  07E4  2FE5               	goto	l2173
+  1372                           	
+  1373  07E5                     l709:	
+  1374                           	line	13
+  1375                           	
+  1376  07E5                     l2173:	
+  1377  07E5  3001               	movlw	low(01h)
+  1378  07E6  1283               	bcf	status, 5	;RP0=0, select bank0
+  1379  07E7  1303               	bcf	status, 6	;RP1=0, select bank0
+  1380  07E8  07C4               	addwf	(main@i),f
+  1381  07E9  1803               	skipnc
+  1382  07EA  0AC5               	incf	(main@i+1),f
+  1383  07EB  3000               	movlw	high(01h)
+  1384  07EC  07C5               	addwf	(main@i+1),f
+  1385                           	
+  1386  07ED                     l2175:	
+  1387  07ED  0845               	movf	(main@i+1),w
+  1388  07EE  3A80               	xorlw	80h
+  1389  07EF  00FF               	movwf	btemp+1
+  1390  07F0  3080               	movlw	(high(08h))^80h
+  1391  07F1  027F               	subwf	btemp+1,w
+  1392  07F2  1D03               	skipz
+  1393  07F3  2FF6               	goto	u2555
+  1394  07F4  3008               	movlw	low(08h)
+  1395  07F5  0244               	subwf	(main@i),w
+  1396  07F6                     u2555:
+  1397                           
+  1398  07F6  1C03               	skipc
+  1399  07F7  2FF9               	goto	u2551
+  1400  07F8  2FFA               	goto	u2550
+  1401  07F9                     u2551:
+  1402  07F9  2D9D               	goto	l2029
+  1403  07FA                     u2550:
+  1404  07FA  2D5C               	goto	l687
+  1405                           	
+  1406  07FB                     l693:	
+  1407  07FB  2D5C               	goto	l687
+  1408                           	line	72
+  1409                           	
+  1410  07FC                     l710:	
+  1411                           	line	7
+  1412  07FC  2D5C               	goto	l687
+  1413                           	
+  1414  07FD                     l711:	
+  1415                           	line	73
+  1416                           	
+  1417  07FD                     l712:	
+  1418                           	global	start
+  1419  07FD  120A  118A  2800   	ljmp	start
+  1420                           	opt stack 0
+  1421                           GLOBAL	__end_of_main
+  1422  0800                     	__end_of_main:
+  1423 ;; =============== function _main ends ============
+  1424                           
+  1425                           	signat	_main,88
+  1426                           	global	_delay
+  1427                           psect	text73,local,class=CODE,delta=2
+  1428                           global __ptext73
+  1429  0524                     __ptext73:
+  1430                           
+  1431 ;; *************** function _delay *****************
+  1432 ;; Defined at:
+  1433 ;;		line 76 in file "C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+  1434 ;; Parameters:    Size  Location     Type
+  1435 ;;  a               2    0[COMMON] int 
+  1436 ;; Auto vars:     Size  Location     Type
+  1437 ;;  i               2    3[COMMON] int 
+  1438 ;; Return value:  Size  Location     Type
+  1439 ;;		None               void
+  1440 ;; Registers used:
+  1441 ;;		wreg, status,2
+  1442 ;; Tracked objects:
+  1443 ;;		On entry : 0/0
+  1444 ;;		On exit  : 0/0
+  1445 ;;		Unchanged: 0/0
+  1446 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1447 ;;      Params:         2       0       0       0       0
+  1448 ;;      Locals:         2       0       0       0       0
+  1449 ;;      Temps:          1       0       0       0       0
+  1450 ;;      Totals:         5       0       0       0       0
+  1451 ;;Total ram usage:        5 bytes
+  1452 ;; Hardware stack levels used:    1
+  1453 ;; This function calls:
+  1454 ;;		Nothing
+  1455 ;; This function is called by:
+  1456 ;;		_main
+  1457 ;; This function uses a non-reentrant model
+  1458 ;;
+  1459                           psect	text73
+  1460                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER&7SEG\STEPPER7SEG.C"
+  1461                           	line	76
+  1462                           	global	__size_of_delay
+  1463  0019                     	__size_of_delay	equ	__end_of_delay-_delay
+  1464                           	
+  1465  0524                     _delay:	
+  1466                           	opt	stack 7
+  1467                           ; Regs used in _delay: [wreg+status,2]
+  1468                           	line	78
+  1469                           	
+  1470  0524                     l2015:	
+  1471                           ;STEPPER7SEG.C: 77: int i;
+  1472                           ;STEPPER7SEG.C: 78: for(i=0;i<=a;i++);
+  1473  0524  01F3               	clrf	(delay@i)
+  1474  0525  01F4               	clrf	(delay@i+1)
+  1475  0526  2D2D               	goto	l715
+  1476                           	
+  1477  0527                     l716:	
+  1478                           	
+  1479  0527                     l2017:	
+  1480  0527  3001               	movlw	low(01h)
+  1481  0528  07F3               	addwf	(delay@i),f
+  1482  0529  1803               	skipnc
+  1483  052A  0AF4               	incf	(delay@i+1),f
+  1484  052B  3000               	movlw	high(01h)
+  1485  052C  07F4               	addwf	(delay@i+1),f
+  1486                           	
+  1487  052D                     l715:	
+  1488  052D  0871               	movf	(delay@a+1),w
+  1489  052E  3A80               	xorlw	80h
+  1490  052F  00F2               	movwf	(??_delay+0)+0
+  1491  0530  0874               	movf	(delay@i+1),w
+  1492  0531  3A80               	xorlw	80h
+  1493  0532  0272               	subwf	(??_delay+0)+0,w
+  1494  0533  1D03               	skipz
+  1495  0534  2D37               	goto	u2355
+  1496  0535  0873               	movf	(delay@i),w
+  1497  0536  0270               	subwf	(delay@a),w
+  1498  0537                     u2355:
+  1499                           
+  1500  0537  1803               	skipnc
+  1501  0538  2D3A               	goto	u2351
+  1502  0539  2D3B               	goto	u2350
+  1503  053A                     u2351:
+  1504  053A  2D27               	goto	l2017
+  1505  053B                     u2350:
+  1506  053B  2D3C               	goto	l718
+  1507                           	
+  1508  053C                     l717:	
+  1509                           	line	79
+  1510                           	
+  1511  053C                     l718:	
+  1512  053C  0008               	return
+  1513                           	opt stack 0
+  1514                           GLOBAL	__end_of_delay
+  1515  053D                     	__end_of_delay:
+  1516 ;; =============== function _delay ends ============
+  1517                           
+  1518                           	signat	_delay,4216
+  1519                           psect	text74,local,class=CODE,delta=2
+  1520                           global __ptext74
+  1521  0000                     __ptext74:
+  1522                           	global	btemp
+  1523  007E                     	btemp set 07Eh
+  1524                           
+  1525                           	DABS	1,126,2	;btemp
+  1526                           	global	wtemp0
+  1527  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.81 build 7503 
+Symbol Table                                                                                   Wed Dec 03 14:52:58 2025
+
+                   pc 0002                    fsr 0004                   l700 068B                   l701 06C1  
+                 l710 07FC                   l702 06D4                   l711 07FD                   l703 070A  
+                 l712 07FD                   l704 071D                   l705 0753                   l706 0766  
+                 l715 052D                   l707 079C                   l716 0527                   l708 07AF  
+                 l717 053C                   l709 07E5                   l718 053C                   l692 059D  
+                 l693 07FB                   l694 05B0                   l695 05E6                   l687 055C  
+                 l696 05F9                   l697 062F                   l698 0642                   l699 0678  
+                 fsr0 0004                   indf 0000                  l2101 06C1                  l2021 0560  
+                l2015 0524                  l2111 06E7                  l2103 06C5                  l2031 05A1  
+                l2023 0575                  l2017 0527                  l2121 070E                  l2113 06EB  
+                l2105 06D3                  l2041 05C7                  l2033 05AF                  l2025 058E  
+                l2131 0734                  l2123 071C                  l2115 06F4                  l2107 06D4  
+                l2051 05F8                  l2043 05D0                  l2035 05B0                  l2027 059C  
+                l2019 055C                  l2141 0765                  l2133 073D                  l2125 071D  
+                l2117 06FC                  l2109 06DE                  l2061 0619                  l2053 05F9  
+                l2045 05D8                  l2037 05BA                  l2029 059D                  l2151 0786  
+                l2143 0766                  l2135 0745                  l2127 0727                  l2119 070A  
+                l2071 0642                  l2063 0621                  l2055 0603                  l2039 05C3  
+                l2047 05E6                  l2161 07AF                  l2153 078E                  l2145 0770  
+                l2129 0730                  l2137 0753                  l2081 066A                  l2073 064C  
+                l2057 060C                  l2065 062F                  l2049 05EA                  l2171 07D7  
+                l2163 07B9                  l2147 0779                  l2155 079C                  l2139 0757  
+                l2091 0695                  l2075 0655                  l2083 0678                  l2067 0633  
+                l2059 0610                  l2165 07C2                  l2173 07E5                  l2157 07A0  
+                l2149 077D                  l2093 069E                  l2085 067C                  l2077 0659  
+                l2069 0641                  l2175 07ED                  l2167 07C6                  l2159 07AE  
+                l2095 06A2                  l2087 068A                  l2079 0662                  l2169 07CF  
+                l2097 06AB                  l2089 068B                  l2099 06B3                  u2400 05E5  
+                u2401 05E4                  u2410 05F7                  u2411 05F6                  u2500 0752  
+                u2420 062E                  u2501 0751                  u2421 062D                  u2405 05E1  
+                u2350 053B                  u2510 0764                  u2430 0640                  u2351 053A  
+                u2511 0763                  u2431 063F                  u2415 05F3                  u2520 079B  
+                u2440 0677                  u2360 0568                  u2521 079A                  u2505 074E  
+                u2441 0676                  u2425 062A                  u2530 07AD                  u2450 0689  
+                u2370 057D                  u2355 0537                  u2531 07AC                  u2515 0760  
+                u2451 0688                  u2435 063C                  u2540 07E4                  u2460 06C0  
+                u2380 059B                  u2541 07E3                  u2525 0797                  u2461 06BF  
+                u2445 0673                  u2381 059A                  u2550 07FA                  u2470 06D2  
+                u2390 05AE                  u2551 07F9                  u2535 07A9                  u2471 06D1  
+                u2455 0685                  u2391 05AD                  u2480 0709                  u2545 07E0  
+                u2481 0708                  u2465 06BC                  u2385 0597                  u2490 071B  
+                u2555 07F6                  u2491 071A                  u2475 06CE                  u2395 05AA  
+                u2485 0705                  u2495 0717                  _main 055C                  btemp 007E  
+                start 0000                 ?_main 0070                 _PORTB 0006                 _PORTC 0007  
+               _TRISB 0086                 _TRISC 0087                 _delay 0524                 main@A 0030  
+               main@B 0020                 main@i 0044                 pclath 000A                 status 0003  
+               wtemp0 007E          __end_of_main 0800                ??_main 0075                ?_delay 0070  
+              delay@a 0070                delay@i 0073        __pcstackCOMMON 0070          __pidataBANK0 04EF  
+        __pidataBANK1 0510         __end_of_delay 053D               ??_delay 0072            __pmaintext 055C  
+end_of_initialization 0558               init_ram 0503            main@i_1240 004C            main@i_1241 004E  
+          main@i_1242 0050            main@i_1243 0052            main@i_1244 0054            main@i_1237 0046  
+          main@i_1238 0048            main@i_1239 004A   start_initialization 053D           __pdataBANK0 0056  
+         __pdataBANK1 00A0         __pcstackBANK0 0020        __size_of_delay 0019             main@F1086 00A0  
+           main@F1088 0056             init_fetch 04FF              __ptext73 0524              __ptext74 0000  
+       __size_of_main 02A4  

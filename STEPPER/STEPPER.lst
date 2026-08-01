@@ -1,0 +1,582 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.81 build 7503 
+                                                                                               Wed Dec 03 13:13:35 2025
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 7503
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 7503"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F877A
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           	FNCALL	_main,_delay
+    43                           	FNROOT	_main
+    44                           	global	main@F1086
+    45                           psect	idataBANK0,class=CODE,space=0,delta=2
+    46                           global __pidataBANK0
+    47  075B                     __pidataBANK0:
+    48                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+    49                           	line	11
+    50                           
+    51                           ;initializer for main@F1086
+    52  075B  3401               	retlw	01h
+    53  075C  3400               	retlw	0
+    54                           
+    55  075D  3403               	retlw	03h
+    56  075E  3400               	retlw	0
+    57                           
+    58  075F  3402               	retlw	02h
+    59  0760  3400               	retlw	0
+    60                           
+    61  0761  3406               	retlw	06h
+    62  0762  3400               	retlw	0
+    63                           
+    64  0763  3404               	retlw	04h
+    65  0764  3400               	retlw	0
+    66                           
+    67  0765  340C               	retlw	0Ch
+    68  0766  3400               	retlw	0
+    69                           
+    70  0767  3408               	retlw	08h
+    71  0768  3400               	retlw	0
+    72                           
+    73  0769  3409               	retlw	09h
+    74  076A  3400               	retlw	0
+    75                           
+    76                           	global	_PORTC
+    77  0007                     _PORTC	set	7
+    78                           	global	_TRISC
+    79  0087                     _TRISC	set	135
+    80                           	file	"STEPPER.as"
+    81                           	line	#
+    82                           psect cinit,class=CODE,delta=2
+    83                           global start_initialization
+    84  077C                     start_initialization:
+    85                           
+    86                           psect	dataBANK0,class=BANK0,space=1
+    87                           global __pdataBANK0
+    88  0032                     __pdataBANK0:
+    89                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+    90  0032                     main@F1086:
+    91  0032                            ds      16
+    92                           
+    93                           global btemp
+    94                           psect inittext,class=CODE,delta=2
+    95                           global init_fetch,btemp
+    96                           ;	Called with low address in FSR and high address in W
+    97  076B                     init_fetch:
+    98  076B  087E               	movf btemp,w
+    99  076C  008A               	movwf pclath
+   100  076D  087F               	movf btemp+1,w
+   101  076E  0082               	movwf pc
+   102                           global init_ram
+   103                           ;Called with:
+   104                           ;	high address of idata address in btemp 
+   105                           ;	low address of idata address in btemp+1 
+   106                           ;	low address of data in FSR
+   107                           ;	high address + 1 of data in btemp-1
+   108  076F                     init_ram:
+   109  076F  276B  120A  118A   	fcall init_fetch
+   110  0772  0080               	movwf indf,f
+   111  0773  0A84               	incf fsr,f
+   112  0774  0804               	movf fsr,w
+   113  0775  067D               	xorwf btemp-1,w
+   114  0776  1903               	btfsc status,2
+   115  0777  3400               	retlw 0
+   116  0778  0AFF               	incf btemp+1,f
+   117  0779  1903               	btfsc status,2
+   118  077A  0AFE               	incf btemp,f
+   119  077B  2F6F               	goto init_ram
+   120                           ; Initialize objects allocated to BANK0
+   121                           psect cinit,class=CODE,delta=2
+   122                           global init_ram, __pidataBANK0
+   123  077C  1383               	bcf	status, 7	;select IRP bank0
+   124  077D  3042               	movlw low(__pdataBANK0+16)
+   125  077E  00FD               	movwf btemp-1,f
+   126  077F  3007               	movlw high(__pidataBANK0)
+   127  0780  00FE               	movwf btemp,f
+   128  0781  305B               	movlw low(__pidataBANK0)
+   129  0782  00FF               	movwf btemp+1,f
+   130  0783  3032               	movlw low(__pdataBANK0)
+   131  0784  0084               	movwf fsr,f
+   132  0785  120A  118A  276F   	fcall init_ram
+              120A  118A         
+   133                           psect cinit,class=CODE,delta=2
+   134                           global end_of_initialization
+   135                           
+   136                           ;End of C runtime variable initialization code
+   137                           
+   138  078A                     end_of_initialization:
+   139  078A  0183               clrf status
+   140  078B  120A  118A  2FA7   ljmp _main	;jump to C main() function
+   141                           psect	cstackCOMMON,class=COMMON,space=1
+   142                           global __pcstackCOMMON
+   143  0070                     __pcstackCOMMON:
+   144                           	global	?_delay
+   145  0070                     ?_delay:	; 0 bytes @ 0x0
+   146                           	global	?_main
+   147  0070                     ?_main:	; 0 bytes @ 0x0
+   148                           	global	delay@a
+   149  0070                     delay@a:	; 2 bytes @ 0x0
+   150  0070                     	ds	2
+   151                           	global	??_delay
+   152  0072                     ??_delay:	; 0 bytes @ 0x2
+   153  0072                     	ds	1
+   154                           	global	delay@i
+   155  0073                     delay@i:	; 2 bytes @ 0x3
+   156  0073                     	ds	2
+   157                           	global	??_main
+   158  0075                     ??_main:	; 0 bytes @ 0x5
+   159  0075                     	ds	4
+   160                           psect	cstackBANK0,class=BANK0,space=1
+   161                           global __pcstackBANK0
+   162  0020                     __pcstackBANK0:
+   163                           	global	main@A
+   164  0020                     main@A:	; 16 bytes @ 0x0
+   165  0020                     	ds	16
+   166                           	global	main@i
+   167  0030                     main@i:	; 2 bytes @ 0x10
+   168  0030                     	ds	2
+   169 ;;Data sizes: Strings 0, constant 0, data 16, bss 0, persistent 0 stack 0
+   170 ;;Auto spaces:   Size  Autos    Used
+   171 ;; COMMON          14      9       9
+   172 ;; BANK0           80     18      34
+   173 ;; BANK1           80      0       0
+   174 ;; BANK3           96      0       0
+   175 ;; BANK2           96      0       0
+   176                           
+   177 ;;
+   178 ;; Pointer list with targets:
+   179                           
+   180                           
+   181                           
+   182 ;;
+   183 ;; Critical Paths under _main in COMMON
+   184 ;;
+   185 ;;   _main->_delay
+   186 ;;
+   187 ;; Critical Paths under _main in BANK0
+   188 ;;
+   189 ;;   None.
+   190 ;;
+   191 ;; Critical Paths under _main in BANK1
+   192 ;;
+   193 ;;   None.
+   194 ;;
+   195 ;; Critical Paths under _main in BANK3
+   196 ;;
+   197 ;;   None.
+   198 ;;
+   199 ;; Critical Paths under _main in BANK2
+   200 ;;
+   201 ;;   None.
+   202                           
+   203 ;;
+   204 ;;Main: autosize = 0, tempsize = 4, incstack = 0, save=0
+   205 ;;
+   206                           
+   207 ;;
+   208 ;;Call Graph Tables:
+   209 ;;
+   210 ;; ---------------------------------------------------------------------------------
+   211 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   212 ;; ---------------------------------------------------------------------------------
+   213 ;; (0) _main                                                22    22      0     138
+   214 ;;                                              5 COMMON     4     4      0
+   215 ;;                                              0 BANK0     18    18      0
+   216 ;;                              _delay
+   217 ;; ---------------------------------------------------------------------------------
+   218 ;; (1) _delay                                                5     3      2      46
+   219 ;;                                              0 COMMON     5     3      2
+   220 ;; ---------------------------------------------------------------------------------
+   221 ;; Estimated maximum stack depth 1
+   222 ;; ---------------------------------------------------------------------------------
+   223                           
+   224 ;; Call Graph Graphs:
+   225                           
+   226 ;; _main (ROOT)
+   227 ;;   _delay
+   228 ;;
+   229                           
+   230 ;; Address spaces:
+   231                           
+   232 ;;Name               Size   Autos  Total    Cost      Usage
+   233 ;;BANK3               60      0       0       9        0.0%
+   234 ;;BITBANK3            60      0       0       8        0.0%
+   235 ;;SFR3                 0      0       0       4        0.0%
+   236 ;;BITSFR3              0      0       0       4        0.0%
+   237 ;;BANK2               60      0       0      11        0.0%
+   238 ;;BITBANK2            60      0       0      10        0.0%
+   239 ;;SFR2                 0      0       0       5        0.0%
+   240 ;;BITSFR2              0      0       0       5        0.0%
+   241 ;;SFR1                 0      0       0       2        0.0%
+   242 ;;BITSFR1              0      0       0       2        0.0%
+   243 ;;BANK1               50      0       0       7        0.0%
+   244 ;;BITBANK1            50      0       0       6        0.0%
+   245 ;;CODE                 0      0       0       0        0.0%
+   246 ;;DATA                 0      0      2C      12        0.0%
+   247 ;;ABS                  0      0      2B       3        0.0%
+   248 ;;NULL                 0      0       0       0        0.0%
+   249 ;;STACK                0      0       1       2        0.0%
+   250 ;;BANK0               50     12      22       5       42.5%
+   251 ;;BITBANK0            50      0       0       4        0.0%
+   252 ;;SFR0                 0      0       0       1        0.0%
+   253 ;;BITSFR0              0      0       0       1        0.0%
+   254 ;;COMMON               E      9       9       1       64.3%
+   255 ;;BITCOMMON            E      0       0       0        0.0%
+   256 ;;EEDATA             100      0       0       0        0.0%
+   257                           
+   258                           	global	_main
+   259                           psect	maintext,global,class=CODE,delta=2
+   260                           global __pmaintext
+   261  07A7                     __pmaintext:
+   262                           
+   263 ;; *************** function _main *****************
+   264 ;; Defined at:
+   265 ;;		line 6 in file "C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+   266 ;; Parameters:    Size  Location     Type
+   267 ;;		None
+   268 ;; Auto vars:     Size  Location     Type
+   269 ;;  i               2   16[BANK0 ] int 
+   270 ;;  A              16    0[BANK0 ] int [8]
+   271 ;; Return value:  Size  Location     Type
+   272 ;;		None               void
+   273 ;; Registers used:
+   274 ;;		wreg, fsr0l, fsr0h, status,2, status,0, btemp+1, pclath, cstack
+   275 ;; Tracked objects:
+   276 ;;		On entry : 17F/0
+   277 ;;		On exit  : 0/0
+   278 ;;		Unchanged: 0/0
+   279 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   280 ;;      Params:         0       0       0       0       0
+   281 ;;      Locals:         0      18       0       0       0
+   282 ;;      Temps:          4       0       0       0       0
+   283 ;;      Totals:         4      18       0       0       0
+   284 ;;Total ram usage:       22 bytes
+   285 ;; Hardware stack levels required when called:    1
+   286 ;; This function calls:
+   287 ;;		_delay
+   288 ;; This function is called by:
+   289 ;;		Startup code after reset
+   290 ;; This function uses a non-reentrant model
+   291 ;;
+   292                           psect	maintext
+   293                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+   294                           	line	6
+   295                           	global	__size_of_main
+   296  0059                     	__size_of_main	equ	__end_of_main-_main
+   297                           	
+   298  07A7                     _main:	
+   299                           	opt	stack 7
+   300                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+btemp+1+pclath+cstack]
+   301                           	line	7
+   302                           ;stepper.c: 7: while(1)
+   303                           	
+   304  07A7                     l687:	
+   305                           	line	9
+   306                           	
+   307  07A7                     l1861:	
+   308                           ;stepper.c: 8: {
+   309                           ;stepper.c: 9: TRISC=0X00;
+   310  07A7  1683               	bsf	status, 5	;RP0=1, select bank1
+   311  07A8  1303               	bcf	status, 6	;RP1=0, select bank1
+   312  07A9  0187               	clrf	(135)^080h	;volatile
+   313                           	line	11
+   314                           	
+   315  07AA                     l1863:	
+   316                           ;stepper.c: 11: int A[]={0X01,0X03,0X02,0X06,0X04,0X0C,0X08,0X09};
+   317  07AA  3020               	movlw	(main@A)&0ffh
+   318  07AB  0084               	movwf	fsr0
+   319  07AC  3032               	movlw	low(main@F1086)
+   320  07AD  00F5               	movwf	(??_main+0)+0
+   321  07AE  0804               	movf	fsr0,w
+   322  07AF  00F6               	movwf	((??_main+0)+0+1)
+   323  07B0  3010               	movlw	16
+   324  07B1  00F7               	movwf	((??_main+0)+0+2)
+   325  07B2                     u2190:
+   326  07B2  0875               	movf	(??_main+0)+0,w
+   327  07B3  0084               	movwf	fsr0
+   328  07B4  1383               	bcf	status, 7	;select IRP bank0
+   329                           	
+   330  07B5  0800               	movf	indf,w
+   331  07B6  00F8               	movwf	((??_main+0)+0+3)
+   332  07B7  0AF5               	incf	(??_main+0)+0,f
+   333  07B8  0876               	movf	((??_main+0)+0+1),w
+   334  07B9  0084               	movwf	fsr0
+   335                           	
+   336  07BA  0878               	movf	((??_main+0)+0+3),w
+   337  07BB  0080               	movwf	indf
+   338  07BC  0AF6               	incf	((??_main+0)+0+1),f
+   339  07BD  0BF7               	decfsz	((??_main+0)+0+2),f
+   340  07BE  2FB2               	goto	u2190
+   341                           	line	12
+   342                           	
+   343  07BF                     l1865:	
+   344                           ;stepper.c: 12: for(int i=0;i<8;i++)
+   345  07BF  1283               	bcf	status, 5	;RP0=0, select bank0
+   346  07C0  1303               	bcf	status, 6	;RP1=0, select bank0
+   347  07C1  01B0               	clrf	(main@i)
+   348  07C2  01B1               	clrf	(main@i+1)
+   349                           	
+   350  07C3                     l1867:	
+   351  07C3  0831               	movf	(main@i+1),w
+   352  07C4  3A80               	xorlw	80h
+   353  07C5  00FF               	movwf	btemp+1
+   354  07C6  3080               	movlw	(high(08h))^80h
+   355  07C7  027F               	subwf	btemp+1,w
+   356  07C8  1D03               	skipz
+   357  07C9  2FCC               	goto	u2205
+   358  07CA  3008               	movlw	low(08h)
+   359  07CB  0230               	subwf	(main@i),w
+   360  07CC                     u2205:
+   361                           
+   362  07CC  1C03               	skipc
+   363  07CD  2FCF               	goto	u2201
+   364  07CE  2FD0               	goto	u2200
+   365  07CF                     u2201:
+   366  07CF  2FD2               	goto	l1871
+   367  07D0                     u2200:
+   368  07D0  2FA7               	goto	l687
+   369                           	
+   370  07D1                     l1869:	
+   371  07D1  2FA7               	goto	l687
+   372                           	line	13
+   373                           	
+   374  07D2                     l690:	
+   375                           	line	14
+   376                           	
+   377  07D2                     l1871:	
+   378                           ;stepper.c: 13: {
+   379                           ;stepper.c: 14: PORTC=A[i];
+   380  07D2  1283               	bcf	status, 5	;RP0=0, select bank0
+   381  07D3  1303               	bcf	status, 6	;RP1=0, select bank0
+   382  07D4  0830               	movf	(main@i),w
+   383  07D5  00F5               	movwf	(??_main+0)+0
+   384  07D6  0775               	addwf	(??_main+0)+0,w
+   385  07D7  3E20               	addlw	main@A&0ffh
+   386  07D8  0084               	movwf	fsr0
+   387  07D9  1383               	bcf	status, 7	;select IRP bank0
+   388  07DA  0800               	movf	indf,w
+   389  07DB  0087               	movwf	(7)	;volatile
+   390                           	line	15
+   391                           	
+   392  07DC                     l1873:	
+   393                           ;stepper.c: 15: delay(5000);
+   394  07DC  3088               	movlw	low(01388h)
+   395  07DD  00F0               	movwf	(?_delay)
+   396  07DE  3013               	movlw	high(01388h)
+   397  07DF  00F1               	movwf	((?_delay))+1
+   398  07E0  120A  118A  278E   	fcall	_delay
+              120A  118A         
+   399                           	line	12
+   400                           	
+   401  07E5                     l1875:	
+   402  07E5  3001               	movlw	low(01h)
+   403  07E6  1283               	bcf	status, 5	;RP0=0, select bank0
+   404  07E7  1303               	bcf	status, 6	;RP1=0, select bank0
+   405  07E8  07B0               	addwf	(main@i),f
+   406  07E9  1803               	skipnc
+   407  07EA  0AB1               	incf	(main@i+1),f
+   408  07EB  3000               	movlw	high(01h)
+   409  07EC  07B1               	addwf	(main@i+1),f
+   410                           	
+   411  07ED                     l1877:	
+   412  07ED  0831               	movf	(main@i+1),w
+   413  07EE  3A80               	xorlw	80h
+   414  07EF  00FF               	movwf	btemp+1
+   415  07F0  3080               	movlw	(high(08h))^80h
+   416  07F1  027F               	subwf	btemp+1,w
+   417  07F2  1D03               	skipz
+   418  07F3  2FF6               	goto	u2215
+   419  07F4  3008               	movlw	low(08h)
+   420  07F5  0230               	subwf	(main@i),w
+   421  07F6                     u2215:
+   422                           
+   423  07F6  1C03               	skipc
+   424  07F7  2FF9               	goto	u2211
+   425  07F8  2FFA               	goto	u2210
+   426  07F9                     u2211:
+   427  07F9  2FD2               	goto	l1871
+   428  07FA                     u2210:
+   429  07FA  2FA7               	goto	l687
+   430                           	
+   431  07FB                     l691:	
+   432  07FB  2FA7               	goto	l687
+   433                           	line	17
+   434                           	
+   435  07FC                     l692:	
+   436                           	line	7
+   437  07FC  2FA7               	goto	l687
+   438                           	
+   439  07FD                     l693:	
+   440                           	line	18
+   441                           	
+   442  07FD                     l694:	
+   443                           	global	start
+   444  07FD  120A  118A  2800   	ljmp	start
+   445                           	opt stack 0
+   446                           GLOBAL	__end_of_main
+   447  0800                     	__end_of_main:
+   448 ;; =============== function _main ends ============
+   449                           
+   450                           	signat	_main,88
+   451                           	global	_delay
+   452                           psect	text73,local,class=CODE,delta=2
+   453                           global __ptext73
+   454  078E                     __ptext73:
+   455                           
+   456 ;; *************** function _delay *****************
+   457 ;; Defined at:
+   458 ;;		line 20 in file "C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+   459 ;; Parameters:    Size  Location     Type
+   460 ;;  a               2    0[COMMON] int 
+   461 ;; Auto vars:     Size  Location     Type
+   462 ;;  i               2    3[COMMON] int 
+   463 ;; Return value:  Size  Location     Type
+   464 ;;		None               void
+   465 ;; Registers used:
+   466 ;;		wreg, status,2
+   467 ;; Tracked objects:
+   468 ;;		On entry : 0/0
+   469 ;;		On exit  : 0/0
+   470 ;;		Unchanged: 0/0
+   471 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   472 ;;      Params:         2       0       0       0       0
+   473 ;;      Locals:         2       0       0       0       0
+   474 ;;      Temps:          1       0       0       0       0
+   475 ;;      Totals:         5       0       0       0       0
+   476 ;;Total ram usage:        5 bytes
+   477 ;; Hardware stack levels used:    1
+   478 ;; This function calls:
+   479 ;;		Nothing
+   480 ;; This function is called by:
+   481 ;;		_main
+   482 ;; This function uses a non-reentrant model
+   483 ;;
+   484                           psect	text73
+   485                           	file	"C:\Users\USER\Desktop\Ancy\PIC\STEPPER\stepper.c"
+   486                           	line	20
+   487                           	global	__size_of_delay
+   488  0019                     	__size_of_delay	equ	__end_of_delay-_delay
+   489                           	
+   490  078E                     _delay:	
+   491                           	opt	stack 7
+   492                           ; Regs used in _delay: [wreg+status,2]
+   493                           	line	22
+   494                           	
+   495  078E                     l1857:	
+   496                           ;stepper.c: 21: int i;
+   497                           ;stepper.c: 22: for(i=0;i<=a;i++);
+   498  078E  01F3               	clrf	(delay@i)
+   499  078F  01F4               	clrf	(delay@i+1)
+   500  0790  2F97               	goto	l697
+   501                           	
+   502  0791                     l698:	
+   503                           	
+   504  0791                     l1859:	
+   505  0791  3001               	movlw	low(01h)
+   506  0792  07F3               	addwf	(delay@i),f
+   507  0793  1803               	skipnc
+   508  0794  0AF4               	incf	(delay@i+1),f
+   509  0795  3000               	movlw	high(01h)
+   510  0796  07F4               	addwf	(delay@i+1),f
+   511                           	
+   512  0797                     l697:	
+   513  0797  0871               	movf	(delay@a+1),w
+   514  0798  3A80               	xorlw	80h
+   515  0799  00F2               	movwf	(??_delay+0)+0
+   516  079A  0874               	movf	(delay@i+1),w
+   517  079B  3A80               	xorlw	80h
+   518  079C  0272               	subwf	(??_delay+0)+0,w
+   519  079D  1D03               	skipz
+   520  079E  2FA1               	goto	u2185
+   521  079F  0873               	movf	(delay@i),w
+   522  07A0  0270               	subwf	(delay@a),w
+   523  07A1                     u2185:
+   524                           
+   525  07A1  1803               	skipnc
+   526  07A2  2FA4               	goto	u2181
+   527  07A3  2FA5               	goto	u2180
+   528  07A4                     u2181:
+   529  07A4  2F91               	goto	l1859
+   530  07A5                     u2180:
+   531  07A5  2FA6               	goto	l700
+   532                           	
+   533  07A6                     l699:	
+   534                           	line	23
+   535                           	
+   536  07A6                     l700:	
+   537  07A6  0008               	return
+   538                           	opt stack 0
+   539                           GLOBAL	__end_of_delay
+   540  07A7                     	__end_of_delay:
+   541 ;; =============== function _delay ends ============
+   542                           
+   543                           	signat	_delay,4216
+   544                           psect	text74,local,class=CODE,delta=2
+   545                           global __ptext74
+   546  0000                     __ptext74:
+   547                           	global	btemp
+   548  007E                     	btemp set 07Eh
+   549                           
+   550                           	DABS	1,126,2	;btemp
+   551                           	global	wtemp0
+   552  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.81 build 7503 
+Symbol Table                                                                                   Wed Dec 03 13:13:35 2025
+
+                   pc 0002                    fsr 0004                   l700 07A6                   l690 07D2  
+                 l691 07FB                   l692 07FC                   l693 07FD                   l694 07FD  
+                 l687 07A7                   l697 0797                   l698 0791                   l699 07A6  
+                 fsr0 0004                   indf 0000                  l1861 07A7                  l1871 07D2  
+                l1863 07AA                  l1857 078E                  l1873 07DC                  l1865 07BF  
+                l1859 0791                  l1875 07E5                  l1867 07C3                  l1877 07ED  
+                l1869 07D1                  u2200 07D0                  u2201 07CF                  u2210 07FA  
+                u2211 07F9                  u2205 07CC                  u2215 07F6                  u2180 07A5  
+                u2181 07A4                  u2190 07B2                  u2185 07A1                  _main 07A7  
+                btemp 007E                  start 0000                 ?_main 0070                 _PORTC 0007  
+               _TRISC 0087                 _delay 078E                 main@A 0020                 main@i 0030  
+               pclath 000A                 status 0003                 wtemp0 007E          __end_of_main 0800  
+              ??_main 0075                ?_delay 0070                delay@a 0070                delay@i 0073  
+      __pcstackCOMMON 0070          __pidataBANK0 075B         __end_of_delay 07A7               ??_delay 0072  
+          __pmaintext 07A7  end_of_initialization 078A               init_ram 076F   start_initialization 077C  
+         __pdataBANK0 0032         __pcstackBANK0 0020        __size_of_delay 0019             main@F1086 0032  
+           init_fetch 076B              __ptext73 078E              __ptext74 0000         __size_of_main 0059  

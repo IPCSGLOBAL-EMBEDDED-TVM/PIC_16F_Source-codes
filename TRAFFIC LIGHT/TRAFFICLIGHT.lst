@@ -1,0 +1,817 @@
+
+
+HI-TECH Software PIC LITE Macro Assembler V9.81 build 7503 
+                                                                                               Wed Dec 03 12:34:07 2025
+
+HI-TECH Software Omniscient Code Generator (Lite mode) build 7503
+     1  0000                     opt subtitle "HI-TECH Software Omniscient Code Generator (Lite mode) build 7503"
+     2                           
+     3                           opt pagewidth 120
+     4                           
+     5                           	opt lm
+     6                           
+     7                           	processor	16F877A
+     8                           clrc	macro
+     9                           	bcf	3,0
+    10  0000                     	endm
+    11                           clrz	macro
+    12                           	bcf	3,2
+    13  0000                     	endm
+    14                           setc	macro
+    15                           	bsf	3,0
+    16  0000                     	endm
+    17                           setz	macro
+    18                           	bsf	3,2
+    19  0000                     	endm
+    20                           skipc	macro
+    21                           	btfss	3,0
+    22  0000                     	endm
+    23                           skipz	macro
+    24                           	btfss	3,2
+    25  0000                     	endm
+    26                           skipnc	macro
+    27                           	btfsc	3,0
+    28  0000                     	endm
+    29                           skipnz	macro
+    30                           	btfsc	3,2
+    31  0000                     	endm
+    32  0000                     indf	equ	0
+    33  0000                     indf0	equ	0
+    34  0002                     pc	equ	2
+    35  0002                     pcl	equ	2
+    36  0003                     status	equ	3
+    37  0004                     fsr	equ	4
+    38  0004                     fsr0	equ	4
+    39  0001                     c	equ	1
+    40  0000                     z	equ	0
+    41  000A                     pclath	equ	10
+    42                           	FNCALL	_main,_delay
+    43                           	FNROOT	_main
+    44                           	global	main@F1086
+    45                           psect	idataBANK0,class=CODE,space=0,delta=2
+    46                           global __pidataBANK0
+    47  06FB                     __pidataBANK0:
+    48                           	file	"C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+    49                           	line	12
+    50                           
+    51                           ;initializer for main@F1086
+    52  06FB  343F               	retlw	03Fh
+    53  06FC  3400               	retlw	0
+    54                           
+    55  06FD  3406               	retlw	06h
+    56  06FE  3400               	retlw	0
+    57                           
+    58  06FF  345B               	retlw	05Bh
+    59  0700  3400               	retlw	0
+    60                           
+    61  0701  344F               	retlw	04Fh
+    62  0702  3400               	retlw	0
+    63                           
+    64  0703  3466               	retlw	066h
+    65  0704  3400               	retlw	0
+    66                           
+    67  0705  346D               	retlw	06Dh
+    68  0706  3400               	retlw	0
+    69                           
+    70  0707  347D               	retlw	07Dh
+    71  0708  3400               	retlw	0
+    72                           
+    73  0709  3407               	retlw	07h
+    74  070A  3400               	retlw	0
+    75                           
+    76  070B  347F               	retlw	07Fh
+    77  070C  3400               	retlw	0
+    78                           
+    79  070D  346F               	retlw	06Fh
+    80  070E  3400               	retlw	0
+    81                           
+    82                           	global	_PORTB
+    83  0006                     _PORTB	set	6
+    84                           	global	_PORTC
+    85  0007                     _PORTC	set	7
+    86                           	global	_TRISB
+    87  0086                     _TRISB	set	134
+    88                           	global	_TRISC
+    89  0087                     _TRISC	set	135
+    90                           	file	"TRAFFICLIGHT.as"
+    91                           	line	#
+    92                           psect cinit,class=CODE,delta=2
+    93                           global start_initialization
+    94  06E9                     start_initialization:
+    95                           
+    96                           psect	dataBANK0,class=BANK0,space=1
+    97                           global __pdataBANK0
+    98  003A                     __pdataBANK0:
+    99                           	file	"C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+   100  003A                     main@F1086:
+   101  003A                            ds      20
+   102                           
+   103                           global btemp
+   104                           psect inittext,class=CODE,delta=2
+   105                           global init_fetch,btemp
+   106                           ;	Called with low address in FSR and high address in W
+   107  06D8                     init_fetch:
+   108  06D8  087E               	movf btemp,w
+   109  06D9  008A               	movwf pclath
+   110  06DA  087F               	movf btemp+1,w
+   111  06DB  0082               	movwf pc
+   112                           global init_ram
+   113                           ;Called with:
+   114                           ;	high address of idata address in btemp 
+   115                           ;	low address of idata address in btemp+1 
+   116                           ;	low address of data in FSR
+   117                           ;	high address + 1 of data in btemp-1
+   118  06DC                     init_ram:
+   119  06DC  26D8  120A  118A   	fcall init_fetch
+   120  06DF  0080               	movwf indf,f
+   121  06E0  0A84               	incf fsr,f
+   122  06E1  0804               	movf fsr,w
+   123  06E2  067D               	xorwf btemp-1,w
+   124  06E3  1903               	btfsc status,2
+   125  06E4  3400               	retlw 0
+   126  06E5  0AFF               	incf btemp+1,f
+   127  06E6  1903               	btfsc status,2
+   128  06E7  0AFE               	incf btemp,f
+   129  06E8  2EDC               	goto init_ram
+   130                           ; Initialize objects allocated to BANK0
+   131                           psect cinit,class=CODE,delta=2
+   132                           global init_ram, __pidataBANK0
+   133  06E9  1383               	bcf	status, 7	;select IRP bank0
+   134  06EA  304E               	movlw low(__pdataBANK0+20)
+   135  06EB  00FD               	movwf btemp-1,f
+   136  06EC  3006               	movlw high(__pidataBANK0)
+   137  06ED  00FE               	movwf btemp,f
+   138  06EE  30FB               	movlw low(__pidataBANK0)
+   139  06EF  00FF               	movwf btemp+1,f
+   140  06F0  303A               	movlw low(__pdataBANK0)
+   141  06F1  0084               	movwf fsr,f
+   142  06F2  120A  118A  26DC   	fcall init_ram
+              120A  118A         
+   143                           psect cinit,class=CODE,delta=2
+   144                           global end_of_initialization
+   145                           
+   146                           ;End of C runtime variable initialization code
+   147                           
+   148  06F7                     end_of_initialization:
+   149  06F7  0183               clrf status
+   150  06F8  120A  118A  2F28   ljmp _main	;jump to C main() function
+   151                           psect	cstackCOMMON,class=COMMON,space=1
+   152                           global __pcstackCOMMON
+   153  0070                     __pcstackCOMMON:
+   154                           	global	?_delay
+   155  0070                     ?_delay:	; 0 bytes @ 0x0
+   156                           	global	?_main
+   157  0070                     ?_main:	; 0 bytes @ 0x0
+   158                           	global	delay@a
+   159  0070                     delay@a:	; 2 bytes @ 0x0
+   160  0070                     	ds	2
+   161                           	global	??_delay
+   162  0072                     ??_delay:	; 0 bytes @ 0x2
+   163  0072                     	ds	1
+   164                           	global	delay@i
+   165  0073                     delay@i:	; 2 bytes @ 0x3
+   166  0073                     	ds	2
+   167                           	global	??_main
+   168  0075                     ??_main:	; 0 bytes @ 0x5
+   169  0075                     	ds	4
+   170                           psect	cstackBANK0,class=BANK0,space=1
+   171                           global __pcstackBANK0
+   172  0020                     __pcstackBANK0:
+   173                           	global	main@A
+   174  0020                     main@A:	; 20 bytes @ 0x0
+   175  0020                     	ds	20
+   176                           	global	main@i
+   177  0034                     main@i:	; 2 bytes @ 0x14
+   178  0034                     	ds	2
+   179                           	global	main@i_1235
+   180  0036                     main@i_1235:	; 2 bytes @ 0x16
+   181  0036                     	ds	2
+   182                           	global	main@i_1236
+   183  0038                     main@i_1236:	; 2 bytes @ 0x18
+   184  0038                     	ds	2
+   185 ;;Data sizes: Strings 0, constant 0, data 20, bss 0, persistent 0 stack 0
+   186 ;;Auto spaces:   Size  Autos    Used
+   187 ;; COMMON          14      9       9
+   188 ;; BANK0           80     26      46
+   189 ;; BANK1           80      0       0
+   190 ;; BANK3           96      0       0
+   191 ;; BANK2           96      0       0
+   192                           
+   193 ;;
+   194 ;; Pointer list with targets:
+   195                           
+   196                           
+   197                           
+   198 ;;
+   199 ;; Critical Paths under _main in COMMON
+   200 ;;
+   201 ;;   _main->_delay
+   202 ;;
+   203 ;; Critical Paths under _main in BANK0
+   204 ;;
+   205 ;;   None.
+   206 ;;
+   207 ;; Critical Paths under _main in BANK1
+   208 ;;
+   209 ;;   None.
+   210 ;;
+   211 ;; Critical Paths under _main in BANK3
+   212 ;;
+   213 ;;   None.
+   214 ;;
+   215 ;; Critical Paths under _main in BANK2
+   216 ;;
+   217 ;;   None.
+   218                           
+   219 ;;
+   220 ;;Main: autosize = 0, tempsize = 4, incstack = 0, save=0
+   221 ;;
+   222                           
+   223 ;;
+   224 ;;Call Graph Tables:
+   225 ;;
+   226 ;; ---------------------------------------------------------------------------------
+   227 ;; (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+   228 ;; ---------------------------------------------------------------------------------
+   229 ;; (0) _main                                                30    30      0     320
+   230 ;;                                              5 COMMON     4     4      0
+   231 ;;                                              0 BANK0     26    26      0
+   232 ;;                              _delay
+   233 ;; ---------------------------------------------------------------------------------
+   234 ;; (1) _delay                                                5     3      2      46
+   235 ;;                                              0 COMMON     5     3      2
+   236 ;; ---------------------------------------------------------------------------------
+   237 ;; Estimated maximum stack depth 1
+   238 ;; ---------------------------------------------------------------------------------
+   239                           
+   240 ;; Call Graph Graphs:
+   241                           
+   242 ;; _main (ROOT)
+   243 ;;   _delay
+   244 ;;
+   245                           
+   246 ;; Address spaces:
+   247                           
+   248 ;;Name               Size   Autos  Total    Cost      Usage
+   249 ;;BANK3               60      0       0       9        0.0%
+   250 ;;BITBANK3            60      0       0       8        0.0%
+   251 ;;SFR3                 0      0       0       4        0.0%
+   252 ;;BITSFR3              0      0       0       4        0.0%
+   253 ;;BANK2               60      0       0      11        0.0%
+   254 ;;BITBANK2            60      0       0      10        0.0%
+   255 ;;SFR2                 0      0       0       5        0.0%
+   256 ;;BITSFR2              0      0       0       5        0.0%
+   257 ;;SFR1                 0      0       0       2        0.0%
+   258 ;;BITSFR1              0      0       0       2        0.0%
+   259 ;;BANK1               50      0       0       7        0.0%
+   260 ;;BITBANK1            50      0       0       6        0.0%
+   261 ;;CODE                 0      0       0       0        0.0%
+   262 ;;DATA                 0      0      38      12        0.0%
+   263 ;;ABS                  0      0      37       3        0.0%
+   264 ;;NULL                 0      0       0       0        0.0%
+   265 ;;STACK                0      0       1       2        0.0%
+   266 ;;BANK0               50     1A      2E       5       57.5%
+   267 ;;BITBANK0            50      0       0       4        0.0%
+   268 ;;SFR0                 0      0       0       1        0.0%
+   269 ;;BITSFR0              0      0       0       1        0.0%
+   270 ;;COMMON               E      9       9       1       64.3%
+   271 ;;BITCOMMON            E      0       0       0        0.0%
+   272 ;;EEDATA             100      0       0       0        0.0%
+   273                           
+   274                           	global	_main
+   275                           psect	maintext,global,class=CODE,delta=2
+   276                           global __pmaintext
+   277  0728                     __pmaintext:
+   278                           
+   279 ;; *************** function _main *****************
+   280 ;; Defined at:
+   281 ;;		line 7 in file "C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+   282 ;; Parameters:    Size  Location     Type
+   283 ;;		None
+   284 ;; Auto vars:     Size  Location     Type
+   285 ;;  i               2   24[BANK0 ] int 
+   286 ;;  i               2   22[BANK0 ] int 
+   287 ;;  i               2   20[BANK0 ] int 
+   288 ;;  A              20    0[BANK0 ] int [10]
+   289 ;; Return value:  Size  Location     Type
+   290 ;;		None               void
+   291 ;; Registers used:
+   292 ;;		wreg, fsr0l, fsr0h, status,2, status,0, btemp+1, pclath, cstack
+   293 ;; Tracked objects:
+   294 ;;		On entry : 17F/0
+   295 ;;		On exit  : 0/0
+   296 ;;		Unchanged: 0/0
+   297 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   298 ;;      Params:         0       0       0       0       0
+   299 ;;      Locals:         0      26       0       0       0
+   300 ;;      Temps:          4       0       0       0       0
+   301 ;;      Totals:         4      26       0       0       0
+   302 ;;Total ram usage:       30 bytes
+   303 ;; Hardware stack levels required when called:    1
+   304 ;; This function calls:
+   305 ;;		_delay
+   306 ;; This function is called by:
+   307 ;;		Startup code after reset
+   308 ;; This function uses a non-reentrant model
+   309 ;;
+   310                           psect	maintext
+   311                           	file	"C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+   312                           	line	7
+   313                           	global	__size_of_main
+   314  00D8                     	__size_of_main	equ	__end_of_main-_main
+   315                           	
+   316  0728                     _main:	
+   317                           	opt	stack 7
+   318                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+btemp+1+pclath+cstack]
+   319                           	line	8
+   320                           ;traffic.c: 8: while(1)
+   321                           	
+   322  0728                     l687:	
+   323                           	line	10
+   324                           	
+   325  0728                     l1899:	
+   326                           ;traffic.c: 9: {
+   327                           ;traffic.c: 10: TRISC=0X00;
+   328  0728  1683               	bsf	status, 5	;RP0=1, select bank1
+   329  0729  1303               	bcf	status, 6	;RP1=0, select bank1
+   330  072A  0187               	clrf	(135)^080h	;volatile
+   331                           	line	11
+   332                           ;traffic.c: 11: TRISB=0X00;
+   333  072B  0186               	clrf	(134)^080h	;volatile
+   334                           	line	12
+   335                           	
+   336  072C                     l1901:	
+   337                           ;traffic.c: 12: int A[]={0X3F,0x06,0X5B,0X4F,0X66,0X6D,0X7D,0X07,0X7F,0X6F};
+   338  072C  3020               	movlw	(main@A)&0ffh
+   339  072D  0084               	movwf	fsr0
+   340  072E  303A               	movlw	low(main@F1086)
+   341  072F  00F5               	movwf	(??_main+0)+0
+   342  0730  0804               	movf	fsr0,w
+   343  0731  00F6               	movwf	((??_main+0)+0+1)
+   344  0732  3014               	movlw	20
+   345  0733  00F7               	movwf	((??_main+0)+0+2)
+   346  0734                     u2230:
+   347  0734  0875               	movf	(??_main+0)+0,w
+   348  0735  0084               	movwf	fsr0
+   349  0736  1383               	bcf	status, 7	;select IRP bank0
+   350                           	
+   351  0737  0800               	movf	indf,w
+   352  0738  00F8               	movwf	((??_main+0)+0+3)
+   353  0739  0AF5               	incf	(??_main+0)+0,f
+   354  073A  0876               	movf	((??_main+0)+0+1),w
+   355  073B  0084               	movwf	fsr0
+   356                           	
+   357  073C  0878               	movf	((??_main+0)+0+3),w
+   358  073D  0080               	movwf	indf
+   359  073E  0AF6               	incf	((??_main+0)+0+1),f
+   360  073F  0BF7               	decfsz	((??_main+0)+0+2),f
+   361  0740  2F34               	goto	u2230
+   362                           	line	13
+   363                           	
+   364  0741                     l1903:	
+   365                           ;traffic.c: 13: for(int i=0;i<10;i++)
+   366  0741  1283               	bcf	status, 5	;RP0=0, select bank0
+   367  0742  1303               	bcf	status, 6	;RP1=0, select bank0
+   368  0743  01B4               	clrf	(main@i)
+   369  0744  01B5               	clrf	(main@i+1)
+   370                           	
+   371  0745                     l1905:	
+   372  0745  0835               	movf	(main@i+1),w
+   373  0746  3A80               	xorlw	80h
+   374  0747  00FF               	movwf	btemp+1
+   375  0748  3080               	movlw	(high(0Ah))^80h
+   376  0749  027F               	subwf	btemp+1,w
+   377  074A  1D03               	skipz
+   378  074B  2F4E               	goto	u2245
+   379  074C  300A               	movlw	low(0Ah)
+   380  074D  0234               	subwf	(main@i),w
+   381  074E                     u2245:
+   382                           
+   383  074E  1C03               	skipc
+   384  074F  2F51               	goto	u2241
+   385  0750  2F52               	goto	u2240
+   386  0751                     u2241:
+   387  0751  2F54               	goto	l1909
+   388  0752                     u2240:
+   389  0752  2F7F               	goto	l1919
+   390                           	
+   391  0753                     l1907:	
+   392  0753  2F7F               	goto	l1919
+   393                           	line	14
+   394                           	
+   395  0754                     l690:	
+   396                           	line	15
+   397                           	
+   398  0754                     l1909:	
+   399                           ;traffic.c: 14: {
+   400                           ;traffic.c: 15: PORTB=A[i];
+   401  0754  1283               	bcf	status, 5	;RP0=0, select bank0
+   402  0755  1303               	bcf	status, 6	;RP1=0, select bank0
+   403  0756  0834               	movf	(main@i),w
+   404  0757  00F5               	movwf	(??_main+0)+0
+   405  0758  0775               	addwf	(??_main+0)+0,w
+   406  0759  3E20               	addlw	main@A&0ffh
+   407  075A  0084               	movwf	fsr0
+   408  075B  1383               	bcf	status, 7	;select IRP bank0
+   409  075C  0800               	movf	indf,w
+   410  075D  0086               	movwf	(6)	;volatile
+   411                           	line	16
+   412                           	
+   413  075E                     l1911:	
+   414                           ;traffic.c: 16: PORTC=0X01;
+   415  075E  3001               	movlw	(01h)
+   416  075F  0087               	movwf	(7)	;volatile
+   417                           	line	17
+   418                           	
+   419  0760                     l1913:	
+   420                           ;traffic.c: 17: delay(5000);
+   421  0760  3088               	movlw	low(01388h)
+   422  0761  00F0               	movwf	(?_delay)
+   423  0762  3013               	movlw	high(01388h)
+   424  0763  00F1               	movwf	((?_delay))+1
+   425  0764  120A  118A  270F   	fcall	_delay
+              120A  118A         
+   426                           	line	13
+   427                           	
+   428  0769                     l1915:	
+   429  0769  3001               	movlw	low(01h)
+   430  076A  1283               	bcf	status, 5	;RP0=0, select bank0
+   431  076B  1303               	bcf	status, 6	;RP1=0, select bank0
+   432  076C  07B4               	addwf	(main@i),f
+   433  076D  1803               	skipnc
+   434  076E  0AB5               	incf	(main@i+1),f
+   435  076F  3000               	movlw	high(01h)
+   436  0770  07B5               	addwf	(main@i+1),f
+   437                           	
+   438  0771                     l1917:	
+   439  0771  0835               	movf	(main@i+1),w
+   440  0772  3A80               	xorlw	80h
+   441  0773  00FF               	movwf	btemp+1
+   442  0774  3080               	movlw	(high(0Ah))^80h
+   443  0775  027F               	subwf	btemp+1,w
+   444  0776  1D03               	skipz
+   445  0777  2F7A               	goto	u2255
+   446  0778  300A               	movlw	low(0Ah)
+   447  0779  0234               	subwf	(main@i),w
+   448  077A                     u2255:
+   449                           
+   450  077A  1C03               	skipc
+   451  077B  2F7D               	goto	u2251
+   452  077C  2F7E               	goto	u2250
+   453  077D                     u2251:
+   454  077D  2F54               	goto	l1909
+   455  077E                     u2250:
+   456  077E  2F7F               	goto	l1919
+   457                           	
+   458  077F                     l691:	
+   459                           	line	20
+   460                           	
+   461  077F                     l1919:	
+   462                           ;traffic.c: 18: }
+   463                           ;traffic.c: 20: for(int i=0;i<10;i++)
+   464  077F  1283               	bcf	status, 5	;RP0=0, select bank0
+   465  0780  1303               	bcf	status, 6	;RP1=0, select bank0
+   466  0781  01B6               	clrf	(main@i_1235)
+   467  0782  01B7               	clrf	(main@i_1235+1)
+   468                           	
+   469  0783                     l1921:	
+   470  0783  0837               	movf	(main@i_1235+1),w
+   471  0784  3A80               	xorlw	80h
+   472  0785  00FF               	movwf	btemp+1
+   473  0786  3080               	movlw	(high(0Ah))^80h
+   474  0787  027F               	subwf	btemp+1,w
+   475  0788  1D03               	skipz
+   476  0789  2F8C               	goto	u2265
+   477  078A  300A               	movlw	low(0Ah)
+   478  078B  0236               	subwf	(main@i_1235),w
+   479  078C                     u2265:
+   480                           
+   481  078C  1C03               	skipc
+   482  078D  2F8F               	goto	u2261
+   483  078E  2F90               	goto	u2260
+   484  078F                     u2261:
+   485  078F  2F92               	goto	l1925
+   486  0790                     u2260:
+   487  0790  2FBD               	goto	l1935
+   488                           	
+   489  0791                     l1923:	
+   490  0791  2FBD               	goto	l1935
+   491                           	line	21
+   492                           	
+   493  0792                     l692:	
+   494                           	line	22
+   495                           	
+   496  0792                     l1925:	
+   497                           ;traffic.c: 21: {
+   498                           ;traffic.c: 22: PORTB=A[i];
+   499  0792  1283               	bcf	status, 5	;RP0=0, select bank0
+   500  0793  1303               	bcf	status, 6	;RP1=0, select bank0
+   501  0794  0836               	movf	(main@i_1235),w
+   502  0795  00F5               	movwf	(??_main+0)+0
+   503  0796  0775               	addwf	(??_main+0)+0,w
+   504  0797  3E20               	addlw	main@A&0ffh
+   505  0798  0084               	movwf	fsr0
+   506  0799  1383               	bcf	status, 7	;select IRP bank0
+   507  079A  0800               	movf	indf,w
+   508  079B  0086               	movwf	(6)	;volatile
+   509                           	line	23
+   510                           	
+   511  079C                     l1927:	
+   512                           ;traffic.c: 23: PORTC=0X02;
+   513  079C  3002               	movlw	(02h)
+   514  079D  0087               	movwf	(7)	;volatile
+   515                           	line	24
+   516                           	
+   517  079E                     l1929:	
+   518                           ;traffic.c: 24: delay(5000);
+   519  079E  3088               	movlw	low(01388h)
+   520  079F  00F0               	movwf	(?_delay)
+   521  07A0  3013               	movlw	high(01388h)
+   522  07A1  00F1               	movwf	((?_delay))+1
+   523  07A2  120A  118A  270F   	fcall	_delay
+              120A  118A         
+   524                           	line	20
+   525                           	
+   526  07A7                     l1931:	
+   527  07A7  3001               	movlw	low(01h)
+   528  07A8  1283               	bcf	status, 5	;RP0=0, select bank0
+   529  07A9  1303               	bcf	status, 6	;RP1=0, select bank0
+   530  07AA  07B6               	addwf	(main@i_1235),f
+   531  07AB  1803               	skipnc
+   532  07AC  0AB7               	incf	(main@i_1235+1),f
+   533  07AD  3000               	movlw	high(01h)
+   534  07AE  07B7               	addwf	(main@i_1235+1),f
+   535                           	
+   536  07AF                     l1933:	
+   537  07AF  0837               	movf	(main@i_1235+1),w
+   538  07B0  3A80               	xorlw	80h
+   539  07B1  00FF               	movwf	btemp+1
+   540  07B2  3080               	movlw	(high(0Ah))^80h
+   541  07B3  027F               	subwf	btemp+1,w
+   542  07B4  1D03               	skipz
+   543  07B5  2FB8               	goto	u2275
+   544  07B6  300A               	movlw	low(0Ah)
+   545  07B7  0236               	subwf	(main@i_1235),w
+   546  07B8                     u2275:
+   547                           
+   548  07B8  1C03               	skipc
+   549  07B9  2FBB               	goto	u2271
+   550  07BA  2FBC               	goto	u2270
+   551  07BB                     u2271:
+   552  07BB  2F92               	goto	l1925
+   553  07BC                     u2270:
+   554  07BC  2FBD               	goto	l1935
+   555                           	
+   556  07BD                     l693:	
+   557                           	line	26
+   558                           	
+   559  07BD                     l1935:	
+   560                           ;traffic.c: 25: }
+   561                           ;traffic.c: 26: for(int i=0;i<10;i++)
+   562  07BD  1283               	bcf	status, 5	;RP0=0, select bank0
+   563  07BE  1303               	bcf	status, 6	;RP1=0, select bank0
+   564  07BF  01B8               	clrf	(main@i_1236)
+   565  07C0  01B9               	clrf	(main@i_1236+1)
+   566                           	
+   567  07C1                     l1937:	
+   568  07C1  0839               	movf	(main@i_1236+1),w
+   569  07C2  3A80               	xorlw	80h
+   570  07C3  00FF               	movwf	btemp+1
+   571  07C4  3080               	movlw	(high(0Ah))^80h
+   572  07C5  027F               	subwf	btemp+1,w
+   573  07C6  1D03               	skipz
+   574  07C7  2FCA               	goto	u2285
+   575  07C8  300A               	movlw	low(0Ah)
+   576  07C9  0238               	subwf	(main@i_1236),w
+   577  07CA                     u2285:
+   578                           
+   579  07CA  1C03               	skipc
+   580  07CB  2FCD               	goto	u2281
+   581  07CC  2FCE               	goto	u2280
+   582  07CD                     u2281:
+   583  07CD  2FD0               	goto	l1941
+   584  07CE                     u2280:
+   585  07CE  2F28               	goto	l687
+   586                           	
+   587  07CF                     l1939:	
+   588  07CF  2F28               	goto	l687
+   589                           	line	27
+   590                           	
+   591  07D0                     l694:	
+   592                           	line	28
+   593                           	
+   594  07D0                     l1941:	
+   595                           ;traffic.c: 27: {
+   596                           ;traffic.c: 28: PORTB=A[i];
+   597  07D0  1283               	bcf	status, 5	;RP0=0, select bank0
+   598  07D1  1303               	bcf	status, 6	;RP1=0, select bank0
+   599  07D2  0838               	movf	(main@i_1236),w
+   600  07D3  00F5               	movwf	(??_main+0)+0
+   601  07D4  0775               	addwf	(??_main+0)+0,w
+   602  07D5  3E20               	addlw	main@A&0ffh
+   603  07D6  0084               	movwf	fsr0
+   604  07D7  1383               	bcf	status, 7	;select IRP bank0
+   605  07D8  0800               	movf	indf,w
+   606  07D9  0086               	movwf	(6)	;volatile
+   607                           	line	29
+   608                           	
+   609  07DA                     l1943:	
+   610                           ;traffic.c: 29: PORTC=0X04;
+   611  07DA  3004               	movlw	(04h)
+   612  07DB  0087               	movwf	(7)	;volatile
+   613                           	line	30
+   614                           	
+   615  07DC                     l1945:	
+   616                           ;traffic.c: 30: delay(5000);
+   617  07DC  3088               	movlw	low(01388h)
+   618  07DD  00F0               	movwf	(?_delay)
+   619  07DE  3013               	movlw	high(01388h)
+   620  07DF  00F1               	movwf	((?_delay))+1
+   621  07E0  120A  118A  270F   	fcall	_delay
+              120A  118A         
+   622                           	line	26
+   623                           	
+   624  07E5                     l1947:	
+   625  07E5  3001               	movlw	low(01h)
+   626  07E6  1283               	bcf	status, 5	;RP0=0, select bank0
+   627  07E7  1303               	bcf	status, 6	;RP1=0, select bank0
+   628  07E8  07B8               	addwf	(main@i_1236),f
+   629  07E9  1803               	skipnc
+   630  07EA  0AB9               	incf	(main@i_1236+1),f
+   631  07EB  3000               	movlw	high(01h)
+   632  07EC  07B9               	addwf	(main@i_1236+1),f
+   633                           	
+   634  07ED                     l1949:	
+   635  07ED  0839               	movf	(main@i_1236+1),w
+   636  07EE  3A80               	xorlw	80h
+   637  07EF  00FF               	movwf	btemp+1
+   638  07F0  3080               	movlw	(high(0Ah))^80h
+   639  07F1  027F               	subwf	btemp+1,w
+   640  07F2  1D03               	skipz
+   641  07F3  2FF6               	goto	u2295
+   642  07F4  300A               	movlw	low(0Ah)
+   643  07F5  0238               	subwf	(main@i_1236),w
+   644  07F6                     u2295:
+   645                           
+   646  07F6  1C03               	skipc
+   647  07F7  2FF9               	goto	u2291
+   648  07F8  2FFA               	goto	u2290
+   649  07F9                     u2291:
+   650  07F9  2FD0               	goto	l1941
+   651  07FA                     u2290:
+   652  07FA  2F28               	goto	l687
+   653                           	
+   654  07FB                     l695:	
+   655  07FB  2F28               	goto	l687
+   656                           	line	32
+   657                           	
+   658  07FC                     l696:	
+   659                           	line	8
+   660  07FC  2F28               	goto	l687
+   661                           	
+   662  07FD                     l697:	
+   663                           	line	33
+   664                           	
+   665  07FD                     l698:	
+   666                           	global	start
+   667  07FD  120A  118A  2800   	ljmp	start
+   668                           	opt stack 0
+   669                           GLOBAL	__end_of_main
+   670  0800                     	__end_of_main:
+   671 ;; =============== function _main ends ============
+   672                           
+   673                           	signat	_main,88
+   674                           	global	_delay
+   675                           psect	text73,local,class=CODE,delta=2
+   676                           global __ptext73
+   677  070F                     __ptext73:
+   678                           
+   679 ;; *************** function _delay *****************
+   680 ;; Defined at:
+   681 ;;		line 37 in file "C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+   682 ;; Parameters:    Size  Location     Type
+   683 ;;  a               2    0[COMMON] int 
+   684 ;; Auto vars:     Size  Location     Type
+   685 ;;  i               2    3[COMMON] int 
+   686 ;; Return value:  Size  Location     Type
+   687 ;;		None               void
+   688 ;; Registers used:
+   689 ;;		wreg, status,2
+   690 ;; Tracked objects:
+   691 ;;		On entry : 0/0
+   692 ;;		On exit  : 0/0
+   693 ;;		Unchanged: 0/0
+   694 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   695 ;;      Params:         2       0       0       0       0
+   696 ;;      Locals:         2       0       0       0       0
+   697 ;;      Temps:          1       0       0       0       0
+   698 ;;      Totals:         5       0       0       0       0
+   699 ;;Total ram usage:        5 bytes
+   700 ;; Hardware stack levels used:    1
+   701 ;; This function calls:
+   702 ;;		Nothing
+   703 ;; This function is called by:
+   704 ;;		_main
+   705 ;; This function uses a non-reentrant model
+   706 ;;
+   707                           psect	text73
+   708                           	file	"C:\Users\USER\Desktop\Ancy\PIC\LED LETTER\traffic.c"
+   709                           	line	37
+   710                           	global	__size_of_delay
+   711  0019                     	__size_of_delay	equ	__end_of_delay-_delay
+   712                           	
+   713  070F                     _delay:	
+   714                           	opt	stack 7
+   715                           ; Regs used in _delay: [wreg+status,2]
+   716                           	line	39
+   717                           	
+   718  070F                     l1895:	
+   719                           ;traffic.c: 38: int i;
+   720                           ;traffic.c: 39: for(i=0;i<=a;i++);
+   721  070F  01F3               	clrf	(delay@i)
+   722  0710  01F4               	clrf	(delay@i+1)
+   723  0711  2F18               	goto	l701
+   724                           	
+   725  0712                     l702:	
+   726                           	
+   727  0712                     l1897:	
+   728  0712  3001               	movlw	low(01h)
+   729  0713  07F3               	addwf	(delay@i),f
+   730  0714  1803               	skipnc
+   731  0715  0AF4               	incf	(delay@i+1),f
+   732  0716  3000               	movlw	high(01h)
+   733  0717  07F4               	addwf	(delay@i+1),f
+   734                           	
+   735  0718                     l701:	
+   736  0718  0871               	movf	(delay@a+1),w
+   737  0719  3A80               	xorlw	80h
+   738  071A  00F2               	movwf	(??_delay+0)+0
+   739  071B  0874               	movf	(delay@i+1),w
+   740  071C  3A80               	xorlw	80h
+   741  071D  0272               	subwf	(??_delay+0)+0,w
+   742  071E  1D03               	skipz
+   743  071F  2F22               	goto	u2225
+   744  0720  0873               	movf	(delay@i),w
+   745  0721  0270               	subwf	(delay@a),w
+   746  0722                     u2225:
+   747                           
+   748  0722  1803               	skipnc
+   749  0723  2F25               	goto	u2221
+   750  0724  2F26               	goto	u2220
+   751  0725                     u2221:
+   752  0725  2F12               	goto	l1897
+   753  0726                     u2220:
+   754  0726  2F27               	goto	l704
+   755                           	
+   756  0727                     l703:	
+   757                           	line	41
+   758                           	
+   759  0727                     l704:	
+   760  0727  0008               	return
+   761                           	opt stack 0
+   762                           GLOBAL	__end_of_delay
+   763  0728                     	__end_of_delay:
+   764 ;; =============== function _delay ends ============
+   765                           
+   766                           	signat	_delay,4216
+   767                           psect	text74,local,class=CODE,delta=2
+   768                           global __ptext74
+   769  0000                     __ptext74:
+   770                           	global	btemp
+   771  007E                     	btemp set 07Eh
+   772                           
+   773                           	DABS	1,126,2	;btemp
+   774                           	global	wtemp0
+   775  007E                     	wtemp0 set btemp
+
+
+HI-TECH Software PICC Macro Assembler V9.81 build 7503 
+Symbol Table                                                                                   Wed Dec 03 12:34:07 2025
+
+                   pc 0002                    fsr 0004                   l701 0718                   l702 0712  
+                 l703 0727                   l704 0727                   l690 0754                   l691 077F  
+                 l692 0792                   l693 07BD                   l694 07D0                   l695 07FB  
+                 l687 0728                   l696 07FC                   l697 07FD                   l698 07FD  
+                 fsr0 0004                   indf 0000                  l1901 072C                  l1911 075E  
+                l1903 0741                  l1921 0783                  l1913 0760                  l1905 0745  
+                l1931 07A7                  l1923 0791                  l1915 0769                  l1907 0753  
+                l1941 07D0                  l1933 07AF                  l1925 0792                  l1917 0771  
+                l1909 0754                  l1943 07DA                  l1927 079C                  l1935 07BD  
+                l1919 077F                  l1945 07DC                  l1937 07C1                  l1929 079E  
+                l1947 07E5                  l1939 07CF                  l1949 07ED                  l1895 070F  
+                l1897 0712                  l1899 0728                  u2220 0726                  u2221 0725  
+                u2230 0734                  u2240 0752                  u2225 0722                  u2241 0751  
+                u2250 077E                  u2251 077D                  u2260 0790                  u2261 078F  
+                u2245 074E                  u2270 07BC                  u2271 07BB                  u2255 077A  
+                u2280 07CE                  u2281 07CD                  u2265 078C                  u2290 07FA  
+                u2291 07F9                  u2275 07B8                  u2285 07CA                  u2295 07F6  
+                _main 0728                  btemp 007E                  start 0000                 ?_main 0070  
+               _PORTB 0006                 _PORTC 0007                 _TRISB 0086                 _TRISC 0087  
+               _delay 070F                 main@A 0020                 main@i 0034                 pclath 000A  
+               status 0003                 wtemp0 007E          __end_of_main 0800                ??_main 0075  
+              ?_delay 0070                delay@a 0070                delay@i 0073        __pcstackCOMMON 0070  
+        __pidataBANK0 06FB         __end_of_delay 0728               ??_delay 0072            __pmaintext 0728  
+end_of_initialization 06F7               init_ram 06DC            main@i_1235 0036            main@i_1236 0038  
+ start_initialization 06E9           __pdataBANK0 003A         __pcstackBANK0 0020        __size_of_delay 0019  
+           main@F1086 003A             init_fetch 06D8              __ptext73 070F              __ptext74 0000  
+       __size_of_main 00D8  

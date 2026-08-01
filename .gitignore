@@ -1,0 +1,62 @@
+# ==========================================
+# MPLAB IDE 8.x + HI-TECH C Compiler
+# ==========================================
+
+# Build output
+*.hex
+*.cof
+*.elf
+*.map
+*.lst
+*.obj
+*.o
+*.err
+*.sym
+*.cod
+*.d
+*.dep
+*.bak
+*.tmp
+
+# Debug files
+*.mcp~
+*.log
+
+# MPLAB generated files
+*.mcs
+*.mcw.bak
+
+# HI-TECH C temporary files
+*.as
+*.p1
+*.pre
+*.rlf
+*.sdb
+*.hxl
+*.obj
+*.lib
+
+# Backup files
+*.~
+*~
+*.orig
+*.old
+*.save
+
+# Operating System
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Temporary folders
+Debug/
+Release/
+build/
+dist/
+
+# User-specific files
+*.user
+*.cache

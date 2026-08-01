@@ -1,0 +1,6 @@
+_main: CODE, 2003 0 45
+_I2C_Write: CODE, 1983 0 20
+_I2C_Stop: CODE, 1958 0 10
+_I2C_Init: CODE, 1968 0 15
+_I2C_Start: CODE, 1948 0 10
+Total: 100
